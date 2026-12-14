@@ -1,13 +1,13 @@
 {
   "id": "./",
-  "name": "Mitológiai kártyajáték",
-  "short_name": "Mythology",
+  "name": "Mythravion – The Age of Gods",
+  "short_name": "Mythravion",
   "lang": "hu",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#14131d",
-  "theme_color": "#14131d",
+  "background_color": "#070609",
+  "theme_color": "#070609",
   "icons": [
     {
       "src": "./icon-192.png",
