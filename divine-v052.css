@@ -1,0 +1,54 @@
+/* MYTHRAVION – isolated visual layer, no game-state changes */
+#fx-quality{width:auto;max-width:100%;font-size:13px;padding:8px;min-height:40px}
+.fx-options{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:6px 0;color:#e4ca95;font-size:13px}
+#action-layer{--fx:#e9b959;--fx2:#fff0ba;overflow:hidden;background:radial-gradient(ellipse at 50% 48%,#262231db,#09080dec 76%);isolation:isolate}
+#action-card{z-index:3;filter:drop-shadow(0 0 18px color-mix(in srgb,var(--fx) 45%,transparent));will-change:transform,opacity}
+#action-label{z-index:5;top:max(8%,env(safe-area-inset-top));font-size:clamp(15px,4vw,23px);max-height:24vh;overflow:auto;white-space:pre-line;text-shadow:0 2px 4px #000,0 0 14px #000}
+#fx-stage{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:1;isolation:isolate}
+#fx-stage:empty{display:none}
+.fx-halo,.fx-ring,.fx-beam,.fx-wave,.fx-streak,.fx-veil,.fx-bolt,.fx-particle{position:absolute;left:50%;top:50%;pointer-events:none;transform:translate(-50%,-50%)}
+.fx-halo{width:min(100vw,80dvh,650px);aspect-ratio:1;background:radial-gradient(circle,color-mix(in srgb,var(--fx) 33%,transparent),transparent 69%);animation:fx-breathe 2.8s ease-in-out infinite}
+.fx-ring{width:min(87vw,67dvh,490px);aspect-ratio:1;border:2px solid var(--fx);border-radius:50%;box-shadow:0 0 18px color-mix(in srgb,var(--fx) 65%,transparent),inset 0 0 22px color-mix(in srgb,var(--fx) 25%,transparent);animation:fx-spin 13s linear infinite;opacity:.75}
+.fx-ring:before{content:'';position:absolute;inset:8px;border:5px double var(--fx);border-radius:50%;opacity:.65}
+.fx-ring:after{content:'';position:absolute;inset:13%;border:2px dashed var(--fx2);border-radius:50%;opacity:.7}
+.fx-ring.inner{width:min(73vw,56dvh,410px);animation-direction:reverse;animation-duration:9s;border:2px dotted var(--fx2);box-shadow:none;opacity:.5}
+.fx-beam{width:38vw;max-width:250px;height:100%;background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--fx) 22%,transparent),transparent);filter:blur(9px);animation:fx-breathe 3s ease-in-out infinite}
+.fx-wave{width:80px;height:80px;border:2px solid var(--fx);border-radius:50%;animation:fx-wave 2.4s ease-out infinite;opacity:0}
+.fx-streak{width:36vw;height:2px;background:linear-gradient(90deg,transparent,var(--fx2),transparent);animation:fx-streak 2.3s linear infinite;opacity:.55;top:var(--y)}
+.fx-veil{width:min(100vw,600px);height:70vh;background:radial-gradient(ellipse at 40% 65%,var(--fx),transparent 66%);filter:blur(30px);animation:fx-breathe 3s infinite;opacity:.18}
+.fx-bolt{width:min(93vw,600px);height:85dvh;opacity:.68;filter:drop-shadow(0 0 7px var(--fx));animation:fx-breathe 2.7s ease-in-out infinite}
+.fx-particle{width:var(--size);height:var(--size);border-radius:50%;background:var(--fx2);box-shadow:0 0 8px var(--fx);animation:fx-particle var(--dur) ease-out infinite;animation-delay:var(--delay);opacity:0}
+.fx-impact{position:fixed;z-index:35;pointer-events:none;border-radius:50%;border:2px solid var(--fx,#e8bc64);box-shadow:0 0 16px var(--fx,#e8bc64);animation:fx-impact .65s ease-out forwards}
+.fx-result{position:fixed;z-index:38;pointer-events:none;text-align:center;max-width:170px;color:#fff2ca;font:800 clamp(17px,5vw,26px) Georgia,serif;text-shadow:0 2px 3px #000,0 0 8px #000;animation:fx-rise 1s ease-out both;transform:translate(-50%,-50%)}
+.fx-result.damage{color:#ff8b76}.fx-result.heal{color:#8ff0ad}.fx-result.stone{color:#d2dce2}.fx-result small{display:block;font:600 11px system-ui;color:#fff4df;background:#161218e8;padding:3px 6px;border-radius:6px}
+.fx-hit{animation:fx-shake .48s ease-out}.fx-heal{animation:fx-heal 1s ease-out}.fx-stone{animation:fx-stone .8s ease-out}.fx-destroy{animation:fx-destroy 1s ease-out both}
+.fx-wall-visual{width:100%;height:auto;max-height:64px;object-fit:contain;display:block;pointer-events:none}
+.fx-ghost{position:fixed;pointer-events:none;z-index:34;overflow:hidden;animation:fx-ash .95s ease-out both;transform-origin:center}
+.fx-ghost img{width:100%;height:100%;object-fit:contain}
+.fx-quality-simple #action-layer{background:#000c}.fx-quality-simple #action-card{filter:none}
+.fx-quality-simple .fx-result,.fx-quality-simple .fx-ghost,.fx-quality-simple .fx-hit,.fx-quality-simple .fx-heal,.fx-quality-simple .fx-stone{animation:none}
+body.log-open #fx-stage *,body.log-open .fx-impact,body.log-open .fx-result,body.log-open .fx-ghost,body.log-open .fx-hit,body.log-open .fx-heal,body.log-open .fx-stone,body.log-open .fx-destroy{animation-play-state:paused!important}
+@keyframes fx-spin{from{transform:translate(-50%,-50%) rotate(0)}to{transform:translate(-50%,-50%) rotate(360deg)}}
+@keyframes fx-breathe{0%,100%{opacity:.32}50%{opacity:.78}}
+@keyframes fx-wave{0%{transform:translate(-50%,-50%) scale(.4);opacity:0}20%{opacity:.6}100%{transform:translate(-50%,-50%) scale(6);opacity:0}}
+@keyframes fx-streak{from{transform:translate(-140%,-50%);opacity:0}30%{opacity:.65}to{transform:translate(140%,-50%);opacity:0}}
+@keyframes fx-particle{0%{transform:translate(-50%,-50%) scale(.4);opacity:0}25%{opacity:.8}100%{transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(.25);opacity:0}}
+@keyframes fx-impact{from{transform:scale(.55);opacity:.9}to{transform:scale(1.8);opacity:0}}
+@keyframes fx-rise{0%{transform:translate(-50%,-25%);opacity:0}20%,80%{opacity:1}100%{transform:translate(-50%,-105%);opacity:0}}
+@keyframes fx-shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-3px)}50%{transform:translateX(3px)}75%{transform:translateX(-2px)}}
+@keyframes fx-heal{0%,100%{box-shadow:none}45%{box-shadow:inset 0 0 18px #57d993,0 0 12px #57d993}}
+@keyframes fx-stone{from{filter:grayscale(0)}to{filter:grayscale(1)}}
+@keyframes fx-ash{0%{opacity:1;filter:grayscale(0)}45%{opacity:.8;filter:grayscale(1) sepia(.3)}100%{opacity:0;transform:translateY(-14px) scale(.86);filter:grayscale(1) blur(5px)}}
+@keyframes fx-destroy{from{opacity:1}to{opacity:0}}
+@media(max-height:540px){#action-label{top:4%;font-size:15px}#action-card{width:min(48vw,45dvh,300px)}}
+@media(prefers-reduced-motion:reduce){#fx-stage *, .fx-impact,.fx-result,.fx-ghost,.fx-hit,.fx-heal,.fx-stone,.fx-destroy{animation:none!important}}
+
+/* Uniform gold summoning for every IFH, independent of rank. */
+.fx-gold-ring{border-color:#f4c65b;opacity:.95;box-shadow:0 0 18px #edbd5599,inset 0 0 18px #edbd5555}
+.fx-gold-ring:before{border-color:#e9b748;opacity:.9}
+.fx-gold-ring:after{border-color:#ffe6a0;opacity:.9}
+.fx-gold-halo{background:radial-gradient(circle,#dba52d48,transparent 70%)}
+.fx-gold-orbit{position:absolute;left:50%;top:50%;width:min(87vw,67dvh,490px);aspect-ratio:1;transform:translate(-50%,-50%);pointer-events:none}
+.fx-gold-spark{position:absolute;left:var(--sx);top:var(--sy);width:var(--spark-size);height:var(--spark-size);border-radius:50%;background:#fff0b2;box-shadow:0 0 5px 2px #ffca52,0 0 12px #e8a32a;transform:translate(-50%,-50%);opacity:.8;animation:fx-gold-twinkle var(--spark-time) ease-in-out infinite;animation-delay:var(--spark-delay)}
+@keyframes fx-gold-twinkle{0%,100%{opacity:.3;transform:translate(-50%,-50%) scale(.65)}50%{opacity:1;transform:translate(-50%,-50%) scale(1.1)}}
+@media(prefers-reduced-motion:reduce){.fx-gold-spark{opacity:.8}}

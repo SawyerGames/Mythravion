@@ -1,0 +1,25 @@
+/* No summoning rings or streaks in the red duel. */
+#action-layer.combat-mode{background:radial-gradient(ellipse at 50% 50%,#60191f 0%,#280b12 48%,#09070b 93%);--fx:#e95b57}
+#action-layer.combat-mode #action-card,#action-layer.combat-mode #action-label{display:none}
+#action-layer.combat-mode #fx-stage{z-index:6;pointer-events:none}
+.combat-arena{position:absolute;inset:0;display:grid;grid-template-rows:minmax(0,1fr) clamp(68px,13dvh,115px) minmax(0,1fr);grid-template-columns:1fr;align-items:center;justify-items:center;padding:max(42px,env(safe-area-inset-top)) 12px max(12px,env(safe-area-inset-bottom));overflow:hidden}
+.combat-topline{position:absolute;top:max(9px,env(safe-area-inset-top));left:12px;font:700 13px Georgia,serif;letter-spacing:.11em;color:#ffb6a4;text-shadow:0 2px 5px #000;max-width:48%}
+.combat-fighter{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:0;position:relative;opacity:0;max-width:94vw;color:#fce6da;text-align:center}
+.combat-fighter.top{grid-row:1}.combat-fighter.bottom{grid-row:3}
+.combat-role{font:700 12px system-ui;color:#e7aa9e;letter-spacing:.03em}.combat-name{font:700 clamp(13px,3.7vw,17px) Georgia,serif;line-height:1.1;text-shadow:0 2px 4px #000;max-width:90vw}.combat-hp{font:600 11px system-ui;color:#f1b8ad}
+.combat-art{width:min(43vw,22dvh,205px);aspect-ratio:3/4;position:relative;filter:drop-shadow(0 4px 10px #000b);flex:none}
+.combat-face,.combat-face .art{width:100%;height:100%;position:relative}.combat-face .art img{width:100%;height:100%;object-fit:contain}.combat-stone{filter:grayscale(1)}
+.combat-shrine{display:grid;align-content:center;justify-items:center;gap:8px;border:2px solid #bd8a54;border-radius:9px;background:linear-gradient(#4b2924,#211315);color:#f4d1a0}.combat-temple{font-size:clamp(32px,8vw,55px)}
+.combat-center{grid-row:2;position:relative;width:min(80vw,300px);height:100%;display:grid;place-items:center;isolation:isolate}
+.combat-sword{position:absolute;width:clamp(32px,7dvh,59px);height:clamp(72px,14dvh,120px);filter:drop-shadow(0 0 6px #f16750aa);transform-origin:50% 40%;z-index:1}
+.combat-sword.left{transform:translateX(-5px) rotate(-44deg)}.combat-sword.right{transform:translateX(5px) rotate(44deg)}
+.combat-cross .left{animation:duel-left .5s cubic-bezier(.3,.7,.3,1) both}.combat-cross .right{animation:duel-right .5s cubic-bezier(.3,.7,.3,1) both}
+@keyframes duel-left{0%{transform:translate(-100px,22px) rotate(-86deg);opacity:0}70%{transform:translate(2px,0) rotate(-39deg);opacity:1}100%{transform:translate(-5px,0) rotate(-44deg);opacity:1}}
+@keyframes duel-right{0%{transform:translate(100px,22px) rotate(86deg);opacity:0}70%{transform:translate(-2px,0) rotate(39deg);opacity:1}100%{transform:translate(5px,0) rotate(44deg);opacity:1}}
+.combat-sparks{position:absolute;top:45%;left:50%;z-index:2}.combat-spark{position:absolute;width:3px;height:3px;background:#ffd5a1;border-radius:1px;box-shadow:0 0 5px #ff6b39;animation:duel-spark .65s ease-out both}@keyframes duel-spark{from{transform:translate(0,0);opacity:.9}to{transform:translate(var(--cx),var(--cy));opacity:0}}
+.combat-damage{position:absolute;z-index:3;bottom:0;text-align:center;color:#ffd0bf;background:#24090ee8;padding:4px 12px;border-radius:5px;font:800 clamp(16px,4vw,25px) Georgia,serif;white-space:nowrap;text-shadow:0 2px 3px #000}
+.combat-shard{position:absolute;inset:0;animation:duel-break 1.05s cubic-bezier(.2,.6,.45,1) both;will-change:transform,opacity}.combat-shard .combat-face{visibility:visible!important}@keyframes duel-break{0%{transform:translate(0,0);opacity:1}25%{opacity:1}100%{transform:translate(var(--shx),var(--shy)) rotate(var(--shr));opacity:0}}
+.combat-struck{animation:duel-struck .42s ease-out}@keyframes duel-struck{0%,100%{transform:translateX(0)}25%{transform:translateX(-4px);filter:drop-shadow(0 0 8px #e65b55)}65%{transform:translateX(4px)}}
+body.log-open .combat-arena *{animation-play-state:paused!important}
+@media(max-height:540px){.combat-art{width:min(30vw,19dvh,150px)}.combat-arena{grid-template-rows:minmax(0,1fr) 57px minmax(0,1fr);padding-top:32px}.combat-role,.combat-hp{font-size:10px}.combat-name{font-size:11px}.combat-sword{height:60px}.combat-damage{font-size:14px}}
+@media(prefers-reduced-motion:reduce){.combat-arena *{animation:none!important}.combat-fighter{opacity:1}}
