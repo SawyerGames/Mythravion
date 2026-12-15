@@ -1,0 +1,15 @@
+/* MYTHRAVION 0.7.4 — gold mist, no rings, no game logic. */
+#action-layer.gold-mist-mode{background:radial-gradient(ellipse at 50% 60%,#332011ed 0%,#17100ceb 46%,#08070bed 88%)}
+.gold-mist-rear,.gold-mist-front{position:absolute;inset:0;overflow:hidden;pointer-events:none;}
+.gold-mist-rear{isolation:isolate;}
+.gold-mist-cloud,.gold-mist-front-cloud{position:absolute;background:url('gold-mist-v074.webp') center / 100% 100% no-repeat;pointer-events:none;}
+.gold-mist-cloud{width:min(145vw,920px);height:min(62dvh,500px);left:calc(50% + var(--cloud-x));top:calc(43% + var(--cloud-y));opacity:.8;transform:translate(-50%,-50%) scaleX(var(--cloud-flip));mix-blend-mode:screen;animation:gold-mist-drift 4.5s ease-in-out infinite alternate;animation-delay:var(--cloud-delay);}
+.gold-mist-front{z-index:4;animation:gold-mist-dissolve 1.45s ease-out both;}
+.gold-mist-front-cloud{width:min(150vw,870px);height:min(63dvh,520px);left:50%;top:calc(48% + var(--cloud-index)*13%);transform:translate(-50%,-50%);animation:gold-mist-rise 1.55s ease-out both;}
+.gold-mist-front-cloud:nth-child(2){transform:translate(-50%,-50%) scaleX(-1);animation-name:gold-mist-rise-alt;}
+@keyframes gold-mist-drift{from{transform:translate(-57%,-43%) scaleX(var(--cloud-flip)) scale(1.02);opacity:.65}to{transform:translate(-44%,-62%) scaleX(var(--cloud-flip)) scale(1.17);opacity:.84}}
+@keyframes gold-mist-dissolve{0%,12%{opacity:1}50%{opacity:.74}100%{opacity:0}}
+@keyframes gold-mist-rise{from{transform:translate(-56%,-30%) scale(.92)}to{transform:translate(-39%,-82%) scale(1.24)}}
+@keyframes gold-mist-rise-alt{from{transform:translate(-43%,-22%) scaleX(-1)}to{transform:translate(-64%,-70%) scale(-1.2,1.2)}}
+body.log-open .gold-mist-front,body.log-open .gold-mist-front *{animation-play-state:paused!important}
+@media(prefers-reduced-motion:reduce){.gold-mist-cloud{animation:none!important}.gold-mist-front{display:none}}

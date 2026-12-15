@@ -1,0 +1,354 @@
+<!doctype html><html lang="hu"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>MYTHRAVION – Golden Mist 0.7.4</title><style>
+*{box-sizing:border-box}body{margin:0;background:#101013;color:#f6e8cb;font:16px system-ui,sans-serif}button,input,select{font:inherit}button,a,select{touch-action:manipulation}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #f1c971;outline-offset:3px}main{max-width:1120px;margin:auto;padding:16px 12px 32px}header{display:flex;align-items:center;justify-content:space-between;gap:12px}h1{font:700 clamp(19px,5vw,32px) Georgia,serif;color:#e9c77e;margin:12px 0}a{color:#f1d29b}header a{border:1px solid #a17d41;border-radius:8px;padding:10px;text-decoration:none;font-size:14px;white-space:nowrap}.filters{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}input,select{width:100%;min-width:0;border:1px solid #967440;background:#23201c;color:#fff0d3;border-radius:8px;padding:10px}#status{font-size:14px;color:#d6c7ac;margin:10px 0}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:12px}.tile{display:block;width:100%;border:1px solid #9c793d;padding:0;border-radius:9px;overflow:hidden;background:#211a11;cursor:pointer;color:inherit}.art{position:relative;width:100%;aspect-ratio:3/4;container-type:inline-size;isolation:isolate}.art img{display:block;width:100%;height:100%;object-fit:contain}.name{position:absolute;left:17%;width:66%;top:83%;height:11%;display:flex;align-items:center;justify-content:center;text-align:center;color:#17100a;font:900 7.8cqw/1.02 Georgia,serif;text-transform:uppercase;overflow:hidden;overflow-wrap:anywhere}.art.ifh:not(.portrait) .name{top:72%;height:9%}.stat{position:absolute;top:87%;height:10%;width:15%;display:grid;place-items:center;color:#f9d47b;text-shadow:0 1px 2px #000;font:900 8.5cqw/1 Georgia,serif}.te{left:18%}.ve{left:50%}.hp{left:82%}.tile:hover{border-color:#f8d58a}.shade{position:fixed;inset:0;display:grid;place-items:center;background:#000b;padding:8px;z-index:10}.shade[hidden]{display:none}.popup{position:relative;width:min(96vw,69dvh,570px);aspect-ratio:3/4;container-type:inline-size;background-size:100% 100%;background-repeat:no-repeat;color:#21170d;font-family:Georgia,serif;isolation:isolate}.close{position:absolute;right:2%;top:2%;width:20%;height:15%;border:0;background:transparent;cursor:pointer;border-radius:50%}.inside{position:absolute;left:13%;right:13%;top:16%;bottom:13%;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;padding:0 1% 2%;font-size:3.7cqw;line-height:1.27}.top{display:grid;grid-template-columns:42% 1fr;gap:4%;align-items:start}.facts{display:grid;gap:1.4cqw;min-width:0}.fact{display:flex;align-items:baseline;justify-content:space-between;gap:3px;font-weight:bold;font-size:3.5cqw}.fact span:last-child{white-space:nowrap}h2{font-size:4.5cqw;line-height:1.1;text-align:center;margin:1cqw 0 2cqw;overflow-wrap:anywhere}.code{font-size:2.7cqw;text-align:center;margin:0 0 2cqw;color:#5a4733}.desc{margin:3cqw 0 0;text-align:center}.desc h3{font-size:4.3cqw;line-height:1.1;margin:0 0 1.5cqw}.desc p{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}.error{color:#ffb3a6}.note{font-size:13px;color:#bfb29e}body.modal{overflow:hidden}@media(max-width:350px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}}@media(orientation:landscape) and (max-height:500px){.shade{overflow:auto;display:block}.popup{width:min(90vw,440px);margin:8px auto}}
+
+/* V2: safe text placement, single-line card names and transparent popup. */
+.name{left:18%;width:64%;top:85.8%;height:6.7%;padding:0;white-space:nowrap;overflow-wrap:normal;word-break:normal;line-height:1.05;font-size:7.8cqw;overflow:hidden}
+.art.ifh:not(.portrait) .name{top:74.2%;height:5.1%}
+.name>span,.stat>span{display:block;flex:none;white-space:nowrap;max-width:none;width:max-content;line-height:1.05}
+.stat{white-space:nowrap;overflow:hidden}
+.popup{background-color:transparent}
+.inside{left:13.5%;right:13.5%;top:16%;bottom:13.5%;padding:0 1% 2%;overflow-x:hidden;overflow-y:auto;scrollbar-width:none;-ms-overflow-style:none;line-height:1.32;font-size:3.7cqw;touch-action:pan-y}
+.inside::-webkit-scrollbar,.shade::-webkit-scrollbar{display:none;width:0;height:0}
+.shade{scrollbar-width:none}
+.top{grid-template-columns:40% minmax(0,1fr);gap:3.5%;align-items:center}
+.facts{gap:1.3cqw;min-width:0}
+.fact{display:flex;align-items:baseline;justify-content:space-between;gap:.9cqw;min-width:0;font-size:3.4cqw;line-height:1.15;white-space:nowrap}
+.fact span{flex:none;white-space:nowrap}
+.code{font-size:2.7cqw;margin:0 0 2.1cqw;line-height:1.1;white-space:nowrap}
+.desc{margin:2.5cqw 0 0;text-align:center}
+.desc h3{font-size:4.05cqw;line-height:1.15;margin:0 0 1.2cqw;text-wrap:balance;overflow-wrap:normal}
+.desc p{white-space:pre-line;overflow-wrap:break-word;word-break:normal;hyphens:none;text-wrap:pretty;line-height:1.32;margin:0}
+
+/* V3 – coordinate-locked vector text, no visible popup scrollbar. */
+.art .overlay{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;overflow:hidden}
+.overlay text{font-family:Georgia,"Times New Roman",serif;font-weight:700;text-anchor:middle;dominant-baseline:central}
+.overlay .label{fill:#17100a}.overlay .value{fill:#f9d47b;stroke:#201508;stroke-width:.8;paint-order:stroke fill}
+.inside{left:13.5%;right:13.5%;top:16%;bottom:13.5%;padding:0 1.5% 2%;overflow-x:hidden!important;overflow-y:scroll!important;scrollbar-width:none!important;-ms-overflow-style:none!important;scrollbar-gutter:auto!important;touch-action:pan-y}
+.inside::-webkit-scrollbar,.inside *::-webkit-scrollbar,.shade::-webkit-scrollbar{display:none!important;width:0!important;height:0!important;background:transparent!important}
+.shade{scrollbar-width:none!important;-ms-overflow-style:none!important}
+.full-title{font-size:4.1cqw;line-height:1.15;text-align:center;margin:0 0 2cqw;overflow-wrap:break-word;text-wrap:balance}
+.desc p{overflow-wrap:break-word;hyphens:none;word-break:normal;text-wrap:pretty}
+@media(orientation:landscape) and (max-height:500px){.shade{display:grid;overflow:hidden}.popup{width:min(94vw,68dvh,570px);margin:0}}
+
+
+main{max-width:720px;padding:12px 12px 32px}header{flex-wrap:wrap}h1{font-size:23px}
+button{cursor:pointer;color:#ffe8b9;background:#272018;border:1px solid #ab8747;border-radius:7px;padding:9px;min-height:40px}button:disabled{opacity:.5;cursor:default}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}.bar button{flex:1}
+.zone{background:#1b1a1a;border:1px solid #80653e;border-radius:10px;padding:10px;margin:10px 0}
+.zone h2{font:700 17px Georgia,serif;color:#f0d194;margin:0 0 8px;text-align:left}
+.zone p{font-size:13px;margin:6px 0;color:#e0cba5}
+.slots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:7px 0}
+.slot{min-width:0;min-height:50px;border:1px dashed #9c8050;border-radius:7px;padding:5px;text-align:center;background:#151515;font-size:12px;display:flex;flex-direction:column;gap:4px;justify-content:center}
+.slot .tile{width:min(100%,130px);margin:auto;min-height:0}.slot.target{border:2px solid #f7d780}.slot.target>button{background:#62501e}
+.hand-scroll{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:5px 2px;overscroll-behavior-x:contain}.hand-scroll::-webkit-scrollbar{display:none}
+.hand-card{flex:0 0 clamp(100px,31vw,160px);min-width:0;display:flex;flex-direction:column;gap:5px}.hand-card .tile{min-height:0}.hand-card>button:last-child{font-size:12px}
+.back-small{width:23px;aspect-ratio:3/4;object-fit:contain}.mini{display:flex;gap:3px;flex-wrap:wrap}
+.selected{color:#ffe8a1;font-weight:bold}#message{min-height:20px;color:#f6d48c;font-size:13px}#log{white-space:pre-wrap;font-size:12px;max-height:180px;overflow:auto;scrollbar-width:none;color:#d9caaa}#log::-webkit-scrollbar{display:none}
+.controls{position:sticky;bottom:0;background:#101013ee;padding:8px 0;z-index:2}
+@media(max-width:360px){main{padding:8px}.zone{padding:6px}.slot{padding:3px}}
+
+#targets button{min-height:44px;flex:1 1 95px;background:#62491d;border-color:#f2ce79}
+#hand-message{color:#f6d48c;font-size:14px;margin:6px 0;min-height:1em}
+.hand-card>button:last-of-type{min-height:44px;font-size:13px}
+.hand-card.chosen .tile{outline:3px solid #eec56a;outline-offset:-3px}
+.popup .play-from-info{width:100%;min-height:38px;margin:1.4cqw 0 2cqw;font:700 3.4cqw system-ui;background:#553d18;color:#fff0ca}
+.popup .play-reason{font:700 3.1cqw/1.3 system-ui;text-align:center;margin:1cqw 0 2cqw}
+.popup .close{padding:0;min-height:0;border:none;background:transparent}
+#start:not(:disabled){background:#64491e;border-color:#f2ce79}
+
+#log-open{position:relative;z-index:41}.busy #log-open{position:fixed;top:max(8px,env(safe-area-inset-top));right:12px;z-index:41}#action-layer{position:fixed;inset:0;z-index:40;background:#000b;pointer-events:auto;display:grid;place-items:center}
+#action-layer[hidden],#log-layer[hidden]{display:none!important}
+#action-label{position:absolute;top:12%;left:8%;right:8%;text-align:center;font:700 clamp(15px,4vw,23px) Georgia,serif;color:#f9df9f;text-shadow:0 2px 5px black;z-index:2;white-space:pre-line}
+#action-card{position:fixed;width:min(64vw,48dvh,340px);aspect-ratio:3/4;top:50%;left:50%;transform:translate(-50%,-50%);filter:drop-shadow(0 0 18px #e9bd5b70);transform-origin:center}
+#action-card:empty{display:none}#action-card>img{width:100%;height:100%;object-fit:contain}
+#log-layer{position:fixed;inset:0;display:grid;place-items:center;background:#000b;z-index:60;padding:12px}
+.log-panel{width:min(94vw,480px);max-height:84dvh;display:flex;flex-direction:column;gap:12px;background:linear-gradient(130deg,#f9ecd4,#d6c3a2 50%,#f7ead5);border:4px double #b28a43;border-radius:12px;color:#291c0c;padding:14px;box-shadow:0 10px 40px #0009}
+.log-header{display:flex;justify-content:space-between;align-items:center}.log-header h2{font-family:Georgia;margin:0}
+#log{color:#291c0c;max-height:60dvh;overflow:auto;white-space:normal;font-size:14px;scrollbar-width:thin}
+#log div{padding:8px 0;border-bottom:1px solid #af92664a}
+#log-back{flex:none}body.log-open{overflow:hidden}
+.busy main button:not(#log-open){pointer-events:none;opacity:.65}
+.cell-stone{filter:grayscale(1)}.ability-ready{border-color:#e7bc65!important;color:#ffe6a3!important}
+#difficulty-options{display:grid;gap:8px}#difficulty-options label{display:flex;align-items:center;gap:10px;padding:12px;border:1px solid #94703a;border-radius:9px;background:#241b13;cursor:pointer}#difficulty-options label:has(input:checked){border-color:#f3c967;background:#403019}#difficulty-options input{width:20px;height:20px;accent-color:#e2b758;flex:none}#difficulty-options strong,#difficulty-options small{display:block}#difficulty-options strong{color:#f2d28b;margin-bottom:4px}#difficulty-options small{color:#e1d3b9;line-height:1.3}#difficulty-panel[hidden],#difficulty-current[hidden],#opp[hidden]{display:none!important}</style><link rel="stylesheet" href="divine-v052.css"><link rel="stylesheet" href="combat-v052.css"><link rel="stylesheet" href="settings-v07.css"><link rel="stylesheet" href="polish-v071.css"><link rel="stylesheet" href="mist-v074.css"></head><body><main><header><h1>MYTHRAVION · Motor 0.7.4</h1><button id="settings-open" type="button" aria-label="Beállítások megnyitása">⚙ Beállítások</button><button id="log-open" type="button" aria-label="Akciónapló megnyitása">📜 Akciónapló</button><a href="index.html">← Főmenü</a></header>
+<p class="note">Ideiglenes tesztfelület · animált kijátszás, harc és képességek. Három választható nehézségi szint.</p>
+<section id="difficulty-panel" class="zone"><h2>Játék a gép ellen</h2><p class="note">Válaszd ki a nehézségi szintet a mérkőzés előtt.</p><div id="difficulty-options" role="radiogroup" aria-label="Nehézségi szint"><label><input type="radio" name="difficulty" value="mortal"><span><strong>Halandó szint</strong><small>Egyszerű stratégia, kezdő játékosok számára.</small></span></label><label><input type="radio" name="difficulty" value="hero"><span><strong>Hős szint</strong><small>Tudatos támadások, védekezés és képességkombinációk.</small></span></label><label><input type="radio" name="difficulty" value="divine"><span><strong>Isteni szint</strong><small>Összetett stratégia, előretervezés és optimalizált akciópont-felhasználás.</small></span></label></div></section><p id="difficulty-current" class="note" hidden></p><div id="status" role="status">Betöltés…</div><div id="message" role="status"></div>
+<div class="bar"><button id="restart" disabled>Új mérkőzés</button><button id="mulligan" disabled>Kezdőkéz cseréje</button><button id="start" disabled>Mérkőzés indítása</button></div>
+<section id="enemy" class="zone"></section><section id="own" class="zone"></section>
+<section class="zone"><h2>Saját kéz – oldalra görgethető</h2><div id="hand" class="hand-scroll"></div><div id="selection" class="selected" role="status"></div><div id="targets" class="bar"></div><div id="exchange-zone"></div><div id="hand-message" role="status" aria-live="polite"></div></section>
+<div class="bar controls"><button id="cancel" disabled>Kijelölés törlése</button><button id="opp" hidden disabled>Ellenfél körének folytatása</button><button id="end" disabled>Kör befejezése</button></div>
+</main>
+<div id="action-layer" hidden aria-hidden="true"><div id="fx-stage"></div><div id="action-label"></div><div id="action-card"></div></div>
+<div id="log-layer" hidden><section class="log-panel" role="dialog" aria-modal="true" aria-labelledby="log-title"><div class="log-header"><h2 id="log-title">Akciónapló</h2><button id="log-close" aria-label="Bezárás">✕</button></div><div id="log" role="log"></div><button id="log-back">Vissza a csatatérre</button></section></div>
+<div id="shade" class="shade" hidden><section id="popup" class="popup" role="dialog" aria-modal="true" aria-label="Kártya részletei"><button class="close" id="close" type="button" aria-label="Bezárás"></button><div id="inside" class="inside"></div></section></div>
+<dialog id="settings-dialog" aria-labelledby="settings-title"><div class="settings-top"><h2 id="settings-title">Beállítások</h2><button id="settings-close" type="button" aria-label="Bezárás">✕</button></div>
+<section class="setting-section"><h3>Hang</h3><label class="setting-toggle"><span>Játékhangok</span><input id="sound-enabled" type="checkbox"></label><label for="sound-volume">Hanghatások hangereje <output id="sound-value"></output></label><input id="sound-volume" type="range" min="0" max="100" step="1"><button id="sound-preview" type="button">Hang kipróbálása</button><label class="setting-toggle"><span>Háttérzene</span><input id="music-enabled" type="checkbox"></label><label for="music-volume">Zene hangereje <output id="music-value"></output></label><input id="music-volume" type="range" min="0" max="100" step="1"><p id="audio-note" class="note" role="status">A hang az első érintés vagy kattintás után indulhat el.</p></section>
+<section class="setting-section"><h3>Megjelenés</h3><div class="fx-options"><label for="fx-quality">Animáció minősége</label><select id="fx-quality"><option value="simple">Egyszerű</option><option value="normal">Normál</option><option value="cinema">Filmszerű</option></select></div></section><p class="note">A beállítások ezen a készüléken automatikusan megmaradnak.</p><button id="settings-back" type="button">Vissza a csatatérre</button></dialog><script src="audio-v073.js"></script><script src="divine-v074.js"></script><script src="combat-v072.js"></script><script src="game-v071.js"></script><script src="abilities-v071.js"></script><script src="ai-v071.js"></script><script>'use strict';
+DivineFX.init();MythAudio.init();
+const $=id=>document.getElementById(id), types={ifh:'IFH',weapon:'Fegyver',armor:'Védelmi felszerelés',relic:'Ereklye',wall:'Fal',trap:'Csapda'};let cards=[],lastFocus=null;const shade=$('shade'),popup=$('popup'),inside=$('inside');
+function el(tag,cls,text){const x=document.createElement(tag);if(cls)x.className=cls;if(text!==undefined)x.textContent=text;return x}
+function fitNames(root){
+  // Measure actual rendered glyphs after layout; do not let a long name wrap.
+  root.querySelectorAll('.name,.stat').forEach(n=>{
+    const text=n.firstElementChild;if(!text||!n.clientWidth||!n.clientHeight)return;
+    text.style.fontSize='';const max=parseFloat(getComputedStyle(n).fontSize);
+    const w=n.clientWidth,h=n.clientHeight;
+    const r=text.getBoundingClientRect();
+    if(!r.width||!r.height)return;
+    let size=max*Math.min(1,(w-.7)/r.width,(h-.5)/r.height);
+    text.style.fontSize=Math.max(1,size)+'px';
+    // Font metrics can differ slightly after scaling; verify the fitted size.
+    for(let i=0;i<5&&(text.getBoundingClientRect().width>w||text.getBoundingClientRect().height>h);i++){
+      size*=.97;text.style.fontSize=Math.max(1,size)+'px';
+    }
+  });
+  root.querySelectorAll('.fact').forEach(f=>{
+    f.style.fontSize='';const max=parseFloat(getComputedStyle(f).fontSize);
+    if(!f.clientWidth)return;
+    const [label,value]=f.children;
+    const needed=label.getBoundingClientRect().width+value.getBoundingClientRect().width+parseFloat(getComputedStyle(f).columnGap)+1;
+    if(needed>f.clientWidth)f.style.fontSize=(max*f.clientWidth/needed*.98)+'px';
+  });
+}
+const shortNames = {"GR-022": "Szigony", "GR-024": "Buzogány", "GR-025": "Lándzsa", "GR-026": "Harpé", "GR-027": "Aigisz", "GR-028": "Páncél", "GR-029": "Hádész sisakja", "GR-030": "Oroszlánbőr", "GR-032": "Tükörpajzs", "GR-034": "Szelence", "GR-035": "Saru", "GR-036": "Nektár", "GR-046": "Oltalom", "GR-047": "Szirének", "GR-048": "Átok", "GR-049": "Bosszú", "GR-050": "Szüsziphosz", "GR-051": "Moirák", "GR-052": "Aranyalma", "GR-045": "Faló"};
+const shortName=c=>shortNames[c.id]||c.name_hu;
+const svgNS='http://www.w3.org/2000/svg';
+const measure=document.createElement('canvas').getContext('2d');
+function svgText(svg,text,x,y,maxWidth,maxSize,cls){
+  let size=maxSize;measure.font=`700 ${size}px Georgia, "Times New Roman", serif`;
+  const width=measure.measureText(text).width;
+  if(width>maxWidth)size=Math.floor(size*maxWidth/width*10)/10;
+  const node=document.createElementNS(svgNS,'text');
+  for(const [k,v] of Object.entries({x,y,'font-size':size,'class':cls}))node.setAttribute(k,v);
+  node.textContent=text;svg.append(node);
+}
+function art(c,detail=false,state={}){
+  const a=el('div','art '+c.type+(detail?' portrait':''));const im=el('img');
+  im.src=detail?c.detail_image_path:c.image_path;im.alt='';im.loading=detail?'eager':'lazy';
+  const svg=document.createElementNS(svgNS,'svg');svg.setAttribute('class','overlay');svg.setAttribute('viewBox','0 0 300 400');svg.setAttribute('aria-hidden','true');
+  const ifhFront=c.type==='ifh'&&!detail;
+  svgText(svg,shortName(c).toLocaleUpperCase('hu'),150,ifhFront?307:357,184,ifhFront?21:23,'label');
+  if(ifhFront)for(const [k,x] of [['te',77],['ve',173],['hp',269]])svgText(svg,String(state[k]??c[k]),x,367,38,25,'value');
+  a.append(im,svg);return a;
+}
+// Keep ranges (5-5) and values with their units together without changing the database.
+function typography(s){return String(s).replace(/\bHP-(val|nál|ját|jáig|ból|ja|ra|jú)(?![\p{L}])/gu,(_,s)=>'ÉE-'+({val:'vel',nál:'nél',ját:'jét',jáig:'jéig',ból:'ből',ja:'je',ra:'re',jú:'jű'}[s])).replace(/\bHP\b/g,'ÉE').replace(/(\d)[-–](?=\d)/g,'$1\u2011').replace(/(\d) (?=(?:AP|ÉE|TE|VE)(?![\p{L}\p{N}]))/gu,'$1\u00a0')}
+function section(title,body){if(!body)return;const s=el('section','desc');s.append(el('h3','',title),el('p','',typography(body)));inside.append(s)}
+function open(c,state={},handCard=null){lastFocus=document.activeElement;popup.style.backgroundImage=`url("${c.detail_template_path}?v=33")`;popup.setAttribute('aria-label',c.name_hu+' – részletek');inside.replaceChildren();const top=el('div','top'),pic=art(c,true,state),facts=el('div','facts');top.append(pic,facts);const head=el('div');head.append(el('div','code',types[c.type]));if(shortName(c)!==c.name_hu)head.append(el('h2','full-title',c.name_hu));inside.append(head,top);
+if(handCard){
+ const legal=g.legalPlay(0,handCard.uid);
+ const b=el('button','play-from-info',legal.ok?'Kijátszás · '+c.play_ap+' AP':'Nem játszható ki');
+ b.type='button';b.disabled=!legal.ok;
+ b.onclick=()=>{close();pick(handCard)};
+ inside.append(b);
+ if(!legal.ok)inside.append(el('p','play-reason',g.phase==='setup'?'Először indítsd el a mérkőzést.':legal.reason));
+}
+const fact=(label,value)=>{if(value===null||value===undefined)return;const f=el('div','fact');f.append(el('span','',label),el('span','',typography(value)));facts.append(f)};fact('Támadóerő:',state.te??c.te);fact('Védekezőerő:',state.ve??c.ve);fact('Életerő:',state.hp??c.hp);fact('Kijátszás:',c.play_ap==null?null:c.play_ap+' AP');fact('Támadás:',c.attack_ap==null?null:c.attack_ap+' AP');fact('Képesség:',c.ability_ap==null?null:c.ability_ap+' AP');section('Kijátszási feltétel',c.play_condition_hu);section('Aktiválási feltétel',c.trigger_hu);section((c.effect_name_hu||'Hatás').replace(/:$/,''),c.effect_hu);shade.hidden=false;document.body.classList.add('modal');inside.scrollTop=0;requestAnimationFrame(()=>{fitNames(inside);$('close').focus({preventScroll:true})})}
+function close(){shade.hidden=true;document.body.classList.remove('modal');if(lastFocus)lastFocus.focus()}
+$('close').addEventListener('click',close);shade.addEventListener('click',e=>{if(e.target===shade)close()});inside.addEventListener('click',e=>{if(e.target.closest('.art'))close()});document.addEventListener('keydown',e=>{if(shade.hidden)return;if(e.key==='Escape')close();if(e.key==='Tab'){e.preventDefault();(document.activeElement===$('close')?inside:$('close')).focus()}});inside.tabIndex=0;document.addEventListener('keydown',e=>{if(!shade.hidden&&['ArrowDown','ArrowUp','PageDown','PageUp'].includes(e.key)){e.preventDefault();inside.scrollBy(0,({ArrowDown:35,ArrowUp:-35,PageDown:inside.clientHeight*.8,PageUp:-inside.clientHeight*.8})[e.key])}});
+
+
+let difficulty=null;
+let g=null,selected=null,attacker=null,ability=null,busy=false,logOpen=false,currentAnimation=null,back='cards/BACK.webp';
+const settingsDialog=$('settings-dialog');
+function refreshSettings(){const v=MythAudio.get();$('sound-enabled').checked=v.effects;$('music-enabled').checked=v.music;$('sound-volume').value=Math.round(v.effectsVolume*100);$('music-volume').value=Math.round(v.musicVolume*100);$('sound-value').textContent=Math.round(v.effectsVolume*100)+'%';$('music-value').textContent=Math.round(v.musicVolume*100)+'%';$('sound-volume').disabled=!v.effects;$('music-volume').disabled=!v.music;$('sound-preview').disabled=!v.effects||v.effectsVolume===0||!MythAudio.supported();if(!MythAudio.supported())$('audio-note').textContent='Ez a böngésző nem támogatja a játékhangokat.';}
+$('settings-open').onclick=()=>{if(busy||logOpen)return;refreshSettings();settingsDialog.showModal()};
+$('settings-close').onclick=$('settings-back').onclick=()=>settingsDialog.close();
+settingsDialog.addEventListener('close',()=>$('settings-open').focus());
+$('sound-enabled').onchange=e=>{MythAudio.set({effects:e.target.checked});refreshSettings()};
+$('music-enabled').onchange=e=>{MythAudio.set({music:e.target.checked});refreshSettings()};
+$('sound-volume').oninput=e=>{MythAudio.set({effectsVolume:Number(e.target.value)/100});refreshSettings()};
+$('music-volume').oninput=e=>{MythAudio.set({musicVolume:Number(e.target.value)/100});refreshSettings()};
+$('sound-preview').onclick=()=>MythAudio.play('clash');refreshSettings();
+const msg=s=>{$('message').textContent=s;$('hand-message').textContent=s};
+function chooseTrap(owner,options){
+ if(owner!==0){if(difficulty==='mortal')return options[0].slot;return [...options].sort((a,b)=>{const value=x=>{const c=g.players[owner].slots[x.slot];return c&&g.ifh(c)?(g.stats(c).ve||0)+(c.hp||0):0};return value(b)-value(a)})[0].slot;}
+ const raw=window.prompt('Erisz aranyalmája – válassz új célpontot:\n'+options.map(x=>(x.slot+1)+'. '+x.name).join('\n'),String(options[0].slot+1));
+ return raw===null?options[0].slot:Number(raw)-1;
+}
+
+const wait=ms=>new Promise(resolve=>{let remaining=ms,last=performance.now();function frame(now){if(!logOpen)remaining-=Math.min(50,now-last);last=now;if(remaining<=0)resolve();else requestAnimationFrame(frame)}requestAnimationFrame(frame)});
+const actor=i=>i?'Ellenfél':'Te';
+function updateLog(){const node=$('log');node.replaceChildren(...g.log.map(line=>el('div','',line)));node.scrollTop=node.scrollHeight}
+function showLog(){if(!g)return;logOpen=true;MythAudio.pause("log",true);updateLog();$('log-layer').hidden=false;document.body.classList.add('log-open');currentAnimation?.pause();$('log-close').focus()}
+function hideLog(){logOpen=false;MythAudio.pause("log",false);$('log-layer').hidden=true;document.body.classList.remove('log-open');currentAnimation?.play();$('log-open').focus()}
+$('log-open').onclick=showLog;$('log-close').onclick=hideLog;$('log-back').onclick=hideLog;
+document.addEventListener('keydown',e=>{if(logOpen&&e.key==='Escape'){e.preventDefault();hideLog()}});
+function lock(v){busy=v;$('fx-quality').disabled=v;document.body.classList.toggle('busy',v);if(v){for(const b of document.querySelectorAll('main button:not(#log-open)'))b.disabled=true}else {render();$('settings-open').disabled=false}}
+function animateNode(node,frames,ms){const anim=node.animate(frames,{duration:ms,easing:'ease-in-out',fill:'forwards'});currentAnimation=anim;if(logOpen)anim.pause();return anim.finished.finally(()=>{if(currentAnimation===anim)currentAnimation=null})}
+async function present(i,c,title,target=null,secret=false,hold=2000,kind='play'){
+ const layer=$('action-layer'),node=$('action-card');node.replaceChildren();$('action-label').textContent=title;layer.hidden=false;
+ DivineFX.start(c?g.def(c):null,kind,secret);
+ if(c)MythAudio.play(kind==='ability'?'ability':kind==='trap'?'trap':kind==='remove'?'card':({ifh:'summon',trap:'trap',relic:'relic',weapon:'gear',armor:'gear',wall:'wall'}[g.def(c).type]||'card'));
+ if(c){
+  if(secret){const im=el('img');im.src=back;im.alt='';node.append(im)}
+  else {const a=art(g.def(c),false,g.stats(c));a.querySelector('img').loading='eager';node.append(a);}
+  await animateNode(node,DivineFX.entrance(),kind==='play'&&DivineFX.mode()!=='simple'?900:400);
+ }
+ await wait(hold);
+ if(c&&target){
+  const r=node.getBoundingClientRect(),t=target.getBoundingClientRect();
+  const dx=t.left+t.width/2-(r.left+r.width/2),dy=t.top+t.height/2-(r.top+r.height/2),scale=Math.min(t.width/r.width,t.height/r.height,1);
+  await animateNode(node,DivineFX.flight(dx,dy,scale),600);
+ }else if(c)await animateNode(node,[{transform:'translate(-50%,-50%) scale(1)',opacity:1},{transform:'translate(-50%,-50%) scale(.75)',opacity:0}],350);
+ // cancel finished transforms before next presentation
+ node.getAnimations().forEach(x=>x.cancel());layer.hidden=true;node.replaceChildren();DivineFX.clear();if(c&&target){MythAudio.play('place');const ring=kind==='play'?null:DivineFX.impact(target);if(ring){wait(650).then(()=>ring.remove())}}
+}
+function cellFor(i,kind,j){return document.querySelector(`[data-cell="${i}:${kind}:${j}"]`)}
+async function resolveEvents(from,logStart){
+ const events=g.events.slice(from);
+ for(const event of events){
+  const c=g.players[event.owner].discard.find(x=>x.id===event.id);
+  if(c){await present(event.owner,c,actor(event.owner)+' · Csapda aktiválódott: '+g.def(c).name_hu,null,false,1800,'trap');await wait(1500)}
+ }
+ const lines=g.log.slice(logStart).filter(s=>!s.includes('kijátszva (')&&!s.includes('automatikusan aktiválódott.'));
+ if(lines.length){await present(g.active,null,lines.join('\n'),null,false,Math.min(2500,1000+lines.length*350))}
+}
+async function playAnimated(i,uid,j){
+ const l=g.legalPlay(i,uid);if(!l.ok||!l.targets.includes(j))throw Error(l.reason||'Érvénytelen célmező.');
+ const c=g.players[i].hand.find(x=>x.uid===uid),d=g.def(c),kind=d.type==='wall'?'wall':d.type==='relic'?'relic':'slot';
+ const target=cellFor(i,kind,j);if(target)target.scrollIntoView({block:'nearest'});
+ const ev=g.events.length,n=g.log.length,before=DivineFX.snapshot(g);
+ await present(i,c,actor(i)+' · '+(i===1&&d.type==='trap'?'Lefordított csapda':d.name_hu),target,i===1&&d.type==='trap');
+ g.play(i,uid,j);render();await resolveEvents(ev,n);await DivineFX.results(g,before,wait);await wait(1500);
+}
+async function attackAnimated(i,j,t){
+ const l=g.legalAttack(i,j);if(!l.ok||!l.targets.some(x=>x.kind===t.kind&&x.slot===t.slot))throw Error(l.reason||'Érvénytelen célpont.');
+ const c=g.players[i].slots[j],owner=t.kind==='ownStone'?i:1-i;
+ const ev=g.events.length,n=g.log.length,before=DivineFX.snapshot(g);
+ const makeCard=(owner,kind,slot)=>{
+  const p=g.players[owner],x=kind==='sanctuary'?null:kind==='wall'?p.walls[slot]:p.slots[slot];
+  const box=el('div','combat-face');
+  if(x){const a=art(g.def(x),false,g.stats(x));a.querySelector('img').loading='eager';box.append(a);if(x.stone)box.classList.add('combat-stone');}
+  else{box.classList.add('combat-shrine');box.append(el('div','combat-temple','🏛'),el('strong','','Szentély'),el('span','',p.sanctuary+' ÉE'));}
+  return {box,name:x?g.def(x).name_hu:'Szentély',hp:x?x.hp:p.sanctuary,stone:!!x?.stone};
+ };
+ const attackerCard=makeCard(i,'ifh',j),victimCard=makeCard(owner,t.kind,t.slot);
+ let actual={owner,kind:t.kind,slot:t.slot};let outcome;
+ await CombatFX.run({i,owner,attacker:attackerCard,victim:victimCard,wait,animate:animateNode,layer:$('action-layer'),stage:$('fx-stage'),label:$('action-label'),quality:DivineFX.mode(),scene:victimCard.stone?'stoneAttack':'attack',targetKind:t.kind,resolve:async()=>{
+  g.attack(i,j,t,chooseTrap);actual=g.lastAttack||actual;
+  const key=`${actual.owner}:${actual.kind==='sanctuary'?'sanctuary':actual.kind==='wall'?'wall':'slot'}:${actual.slot}`;
+  const prior=before.get(key),after=DivineFX.snapshot(g).get(key),redirected=actual.slot!==t.slot||actual.owner!==owner;
+  let nextCard=null;
+  if(redirected){const name=prior?.name||'IFH';const def=prior?.uid?g.def(g.players[actual.owner].discard.find(x=>x.uid===prior.uid)||g.players[actual.owner].slots[actual.slot]):null;
+   if(def){const box=el('div','combat-face'),a=art(def,false,{hp:prior.hp});a.querySelector('img').loading='eager';box.append(a);nextCard={box,name,hp:prior.hp};}}
+  const destroyed=actual.kind==='sanctuary'?!!prior&&!!after&&after.hp<=0:!!prior?.uid&&(!after||after.uid!==prior.uid);
+  const freed=!!prior?.stone&&!after?.stone&&!destroyed;const damage=prior?Math.max(0,prior.hp-(destroyed||freed?0:after?.hp??prior.hp)):0;
+  outcome={key,damage,destroyed,redirected,nextCard,name:prior?.name||victimCard.name,hp:destroyed?0:after?.hp??prior?.hp,stoneChange:freed,wasStone:!!prior?.stone,targetKind:actual.kind};
+  return outcome;
+ }});
+ render();await resolveEvents(ev,n);await DivineFX.results(g,before,wait,outcome?[outcome.key]:[]);if(g.phase==='finished')MythAudio.play(g.result.winner===0?'victory':g.result.winner===1?'defeat':'turn');await wait(1500);
+}
+function orderFor(i){if(i===1)return difficulty==='mortal'?[0,1,2]:MythAI.order(g,i);const names=g.players[i].deck.slice(0,3).map((x,k)=>(k+1)+'. '+g.def(x).name_hu);const raw=prompt('Add meg a felső három lap új sorrendjét (pl. 3,1,2):\n'+names.join('\n'),'1,2,3');if(raw===null)return null;const a=raw.split(',').map(s=>Number(s.trim())-1);if(a.length!==3||new Set(a).size!==3||a.some(k=>![0,1,2].includes(k)))throw Error('Érvénytelen sorrend.');return a}
+async function abilityAnimated(i,j,t,relic=false){
+ const c=relic?g.players[i].relic:g.players[i].slots[j],d=g.def(c),ev=g.events.length,n=g.log.length,before=DivineFX.snapshot(g);
+ let order=null;if(c.id==='GR-016'){order=orderFor(i);if(!order)return;}
+ if(!relic&&c.id==='GR-014'){
+  const victim=g.players[1-i].slots[t.slot],make=x=>{const box=el('div','combat-face');box.append(art(g.def(x),false,g.stats(x)));return {box,name:g.def(x).name_hu,hp:x.hp};};
+  await CombatFX.run({i,owner:1-i,attacker:make(c),victim:make(victim),wait,animate:animateNode,layer:$('action-layer'),stage:$('fx-stage'),label:$('action-label'),quality:DivineFX.mode(),scene:'petrify',targetKind:'ifh',resolve:async()=>{g.activate(i,j,t,{order,choose:chooseTrap});return {petrified:!!victim.stone,hp:victim.hp,name:g.def(victim).name_hu,damage:0};}});
+  render();await resolveEvents(ev,n);await DivineFX.results(g,before,wait,[`${1-i}:slot:${t.slot}`]);await wait(1500);return;
+ }
+ await present(i,c,actor(i)+' · '+d.effect_name_hu+'\n'+t.label,null,false,1600,'ability');
+ if(relic)g.activateRelic(i,t);else g.activate(i,j,t,{order,choose:chooseTrap});render();await resolveEvents(ev,n);await DivineFX.results(g,before,wait);await wait(1500);
+}
+async function endAnimated(i){const n=g.log.length,ev=g.events.length,before=DivineFX.snapshot(g);g.endTurn(i);render();await resolveEvents(ev,n);await DivineFX.results(g,before,wait);MythAudio.play(g.phase==='finished'?(g.result.winner===0?'victory':g.result.winner===1?'defeat':'turn'):'turn');await present(g.active,null,g.phase==='finished'?'A mérkőzés véget ért':g.active?'Az ellenfél következik':'Te következel',null,false,900)}
+async function exchangeAnimated(i,uids){const l=g.legalExchange(i);if(!l.ok)throw Error(l.reason);await present(i,null,actor(i)+' · '+uids.length+' lap cseréje (2 AP)',null,false,1100);g.exchange(i,uids);render();await wait(1500);}
+let exchangeSelection=new Set();
+function renderExchange(){const node=$('exchange-zone');node.replaceChildren();const l=g.legalExchange(0);if(!l.ok){exchangeSelection.clear();return;}node.append(el('p','note','Nincs kijátszható lap. Válassz 1–'+l.max+' lapot cserére (2 AP).'));for(const c of g.players[0].hand){const label=el('label','exchange-choice'),check=el('input');check.type='checkbox';check.checked=exchangeSelection.has(c.uid);check.disabled=busy||(!check.checked&&exchangeSelection.size>=l.max);check.onchange=()=>{if(check.checked)exchangeSelection.add(c.uid);else exchangeSelection.delete(c.uid);renderExchange();};label.append(check,document.createTextNode(g.def(c).name_hu));node.append(label);}node.append(button('Kiválasztott lapok cseréje · 2 AP',()=>{const uids=[...exchangeSelection];exchangeSelection.clear();return action(()=>exchangeAnimated(0,uids));},!exchangeSelection.size));}
+async function opponentTurn(){
+ if(g.phase!=='play'||g.active!==1)return;
+ for(let step=0;step<12&&g.phase==='play'&&g.active===1;step++){
+  const a=MythAI.choose(g,1,difficulty);if(!a)break;
+  if(a.kind==='play')await playAnimated(1,a.uid,a.target);
+  else if(a.kind==='exchange')await exchangeAnimated(1,a.uids);
+  else if(a.kind==='attack')await attackAnimated(1,a.j,a.target);
+  else if(a.kind==='ability'||a.kind==='relic')await abilityAnimated(1,a.j,a.target,a.kind==='relic');
+  else if(a.kind==='remove'){const c=g.players[1].slots[a.j];const secret=g.def(c).type==='trap';await present(1,c,'Ellenfél · '+(secret?'Lefordított csapda':g.def(c).name_hu)+' eltávolítása',null,secret,1200,'remove');g.remove(1,a.j);render();await wait(1500);}
+ }
+ if(g.phase==='play'&&g.active===1)await endAnimated(1);
+}
+async function action(fn){if(busy||logOpen)return;lock(true);try{msg('');await fn();render()}catch(e){msg(e.message)}finally{$('action-card').getAnimations().forEach(a=>a.cancel());$('action-card').replaceChildren();$('action-layer').hidden=true;CombatFX.clear($('action-layer'),$('fx-stage'));DivineFX.clear();lock(false)}}
+function attackAt(t){const j=attacker;attacker=null;return action(()=>attackAnimated(0,j,t))}
+function selectAttack(j){const l=g.legalAttack(0,j);if(!l.ok){msg(l.reason);return}selected=null;ability=null;attacker=j;msg('Válassz támadási célpontot.');render();$('targets').scrollIntoView({block:'nearest'})}
+function selectAbility(j,relic=false){const l=relic?g.legalRelic(0):g.legalAbility(0,j);if(!l.ok){msg(l.reason);return}selected=null;attacker=null;ability={j,relic};render();$('targets').scrollIntoView({block:'nearest'})}
+function button(label,fn,disabled=false){const b=el('button','',label);b.type='button';b.disabled=disabled||busy;b.onclick=fn;return b}
+function tile(c,fromHand=false){const b=el('button','tile');b.type='button';b.setAttribute('aria-label',g.def(c).name_hu+' – részletek');b.append(art(g.def(c),false,g.stats(c)));b.disabled=busy;b.onclick=()=>open(g.def(c),g.stats(c),fromHand?c:null);return b}
+function hiddenCard(){const im=el('img','back-small');im.src=back;im.alt='Lefordított lap';return im}
+function pick(c){
+ const legal=g.legalPlay(0,c.uid);
+ if(!legal.ok){msg(legal.reason);return}
+ attacker=null;ability=null;selected=c.uid;msg('Válassz egy célmezőt az alábbi gombok közül.');render();
+ $('targets').scrollIntoView({block:'nearest'});
+}
+function placeAt(j){const uid=selected;selected=null;return action(()=>playAnimated(0,uid,j))}
+function zone(i,id){
+ const p=g.players[i],z=$(id);z.replaceChildren(el('h2','',i?'Ellenfél':'Saját játéktér'),el('p','',`Szentély: ${p.sanctuary}/50 ÉE · ${p.ap} AP · ${p.turn}. saját kör`),el('p','',`Húzópakli: ${p.deck.length} · Dobópakli: ${p.discard.length} · IFH-lehelyezések: ${p.placements}`));
+ if(i&&attacker!==null&&g.legalAttack(0,attacker).targets.some(t=>t.kind==='sanctuary'))z.append(button('Szentély megtámadása',()=>attackAt({kind:'sanctuary',slot:0})));
+ if(i){const hand=el('div','mini');p.hand.forEach(()=>hand.append(hiddenCard()));z.append(el('p','','Kéz: '+p.hand.length),hand)}
+ const csel=g.players[0].hand.find(c=>c.uid===selected),dsel=csel&&g.def(csel),legal=csel&&g.legalPlay(0,csel.uid);
+ for(const [kind,arr,label] of [['slot',p.slots,'IFH / csapda'],['wall',p.walls,'Fal'],['relic',[p.relic],'Ereklye']]){
+  const row=el('div','slots');
+  arr.forEach((c,j)=>{
+   const target=!i&&legal?.ok&&legal.targets.includes(j)&&((kind==='slot'&&['ifh','trap','weapon','armor'].includes(dsel.type))||(kind==='wall'&&dsel.type==='wall')||(kind==='relic'&&dsel.type==='relic'));
+   const cell=el('div','slot'+(target?' target':''));cell.dataset.cell=`${i}:${kind}:${j}`;cell.append(el('span','',label+(kind==='relic'?'':' '+(j+1))));
+   if(c){
+    const d=g.def(c);
+    if(d.type==='trap'){if(i===0){const b=tile(c);b.classList.add('own-trap');cell.append(b);}else{const b=el('button','tile trap-tile');b.type='button';b.append(hiddenCard());b.disabled=true;b.setAttribute('aria-label','Lefordított csapda');cell.append(b);}}
+    else if(d.type==='wall'){const im=el('img','fx-wall-visual');im.src=c.hp<=5?'battle/WALL_DESTROYED.webp':c.hp<=10?'battle/WALL_DAMAGED.webp':'battle/WALL_FULL.webp';im.alt='';im.onerror=()=>im.remove();cell.append(im,button(`${c.hp}/${c.maxHp} ÉE`,()=>open(d,g.stats(c))))}
+    else {const card=tile(c);if(c.stone)card.classList.add('cell-stone');cell.append(card);if(c.stone)cell.append(el('span','','Kővé dermedt'));if(c.suppressed)cell.append(el('span','','Képesség blokkolva'))}
+    for(const k of ['weapon','armor'])if(c[k])cell.append(button(g.def(c[k]).name_hu,()=>open(g.def(c[k]))));
+    if(!i&&kind==='slot'&&g.ifh(c)){
+     const attack=g.legalAttack(0,j);
+     cell.append(button('Támadás · '+d.attack_ap+' AP',()=>selectAttack(j),!attack.ok));
+     if(!attack.ok)cell.append(el('small','note',attack.reason));
+     if(d.ability_mode==='active_once'){const l=g.legalAbility(0,j),b=button(d.effect_name_hu+' · '+d.ability_ap+' AP',()=>selectAbility(j),!l.ok);if(l.ok)b.classList.add('ability-ready');cell.append(b);if(!l.ok)cell.append(el('small','note',l.reason));}
+
+    }
+    if(!i&&kind==='relic'){const l=g.legalRelic(0);cell.append(button('Aktiválás · '+d.ability_ap+' AP',()=>selectAbility(0,true),!l.ok));}
+    if(!i&&kind==='slot'&&g.phase==='play'&&g.active===0)cell.append(button('Eltávolítás · 1 AP',()=>action(async()=>{const n=g.log.length;await present(0,c,'Te · '+g.def(c).name_hu+' eltávolítása',null,false,1200,'remove');g.remove(0,j);selected=null;attacker=null;ability=null;render();await wait(1500)}),p.ap<1||!!c.stone))
+   }else cell.append(el('span','','Üres'));
+   if(target)cell.append(button('Ide helyezés',()=>placeAt(j)));
+   if(i&&attacker!==null&&g.legalAttack(0,attacker).targets.some(t=>t.kind===(kind==='slot'?'ifh':kind)&&t.slot===j)){cell.classList.add('target');cell.append(button('Megtámad',()=>attackAt({kind:kind==='slot'?'ifh':kind,slot:j})))}
+
+   row.append(cell)
+  });z.append(row)
+ }
+}
+function render(){
+ if(!g)return;
+ const p=g.players[0],q=g.players[1];if(g.phase!=='play'||g.active!==0||!p.hand.some(c=>c.uid===selected))selected=null;
+ if(attacker!==null&&!g.legalAttack(0,attacker).ok)attacker=null;
+ $('status').textContent=g.phase==='setup'?'Kezdőkéz ellenőrzése':g.phase==='finished'?(g.result.winner===null?'Döntetlen':g.result.winner===0?'Győzelem':'Vereség'):(g.active===0?'Te következel':'Az ellenfél következik');
+ $('restart').disabled=false;$('mulligan').disabled=g.phase!=='setup'||p.mulligan||p.ready;$('start').disabled=g.phase!=='setup'||!difficulty;$('end').disabled=g.phase!=='play'||g.active!==0;$('end').textContent=g.active===0?'Kör befejezése':'Ellenfél körének vége';$('opp').disabled=g.phase!=='play'||g.active!==1;$('opp').hidden=busy||g.phase!=='play'||g.active!==1;$('cancel').disabled=!selected&&attacker===null&&!ability;
+ zone(1,'enemy');zone(0,'own');const hand=$('hand'),old=hand.scrollLeft;hand.replaceChildren();
+ for(const c of p.hand){const col=el('div','hand-card'),l=g.legalPlay(0,c.uid);if(selected===c.uid)col.classList.add('chosen');col.append(tile(c,true),button(selected===c.uid?'Kijelölve':l.ok?'Kijátszás · 1 AP':'Nem játszható ki',()=>pick(c),!l.ok));if(!l.ok)col.append(el('small','note',g.phase==='setup'?'Indítsd el a mérkőzést.':l.reason));hand.append(col)}hand.scrollLeft=old;
+ const sc=p.hand.find(c=>c.uid===selected);
+ $('selection').textContent=attacker!==null?'Támadó: '+g.def(p.slots[attacker]).name_hu:sc?'Kijelölve: '+g.def(sc).name_hu:g.phase==='setup'?'A kezdőkéz elfogadásához nyomd meg a Mérkőzés indítása gombot.':g.active===0?(p.hand.some(c=>g.legalPlay(0,c.uid).ok)?'Válassz egy kijátszható lapot.':'Jelenleg nincs szabályosan kijátszható lap. Ha van 2 AP-d, cserélhetsz lapokat.'):'Az ellenfél következik.';
+ const targets=$('targets');targets.replaceChildren();
+ if(attacker!==null){
+  for(const t of g.legalAttack(0,attacker).targets){
+   const label=t.kind==='sanctuary'?'Szentély':t.kind==='wall'?'Fal '+(t.slot+1):t.kind==='ownStone'?'Saját kő: '+g.def(p.slots[t.slot]).name_hu:g.def(q.slots[t.slot]).name_hu;
+   targets.append(button('Támadás: '+label,()=>attackAt(t)));
+  }
+ }
+ if(ability){
+  const {j,relic}=ability,l=relic?g.legalRelic(0):g.legalAbility(0,j);
+  if(l.ok){$('selection').textContent='Képesség – válassz célpontot';for(const t of l.targets)targets.append(button(t.label,()=>{ability=null;action(()=>abilityAnimated(0,j,t,relic))}))}else ability=null;
+ }
+ if(sc){
+  const d=g.def(sc),l=g.legalPlay(0,sc.uid);
+  if(l.ok)for(const j of l.targets){
+   const label=d.type==='wall'?'Fal '+(j+1):d.type==='relic'?'Ereklyemező':['weapon','armor'].includes(d.type)?g.def(p.slots[j]).name_hu:'IFH / csapda '+(j+1);
+   targets.append(button('Ide: '+label,()=>placeAt(j)));
+  }
+ }
+ renderExchange();$('difficulty-panel').hidden=g.phase!=='setup';$('difficulty-current').hidden=!difficulty||g.phase==='setup';$('difficulty-current').textContent=difficulty?'Nehézség: '+MythAI.LEVELS[difficulty]:'';document.querySelectorAll('input[name=difficulty]').forEach(x=>x.disabled=busy||g.phase!=='setup');if(logOpen)updateLog();if(busy)for(const b of document.querySelectorAll('main button:not(#log-open)'))b.disabled=true;
+}
+document.querySelectorAll('input[name=difficulty]').forEach(x=>x.addEventListener('change',()=>{if(g?.phase==='setup'&&!busy){difficulty=x.value;render()}}));
+$('restart').onclick=()=>action(()=>{g.reset();exchangeSelection.clear();difficulty=null;document.querySelectorAll('input[name=difficulty]').forEach(x=>x.checked=false);selected=null;attacker=null;ability=null});
+$('mulligan').onclick=()=>action(()=>g.mulligan(0));
+$('start').onclick=()=>action(async()=>{if(!difficulty)throw Error('Válassz nehézségi szintet.');if(MythAI.opening(g,1,difficulty))g.mulligan(1);g.ready(0);g.ready(1);render();await opponentTurn()});
+$('end').onclick=()=>action(async()=>{if(g.active!==0)return;selected=null;attacker=null;ability=null;exchangeSelection.clear();await endAnimated(g.active);await opponentTurn()});
+$('cancel').onclick=()=>{selected=null;attacker=null;ability=null;msg('');render()};
+$('opp').onclick=()=>action(opponentTurn);
+fetch('data/cards.json?v=43',{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error('Az adatbázis nem érhető el.');return r.json()}).then(data=>{g=new Mythravion.Game(data);back=data.card_back_path||back;render()}).catch(e=>{$('status').textContent=e.message});
+</script></body></html>
