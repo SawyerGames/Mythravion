@@ -1,0 +1,17 @@
+/* Equal slot cards, rounded animation faces, no change to hand or hidden opponent hand. */
+.slot .trap-tile {width:min(100%,130px);padding:0;aspect-ratio:3/4;overflow:hidden;border-radius:9px;display:block;opacity:1}
+.slot .trap-tile .back-small {width:100%;height:100%;display:block;object-fit:contain;border-radius:inherit}
+#action-card>.art,#action-card>img,.combat-face,.combat-face>.art {border-radius:9px;overflow:hidden}
+#action-layer.stone-mode{background:radial-gradient(ellipse at 50% 50%,#56585b 0%,#292b2e 48%,#090a0c 93%);--fx:#c9cbd0}
+.stone-mode .combat-topline,.stone-mode .combat-role,.stone-mode .combat-hp{color:#e1e3e5}
+.stone-mode .combat-damage{background:#222427eb;color:#e1e3e5}
+.stone-mode .combat-sword{filter:grayscale(1) drop-shadow(0 0 5px #ccc)}
+.stone-mode .combat-spark{background:#ddd;box-shadow:0 0 5px #aaa}
+.stone-ability-icon{width:clamp(48px,14vw,86px);height:auto;filter:grayscale(1) drop-shadow(0 0 10px #dce0e4)}
+.petrify-transition{animation:stone-ify 1.4s ease forwards}@keyframes stone-ify{0%{filter:grayscale(0)}30%{filter:grayscale(.4) brightness(1.15)}100%{filter:grayscale(1) contrast(1.16) brightness(.85)}}
+.dust-fade{animation:dust-fade .85s ease forwards}@keyframes dust-fade{0%{filter:grayscale(1);opacity:1}100%{filter:grayscale(1) blur(7px);opacity:0;transform:scale(.92)}}
+.stone-dust,.release-light{position:absolute;inset:0;pointer-events:none;overflow:visible}.dust-grain{position:absolute;background:#b2b0ac;opacity:0;width:var(--sz);height:var(--sz);border-radius:24%;box-shadow:0 0 5px #acaaa7;animation:dust-fly 1.1s ease-out forwards}@keyframes dust-fly{0%{opacity:0;transform:scale(.4)}20%{opacity:.9}100%{transform:translate(var(--dx),var(--dy)) scale(.2);opacity:0}}
+.release-transition{animation:release-colour 1.4s ease forwards}@keyframes release-colour{0%{filter:grayscale(1)}45%{filter:grayscale(.35) brightness(1.22) drop-shadow(0 0 12px #d9ad43)}100%{filter:grayscale(0)}}
+.release-light{background:radial-gradient(ellipse,#ffdb7c55,transparent 68%);animation:release-glow 1.4s ease forwards}.release-spark{position:absolute;left:50%;top:50%;width:4px;height:9px;border-radius:50%;background:#f8d879;box-shadow:0 0 8px #f2c257;animation:release-fly 1.35s ease-out forwards}@keyframes release-fly{0%{transform:translate(0,0) scale(.4);opacity:0}25%{opacity:1}100%{transform:translate(var(--dx),var(--dy)) rotate(160deg);opacity:0}}@keyframes release-glow{0%,100%{opacity:0}45%{opacity:.8}}
+.exchange-choice{display:inline-flex;align-items:center;gap:5px;margin:4px;padding:6px 9px;border:1px solid #8c7145;border-radius:7px}.exchange-choice input{accent-color:#e2b758;width:18px;height:18px}#exchange-zone:empty{display:none}
+@media(prefers-reduced-motion:reduce){.petrify-transition{filter:grayscale(1)}.release-transition{filter:none}.dust-fade{opacity:0}.release-light,.stone-dust{display:none}}
