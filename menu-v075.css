@@ -1,0 +1,29 @@
+/* MYTHRAVION 0.7.5 — responsive front-end and continuous golden mist. */
+[hidden]{display:none!important}
+.brand-screen,.difficulty-screen{isolation:isolate;background:radial-gradient(ellipse at 50% 45%,#24180d 0%,#100b08 54%,#050406 100%)}
+.menu-mist{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0;isolation:isolate}
+.menu-mist i{position:absolute;display:block;width:max(135vw,720px);height:max(65dvh,360px);left:50%;background:url('gold-mist-v074.webp') center/100% 100% no-repeat;mix-blend-mode:screen;will-change:transform,opacity;opacity:.65;transform:translate(-50%,0);animation:menu-mist-drift 15s ease-in-out infinite alternate}
+.menu-mist i:nth-child(1){top:-10%;animation-delay:-3s}
+.menu-mist i:nth-child(2){top:27%;animation:menu-mist-reverse 21s ease-in-out -7s infinite alternate;opacity:.53}
+.menu-mist i:nth-child(3){top:62%;animation-delay:-11s;animation-duration:19s;opacity:.45}
+@keyframes menu-mist-drift{0%{transform:translate(-65%,-9%) scale(1);opacity:.35}100%{transform:translate(-38%,8%) scale(1.19);opacity:.78}}
+@keyframes menu-mist-reverse{0%{transform:translate(-36%,0) scaleX(-1) scale(1.14);opacity:.37}100%{transform:translate(-64%,-12%) scaleX(-1) scale(.98);opacity:.68}}
+#home.brand-screen,#splash.brand-screen{padding-left:max(12px,env(safe-area-inset-left));padding-right:max(12px,env(safe-area-inset-right));padding-top:max(12px,env(safe-area-inset-top));padding-bottom:max(12px,env(safe-area-inset-bottom))}
+#home .brand-content,#splash .brand-content{width:min(100%,580px);gap:12px;z-index:auto}
+#home .menu-logo,#splash .splash-logo{display:block;width:100%;max-width:100%;height:auto;flex:none;mix-blend-mode:screen}
+#home .menu-buttons{width:min(100%,430px)}
+#home .menu-btn{min-height:47px;background:linear-gradient(165deg,#302313ef,#100c09ef)}
+#home .menu-btn.primary{background:linear-gradient(120deg,#f0d28e,#b77a33);box-shadow:none;color:#1e1207}
+#home .menu-btn.primary small{font-size:12px}
+.author-credit{display:block;margin-top:6px;font-size:12px;letter-spacing:.04em;text-transform:none;color:#e1cba3}
+/* The selection is a standalone page; the board remains hidden and inert until selection. */
+.difficulty-screen{position:fixed;inset:0;z-index:20;overflow-y:auto;display:flex;align-items:center;justify-content:center;padding:max(16px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(16px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
+#difficulty-panel.difficulty-card{position:relative;z-index:1;width:min(100%,430px);margin:auto;padding:20px 16px;border:1px solid #c5a05c;border-radius:16px;background:linear-gradient(155deg,#21180de8,#100c09e8);box-shadow:0 12px 44px #0008;text-align:center}
+#difficulty-panel h2{text-align:center;font:700 clamp(22px,6vw,28px) Georgia,serif;color:#f2d28b;margin:0 0 10px}
+#difficulty-panel p{text-align:center;margin:8px 0 16px;line-height:1.5}
+#difficulty-options label{text-align:left;min-height:74px;background:#2c2116e8}
+#difficulty-options label:focus-within{outline:2px solid #ffda8a;outline-offset:3px}
+.difficulty-back{display:block;margin:18px auto 0;padding:10px;border:1px solid #a17d41;border-radius:8px;width:max-content;text-decoration:none;color:#f1d29b;font-size:14px}
+/* No numbered or placeholder labels. The dashed border still denotes a legal placement space. */
+.slot.vacant{min-height:50px}
+@media (prefers-reduced-motion:reduce){.menu-mist i{animation:none!important;opacity:.52;will-change:auto}}
