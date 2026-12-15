@@ -114,7 +114,7 @@ function art(c,detail=false,state={}){
 // Keep ranges (5-5) and values with their units together without changing the database.
 function typography(s){return String(s).replace(/\bHP-(val|nál|ját|jáig|ból|ja|ra|jú)(?![\p{L}])/gu,(_,s)=>'ÉE-'+({val:'vel',nál:'nél',ját:'jét',jáig:'jéig',ból:'ből',ja:'je',ra:'re',jú:'jű'}[s])).replace(/\bHP\b/g,'ÉE').replace(/(\d)[-–](?=\d)/g,'$1\u2011').replace(/(\d) (?=(?:AP|ÉE|TE|VE)(?![\p{L}\p{N}]))/gu,'$1\u00a0')}
 function section(title,body){if(!body)return;const s=el('section','desc');s.append(el('h3','',title),el('p','',typography(body)));inside.append(s)}
-function open(c,state={},handCard=null){lastFocus=document.activeElement;popup.style.backgroundImage=`url("${c.detail_template_path}?v=33")`;popup.setAttribute('aria-label',c.name_hu+' – részletek');inside.replaceChildren();const top=el('div','top'),pic=art(c,true,state),facts=el('div','facts');top.append(pic,facts);const head=el('div');head.append(el('div','code',c.id+' · '+types[c.type]));if(shortName(c)!==c.name_hu)head.append(el('h2','full-title',c.name_hu));inside.append(head,top);
+function open(c,state={},handCard=null){lastFocus=document.activeElement;popup.style.backgroundImage=`url("${c.detail_template_path}?v=33")`;popup.setAttribute('aria-label',c.name_hu+' – részletek');inside.replaceChildren();const top=el('div','top'),pic=art(c,true,state),facts=el('div','facts');top.append(pic,facts);const head=el('div');head.append(el('div','code',types[c.type]));if(shortName(c)!==c.name_hu)head.append(el('h2','full-title',c.name_hu));inside.append(head,top);
 if(handCard){
  const legal=g.legalPlay(0,handCard.uid);
  const b=el('button','play-from-info',legal.ok?'Kijátszás · '+c.play_ap+' AP':'Nem játszható ki');
@@ -200,5 +200,5 @@ $('start').onclick=()=>action(()=>{g.ready(0);g.ready(1);opponentTurn()});
 $('end').onclick=()=>action(()=>{g.endTurn(g.active);selected=null;opponentTurn()});
 $('cancel').onclick=()=>{selected=null;msg('');render()};
 $('opp').onclick=()=>action(()=>{const p=g.players[1];for(const c of p.hand){const l=g.legalPlay(1,c.uid);if(l.ok){g.play(1,c.uid,l.targets[0]);return}}throw Error('Az ellenfélnek nincs szabályosan kijátszható lapja.')});
-fetch('data/cards.json?v=33',{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error('Az adatbázis nem érhető el.');return r.json()}).then(data=>{g=new Mythravion.Game(data);back=data.card_back_path||back;render()}).catch(e=>{$('status').textContent=e.message});
+fetch('data/cards.json?v=42',{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error('Az adatbázis nem érhető el.');return r.json()}).then(data=>{g=new Mythravion.Game(data);back=data.card_back_path||back;render()}).catch(e=>{$('status').textContent=e.message});
 </script></body></html>
