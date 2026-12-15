@@ -1,0 +1,161 @@
+<!doctype html><html lang="hu"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>MYTHRAVION – Játékmotor próba 0.1</title><style>
+*{box-sizing:border-box}body{margin:0;background:#101013;color:#f6e8cb;font:16px system-ui,sans-serif}button,input,select{font:inherit}button,a,select{touch-action:manipulation}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #f1c971;outline-offset:3px}main{max-width:1120px;margin:auto;padding:16px 12px 32px}header{display:flex;align-items:center;justify-content:space-between;gap:12px}h1{font:700 clamp(19px,5vw,32px) Georgia,serif;color:#e9c77e;margin:12px 0}a{color:#f1d29b}header a{border:1px solid #a17d41;border-radius:8px;padding:10px;text-decoration:none;font-size:14px;white-space:nowrap}.filters{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}input,select{width:100%;min-width:0;border:1px solid #967440;background:#23201c;color:#fff0d3;border-radius:8px;padding:10px}#status{font-size:14px;color:#d6c7ac;margin:10px 0}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:12px}.tile{display:block;width:100%;border:1px solid #9c793d;padding:0;border-radius:9px;overflow:hidden;background:#211a11;cursor:pointer;color:inherit}.art{position:relative;width:100%;aspect-ratio:3/4;container-type:inline-size;isolation:isolate}.art img{display:block;width:100%;height:100%;object-fit:contain}.name{position:absolute;left:17%;width:66%;top:83%;height:11%;display:flex;align-items:center;justify-content:center;text-align:center;color:#17100a;font:900 7.8cqw/1.02 Georgia,serif;text-transform:uppercase;overflow:hidden;overflow-wrap:anywhere}.art.ifh:not(.portrait) .name{top:72%;height:9%}.stat{position:absolute;top:87%;height:10%;width:15%;display:grid;place-items:center;color:#f9d47b;text-shadow:0 1px 2px #000;font:900 8.5cqw/1 Georgia,serif}.te{left:18%}.ve{left:50%}.hp{left:82%}.tile:hover{border-color:#f8d58a}.shade{position:fixed;inset:0;display:grid;place-items:center;background:#000b;padding:8px;z-index:10}.shade[hidden]{display:none}.popup{position:relative;width:min(96vw,69dvh,570px);aspect-ratio:3/4;container-type:inline-size;background-size:100% 100%;background-repeat:no-repeat;color:#21170d;font-family:Georgia,serif;isolation:isolate}.close{position:absolute;right:2%;top:2%;width:20%;height:15%;border:0;background:transparent;cursor:pointer;border-radius:50%}.inside{position:absolute;left:13%;right:13%;top:16%;bottom:13%;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;padding:0 1% 2%;font-size:3.7cqw;line-height:1.27}.top{display:grid;grid-template-columns:42% 1fr;gap:4%;align-items:start}.facts{display:grid;gap:1.4cqw;min-width:0}.fact{display:flex;align-items:baseline;justify-content:space-between;gap:3px;font-weight:bold;font-size:3.5cqw}.fact span:last-child{white-space:nowrap}h2{font-size:4.5cqw;line-height:1.1;text-align:center;margin:1cqw 0 2cqw;overflow-wrap:anywhere}.code{font-size:2.7cqw;text-align:center;margin:0 0 2cqw;color:#5a4733}.desc{margin:3cqw 0 0;text-align:center}.desc h3{font-size:4.3cqw;line-height:1.1;margin:0 0 1.5cqw}.desc p{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}.error{color:#ffb3a6}.note{font-size:13px;color:#bfb29e}body.modal{overflow:hidden}@media(max-width:350px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}}@media(orientation:landscape) and (max-height:500px){.shade{overflow:auto;display:block}.popup{width:min(90vw,440px);margin:8px auto}}
+
+/* V2: safe text placement, single-line card names and transparent popup. */
+.name{left:18%;width:64%;top:85.8%;height:6.7%;padding:0;white-space:nowrap;overflow-wrap:normal;word-break:normal;line-height:1.05;font-size:7.8cqw;overflow:hidden}
+.art.ifh:not(.portrait) .name{top:74.2%;height:5.1%}
+.name>span,.stat>span{display:block;flex:none;white-space:nowrap;max-width:none;width:max-content;line-height:1.05}
+.stat{white-space:nowrap;overflow:hidden}
+.popup{background-color:transparent}
+.inside{left:13.5%;right:13.5%;top:16%;bottom:13.5%;padding:0 1% 2%;overflow-x:hidden;overflow-y:auto;scrollbar-width:none;-ms-overflow-style:none;line-height:1.32;font-size:3.7cqw;touch-action:pan-y}
+.inside::-webkit-scrollbar,.shade::-webkit-scrollbar{display:none;width:0;height:0}
+.shade{scrollbar-width:none}
+.top{grid-template-columns:40% minmax(0,1fr);gap:3.5%;align-items:center}
+.facts{gap:1.3cqw;min-width:0}
+.fact{display:flex;align-items:baseline;justify-content:space-between;gap:.9cqw;min-width:0;font-size:3.4cqw;line-height:1.15;white-space:nowrap}
+.fact span{flex:none;white-space:nowrap}
+.code{font-size:2.7cqw;margin:0 0 2.1cqw;line-height:1.1;white-space:nowrap}
+.desc{margin:2.5cqw 0 0;text-align:center}
+.desc h3{font-size:4.05cqw;line-height:1.15;margin:0 0 1.2cqw;text-wrap:balance;overflow-wrap:normal}
+.desc p{white-space:pre-line;overflow-wrap:break-word;word-break:normal;hyphens:none;text-wrap:pretty;line-height:1.32;margin:0}
+
+/* V3 – coordinate-locked vector text, no visible popup scrollbar. */
+.art .overlay{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;overflow:hidden}
+.overlay text{font-family:Georgia,"Times New Roman",serif;font-weight:700;text-anchor:middle;dominant-baseline:central}
+.overlay .label{fill:#17100a}.overlay .value{fill:#f9d47b;stroke:#201508;stroke-width:.8;paint-order:stroke fill}
+.inside{left:13.5%;right:13.5%;top:16%;bottom:13.5%;padding:0 1.5% 2%;overflow-x:hidden!important;overflow-y:scroll!important;scrollbar-width:none!important;-ms-overflow-style:none!important;scrollbar-gutter:auto!important;touch-action:pan-y}
+.inside::-webkit-scrollbar,.inside *::-webkit-scrollbar,.shade::-webkit-scrollbar{display:none!important;width:0!important;height:0!important;background:transparent!important}
+.shade{scrollbar-width:none!important;-ms-overflow-style:none!important}
+.full-title{font-size:4.1cqw;line-height:1.15;text-align:center;margin:0 0 2cqw;overflow-wrap:break-word;text-wrap:balance}
+.desc p{overflow-wrap:break-word;hyphens:none;word-break:normal;text-wrap:pretty}
+@media(orientation:landscape) and (max-height:500px){.shade{display:grid;overflow:hidden}.popup{width:min(94vw,68dvh,570px);margin:0}}
+
+
+main{max-width:720px;padding:12px 12px 32px}header{flex-wrap:wrap}h1{font-size:23px}
+button{cursor:pointer;color:#ffe8b9;background:#272018;border:1px solid #ab8747;border-radius:7px;padding:9px;min-height:40px}button:disabled{opacity:.5;cursor:default}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}.bar button{flex:1}
+.zone{background:#1b1a1a;border:1px solid #80653e;border-radius:10px;padding:10px;margin:10px 0}
+.zone h2{font:700 17px Georgia,serif;color:#f0d194;margin:0 0 8px;text-align:left}
+.zone p{font-size:13px;margin:6px 0;color:#e0cba5}
+.slots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:7px 0}
+.slot{min-width:0;min-height:50px;border:1px dashed #9c8050;border-radius:7px;padding:5px;text-align:center;background:#151515;font-size:12px;display:flex;flex-direction:column;gap:4px;justify-content:center}
+.slot .tile{width:min(100%,130px);margin:auto;min-height:0}.slot.target{border:2px solid #f7d780}.slot.target>button{background:#62501e}
+.hand-scroll{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:5px 2px;overscroll-behavior-x:contain}.hand-scroll::-webkit-scrollbar{display:none}
+.hand-card{flex:0 0 clamp(100px,31vw,160px);min-width:0;display:flex;flex-direction:column;gap:5px}.hand-card .tile{min-height:0}.hand-card>button:last-child{font-size:12px}
+.back-small{width:23px;aspect-ratio:3/4;object-fit:contain}.mini{display:flex;gap:3px;flex-wrap:wrap}
+.selected{color:#ffe8a1;font-weight:bold}#message{min-height:20px;color:#f6d48c;font-size:13px}#log{white-space:pre-wrap;font-size:12px;max-height:180px;overflow:auto;scrollbar-width:none;color:#d9caaa}#log::-webkit-scrollbar{display:none}
+.controls{position:sticky;bottom:0;background:#101013ee;padding:8px 0;z-index:2}
+@media(max-width:360px){main{padding:8px}.zone{padding:6px}.slot{padding:3px}}
+</style></head><body><main><header><h1>MYTHRAVION · Motor 0.1</h1><a href="index.html">← Főmenü</a></header>
+<p class="note">Ideiglenes tesztfelület. Kijátszás és körrendszer; támadás, teljes képesség- és csapdarendszer még nincs. Az ellenfél próbalépése nem mesterséges intelligencia.</p>
+<div id="status" role="status">Betöltés…</div><div id="message" role="status"></div>
+<div class="bar"><button id="restart" disabled>Új mérkőzés</button><button id="mulligan" disabled>Kezdőkéz cseréje</button><button id="start" disabled>Kezdés</button></div>
+<section id="enemy" class="zone"></section><section id="own" class="zone"></section>
+<section class="zone"><h2>Saját kéz – oldalra görgethető</h2><div id="hand" class="hand-scroll"></div><div id="selection" class="selected"></div></section>
+<div class="bar controls"><button id="cancel" disabled>Kijelölés törlése</button><button id="opp" disabled>Ellenfél próbalépése</button><button id="end" disabled>Kör befejezése</button></div>
+<section class="zone"><h2>Eseménynapló</h2><div id="log"></div></section></main>
+<div id="shade" class="shade" hidden><section id="popup" class="popup" role="dialog" aria-modal="true" aria-label="Kártya részletei"><button class="close" id="close" type="button" aria-label="Bezárás"></button><div id="inside" class="inside"></div></section></div>
+<script src="game.js?v=1"></script><script>'use strict';
+const $=id=>document.getElementById(id), types={ifh:'IFH',weapon:'Fegyver',armor:'Védelmi felszerelés',relic:'Ereklye',wall:'Fal',trap:'Csapda'};let cards=[],lastFocus=null;const shade=$('shade'),popup=$('popup'),inside=$('inside');
+function el(tag,cls,text){const x=document.createElement(tag);if(cls)x.className=cls;if(text!==undefined)x.textContent=text;return x}
+function fitNames(root){
+  // Measure actual rendered glyphs after layout; do not let a long name wrap.
+  root.querySelectorAll('.name,.stat').forEach(n=>{
+    const text=n.firstElementChild;if(!text||!n.clientWidth||!n.clientHeight)return;
+    text.style.fontSize='';const max=parseFloat(getComputedStyle(n).fontSize);
+    const w=n.clientWidth,h=n.clientHeight;
+    const r=text.getBoundingClientRect();
+    if(!r.width||!r.height)return;
+    let size=max*Math.min(1,(w-.7)/r.width,(h-.5)/r.height);
+    text.style.fontSize=Math.max(1,size)+'px';
+    // Font metrics can differ slightly after scaling; verify the fitted size.
+    for(let i=0;i<5&&(text.getBoundingClientRect().width>w||text.getBoundingClientRect().height>h);i++){
+      size*=.97;text.style.fontSize=Math.max(1,size)+'px';
+    }
+  });
+  root.querySelectorAll('.fact').forEach(f=>{
+    f.style.fontSize='';const max=parseFloat(getComputedStyle(f).fontSize);
+    if(!f.clientWidth)return;
+    const [label,value]=f.children;
+    const needed=label.getBoundingClientRect().width+value.getBoundingClientRect().width+parseFloat(getComputedStyle(f).columnGap)+1;
+    if(needed>f.clientWidth)f.style.fontSize=(max*f.clientWidth/needed*.98)+'px';
+  });
+}
+const shortNames = {"GR-022": "Szigony", "GR-024": "Buzogány", "GR-025": "Lándzsa", "GR-026": "Harpé", "GR-027": "Aigisz", "GR-028": "Páncél", "GR-029": "Hádész sisakja", "GR-030": "Oroszlánbőr", "GR-032": "Tükörpajzs", "GR-034": "Szelence", "GR-035": "Saru", "GR-036": "Nektár", "GR-046": "Oltalom", "GR-047": "Szirének", "GR-048": "Átok", "GR-049": "Bosszú", "GR-050": "Szüsziphosz", "GR-051": "Moirák", "GR-052": "Aranyalma", "GR-045": "Faló"};
+const shortName=c=>shortNames[c.id]||c.name_hu;
+const svgNS='http://www.w3.org/2000/svg';
+const measure=document.createElement('canvas').getContext('2d');
+function svgText(svg,text,x,y,maxWidth,maxSize,cls){
+  let size=maxSize;measure.font=`700 ${size}px Georgia, "Times New Roman", serif`;
+  const width=measure.measureText(text).width;
+  if(width>maxWidth)size=Math.floor(size*maxWidth/width*10)/10;
+  const node=document.createElementNS(svgNS,'text');
+  for(const [k,v] of Object.entries({x,y,'font-size':size,'class':cls}))node.setAttribute(k,v);
+  node.textContent=text;svg.append(node);
+}
+function art(c,detail=false,state={}){
+  const a=el('div','art '+c.type+(detail?' portrait':''));const im=el('img');
+  im.src=detail?c.detail_image_path:c.image_path;im.alt='';im.loading=detail?'eager':'lazy';
+  const svg=document.createElementNS(svgNS,'svg');svg.setAttribute('class','overlay');svg.setAttribute('viewBox','0 0 300 400');svg.setAttribute('aria-hidden','true');
+  const ifhFront=c.type==='ifh'&&!detail;
+  svgText(svg,shortName(c).toLocaleUpperCase('hu'),150,ifhFront?307:357,184,ifhFront?21:23,'label');
+  if(ifhFront)for(const [k,x] of [['te',77],['ve',173],['hp',269]])svgText(svg,String(state[k]??c[k]),x,367,38,25,'value');
+  a.append(im,svg);return a;
+}
+// Keep ranges (5-5) and values with their units together without changing the database.
+function typography(s){return String(s).replace(/\bHP-(val|nál|ját|jáig|ból|ja|ra|jú)(?![\p{L}])/gu,(_,s)=>'ÉE-'+({val:'vel',nál:'nél',ját:'jét',jáig:'jéig',ból:'ből',ja:'je',ra:'re',jú:'jű'}[s])).replace(/\bHP\b/g,'ÉE').replace(/(\d)[-–](?=\d)/g,'$1\u2011').replace(/(\d) (?=(?:AP|ÉE|TE|VE)(?![\p{L}\p{N}]))/gu,'$1\u00a0')}
+function section(title,body){if(!body)return;const s=el('section','desc');s.append(el('h3','',title),el('p','',typography(body)));inside.append(s)}
+function open(c,state={}){lastFocus=document.activeElement;popup.style.backgroundImage=`url("${c.detail_template_path}?v=33")`;popup.setAttribute('aria-label',c.name_hu+' – részletek');inside.replaceChildren();const top=el('div','top'),pic=art(c,true,state),facts=el('div','facts');top.append(pic,facts);const head=el('div');head.append(el('div','code',c.id+' · '+types[c.type]));if(shortName(c)!==c.name_hu)head.append(el('h2','full-title',c.name_hu));inside.append(head,top);
+const fact=(label,value)=>{if(value===null||value===undefined)return;const f=el('div','fact');f.append(el('span','',label),el('span','',typography(value)));facts.append(f)};fact('Támadóerő:',state.te??c.te);fact('Védekezőerő:',state.ve??c.ve);fact('Életerő:',state.hp??c.hp);fact('Kijátszás:',c.play_ap==null?null:c.play_ap+' AP');fact('Támadás:',c.attack_ap==null?null:c.attack_ap+' AP');fact('Képesség:',c.ability_ap==null?null:c.ability_ap+' AP');section('Kijátszási feltétel',c.play_condition_hu);section('Aktiválási feltétel',c.trigger_hu);section((c.effect_name_hu||'Hatás').replace(/:$/,''),c.effect_hu);shade.hidden=false;document.body.classList.add('modal');inside.scrollTop=0;requestAnimationFrame(()=>{fitNames(inside);$('close').focus({preventScroll:true})})}
+function close(){shade.hidden=true;document.body.classList.remove('modal');if(lastFocus)lastFocus.focus()}
+$('close').addEventListener('click',close);shade.addEventListener('click',e=>{if(e.target===shade)close()});inside.addEventListener('click',e=>{if(e.target.closest('.art'))close()});document.addEventListener('keydown',e=>{if(shade.hidden)return;if(e.key==='Escape')close();if(e.key==='Tab'){e.preventDefault();(document.activeElement===$('close')?inside:$('close')).focus()}});inside.tabIndex=0;document.addEventListener('keydown',e=>{if(!shade.hidden&&['ArrowDown','ArrowUp','PageDown','PageUp'].includes(e.key)){e.preventDefault();inside.scrollBy(0,({ArrowDown:35,ArrowUp:-35,PageDown:inside.clientHeight*.8,PageUp:-inside.clientHeight*.8})[e.key])}});
+
+
+let g=null,selected=null,back='cards/BACK.webp';
+const msg=s=>$('message').textContent=s;
+function action(fn){try{fn();msg('');render()}catch(e){msg(e.message)}}
+function button(label,fn,disabled=false){const b=el('button','',label);b.type='button';b.disabled=disabled;b.onclick=fn;return b}
+function tile(c){const b=el('button','tile');b.type='button';b.setAttribute('aria-label',g.def(c).name_hu+' – részletek');b.append(art(g.def(c),false,g.stats(c)));b.onclick=()=>open(g.def(c),g.stats(c));return b}
+function hiddenCard(){const im=el('img','back-small');im.src=back;im.alt='Lefordított lap';return im}
+function pick(c){selected=c.uid;msg('Válassz egy kiemelt célmezőt.');render()}
+function placeAt(j){action(()=>{g.play(0,selected,j);selected=null})}
+function zone(i,id){
+ const p=g.players[i],z=$(id);z.replaceChildren(el('h2','',i?'Ellenfél':'Saját játéktér'),el('p','',`Szentély: ${p.sanctuary}/100 ÉE · ${p.ap} AP · ${p.turn}. saját kör`),el('p','',`Húzópakli: ${p.deck.length} · Dobópakli: ${p.discard.length} · IFH-lehelyezések: ${p.placements}`));
+ if(i){const hand=el('div','mini');p.hand.forEach(()=>hand.append(hiddenCard()));z.append(el('p','','Kéz: '+p.hand.length),hand)}
+ const csel=g.players[0].hand.find(c=>c.uid===selected),dsel=csel&&g.def(csel),legal=csel&&g.legalPlay(0,csel.uid);
+ for(const [kind,arr,label] of [['slot',p.slots,'IFH / csapda'],['wall',p.walls,'Fal'],['relic',[p.relic],'Ereklye']]){
+  const row=el('div','slots');
+  arr.forEach((c,j)=>{
+   const target=!i&&legal?.ok&&legal.targets.includes(j)&&((kind==='slot'&&['ifh','trap','weapon','armor'].includes(dsel.type))||(kind==='wall'&&dsel.type==='wall')||(kind==='relic'&&dsel.type==='relic'));
+   const cell=el('div','slot'+(target?' target':''));cell.append(el('span','',label+(kind==='relic'?'':' '+(j+1))));
+   if(c){
+    const d=g.def(c);
+    if(d.type==='trap'&&i)cell.append(hiddenCard());
+    else if(d.type==='wall')cell.append(button(`${c.hp}/${c.maxHp} ÉE`,()=>open(d,g.stats(c))));
+    else {cell.append(tile(c));if(d.type==='trap')cell.append(el('span','','Lefordítva (saját)'));if(c.suppressed)cell.append(el('span','','Képesség blokkolva'))}
+    for(const k of ['weapon','armor'])if(c[k])cell.append(button(g.def(c[k]).name_hu,()=>open(g.def(c[k]))));
+    if(!i&&kind==='slot'&&g.phase==='play'&&g.active===0)cell.append(button('Eltávolítás · 1 AP',()=>action(()=>{g.remove(0,j);selected=null}),p.ap<1))
+   }else cell.append(el('span','','Üres'));
+   if(target)cell.append(button('Ide helyezés',()=>placeAt(j)));
+   row.append(cell)
+  });z.append(row)
+ }
+}
+function render(){
+ if(!g)return;
+ const p=g.players[0],q=g.players[1];if(g.phase!=='play'||g.active!==0||!p.hand.some(c=>c.uid===selected))selected=null;
+ $('status').textContent=g.phase==='setup'?'Kezdőkéz ellenőrzése':g.phase==='finished'?(g.result.winner===null?'Döntetlen':g.result.winner===0?'Győzelem':'Vereség'):(g.active===0?'Te következel':'Az ellenfél következik');
+ $('restart').disabled=false;$('mulligan').disabled=g.phase!=='setup'||p.mulligan||p.ready;$('start').disabled=g.phase!=='setup';$('end').disabled=g.phase!=='play';$('end').textContent=g.active===0?'Kör befejezése':'Ellenfél körének vége';$('opp').disabled=g.phase!=='play'||g.active!==1;$('cancel').disabled=!selected;
+ zone(1,'enemy');zone(0,'own');const hand=$('hand'),old=hand.scrollLeft;hand.replaceChildren();
+ for(const c of p.hand){const col=el('div','hand-card'),l=g.legalPlay(0,c.uid);col.append(tile(c),button(selected===c.uid?'Kijelölve':l.ok?'Kijátszás · 1 AP':'Nem játszható ki',()=>pick(c),!l.ok));if(g.phase==='play'&&g.active===0&&!l.ok)col.append(el('small','note',l.reason));hand.append(col)}hand.scrollLeft=old;
+ $('selection').textContent=selected?'Kijelölve: '+g.def(p.hand.find(c=>c.uid===selected)).name_hu:'';
+ $('log').textContent=g.log.slice(-30).reverse().join('\n');
+}
+$('restart').onclick=()=>action(()=>{g.reset();selected=null});
+$('mulligan').onclick=()=>action(()=>g.mulligan(0));
+$('start').onclick=()=>action(()=>{g.ready(0);g.ready(1)});
+$('end').onclick=()=>action(()=>{g.endTurn(g.active);selected=null});
+$('cancel').onclick=()=>{selected=null;msg('');render()};
+$('opp').onclick=()=>action(()=>{const p=g.players[1];for(const c of p.hand){const l=g.legalPlay(1,c.uid);if(l.ok){g.play(1,c.uid,l.targets[0]);return}}throw Error('Az ellenfélnek nincs szabályosan kijátszható lapja.')});
+fetch('data/cards.json?v=33',{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error('Az adatbázis nem érhető el.');return r.json()}).then(data=>{g=new Mythravion.Game(data);back=data.card_back_path||back;render()}).catch(e=>{$('status').textContent=e.message});
+</script></body></html>
