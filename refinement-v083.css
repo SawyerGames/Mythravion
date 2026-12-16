@@ -1,0 +1,51 @@
+/* V0.8.3: symmetric, independently sized battle zones. No rule or audio changes. */
+#battle-main{
+ --bw:min(100vw,600px);--hand-h:calc((var(--bw) - 16px)/3 + 2px);
+ grid-template-rows:clamp(26px,5dvh,52px) minmax(0,1fr) clamp(17px,4dvh,42px) minmax(0,1fr) var(--hand-h) clamp(30px,7.4dvh,66px);
+ gap:2px;padding:max(3px,env(safe-area-inset-top)) 0 max(3px,env(safe-area-inset-bottom));
+}
+#battle-main .side{padding:0 2%;gap:2px;grid-template-rows:minmax(0,44fr) minmax(0,15fr) minmax(0,41fr)}
+#battle-main .enemy{grid-template-areas:'temple' 'walls' 'units'}
+#battle-main .own{grid-template-rows:minmax(0,41fr) minmax(0,15fr) minmax(0,44fr);grid-template-areas:'units' 'walls' 'temple'}
+#battle-main .temple-stack{--hp-h:min(32cqh,12cqw,48px);grid-template-rows:minmax(0,1fr) min(32%,11.52cqw,48px);gap:0;overflow:visible}
+#battle-main .temple{width:100%;height:100%;min-height:0;align-items:end;overflow:visible}
+#battle-main .temple img{width:auto;height:100%;max-width:88%;object-fit:contain;object-position:center bottom;transform:translateY(2px)}
+#battle-main .temple-hp{width:min(48cqw,calc(var(--hp-h) * 3.787));height:100%;margin-top:-2px;align-self:start}
+#battle-main .temple-hp strong{font-size:clamp(9px,3.65cqw,19px)}
+#battle-main .ap{bottom:0;max-width:24%;height:var(--hp-h);width:24%;align-items:center;justify-content:center;gap:2px}
+#battle-main .enemy .ap{height:var(--hp-h);width:23%;left:0}
+#battle-main .own .ap{right:0;width:25%;max-width:25%}
+#battle-main .enemyhand{position:absolute;left:76%;right:0;bottom:0;width:24%;height:var(--hp-h);background:none!important;display:flex;align-items:center;justify-content:center;gap:5px;padding:1px 0;overflow:visible}
+#battle-main .enemyhand img{height:82%;width:auto;max-width:40%;aspect-ratio:3/4;object-fit:contain;filter:drop-shadow(0 1px 2px #0009)}
+#battle-main .enemyhand b{font-size:clamp(12px,4cqw,22px);color:#fff4d7;text-shadow:0 1px 3px #000,1px 0 2px #000,-1px 0 2px #000}
+#battle-main .units{gap:4px}
+#battle-main .slot>.tile{width:min(100cqw,75cqh);max-height:100%;height:auto;aspect-ratio:3/4;min-width:0}
+#battle-main .slot .tile .art,#battle-main .hand-card .tile .art{position:relative;display:block;width:100%;height:100%;min-width:0;max-width:none;aspect-ratio:3/4;margin:0;padding:0;container-type:inline-size}
+#battle-main .hand-card .tile .art img,#battle-main .slot .tile .art img{width:100%;height:100%;object-fit:contain;display:block}
+#battle-main .divider{height:100%;min-height:0;padding:1px 10%;overflow:visible;display:flex;align-items:center;justify-content:center}
+#battle-main .divider img{width:100%;height:100%;max-height:100%;object-fit:contain;object-position:center;display:block;flex-shrink:1}
+#battle-main .hand{background:none!important;padding:1px 2px;min-height:0;height:100%;overflow:hidden}
+#battle-main #hand{gap:4px;padding:0;min-height:0;align-items:center;height:100%;overflow-x:auto;overflow-y:hidden}
+#battle-main .hand-card{flex:0 0 calc((100% - 12px)/4);width:calc((100% - 12px)/4);aspect-ratio:3/4;height:auto;min-height:0;max-height:none;min-width:0;display:block;position:relative}
+#battle-main .hand-card>.tile{display:block;width:100%;height:100%;aspect-ratio:3/4;padding:0;margin:0;min-height:0;max-height:none;max-width:none;overflow:hidden;border-radius:5%}
+#battle-main .battle-overlay,#battle-main #message{bottom:calc(var(--hand-h) + clamp(30px,7.4dvh,66px) + 6px)}
+#battle-main #setup-panel{bottom:auto}
+/* Cloud opacity comes from an alpha-only wispy texture; the layer is never clickable. */
+#battle-main>.battle-clouds{z-index:0;pointer-events:none;position:absolute;inset:0;overflow:hidden}
+#battle-main>.topline,#battle-main>.side,#battle-main>.divider,#battle-main>.hand,#battle-main>.controls{position:relative;z-index:1}
+#battle-main .battle-clouds i{background-image:url('battlefield-v08/CLOUD_WISP.webp');filter:none;opacity:.58;height:38%;left:-35%;width:170%;animation-duration:34s;mix-blend-mode:normal}
+#battle-main .battle-clouds i:nth-child(2){opacity:.46;animation-duration:43s}
+#battle-main .battle-clouds i:nth-child(3){opacity:.55;animation-duration:39s}
+#battle-main .battle-clouds i:nth-child(4){opacity:.48;animation-duration:48s}
+/* Portrait table fills the scene; no 90-degree rotation or perspective squashing. */
+#fate-screen{--coin-size:min(23vw,12dvh,135px)}
+#fate-screen .fate-table{inset:0;width:100%;height:100%;aspect-ratio:auto;transform:none;filter:none}
+#fate-screen .fate-table img{inset:0;width:100%;height:100%;object-fit:fill;transform:none}
+#fate-screen .fate-vignette{box-shadow:inset 0 0 85px 16px #130c0570;background:linear-gradient(#130b05a0,transparent 27%,transparent 75%,#130b0590)}
+#fate-screen .fate-shadow{filter:blur(5px)}
+#fate-screen .fate-anchor,#fate-screen .fate-shadow{top:59%}
+#fate-screen .fate-result,#fate-screen .fate-title,#fate-screen .fate-subtitle{text-shadow:0 2px 5px #000,0 0 18px #100600,0 0 3px #000}
+@media(prefers-reduced-motion:reduce){#battle-main .battle-clouds i{animation:none;will-change:auto}}
+/* Absolute counter belongs to the entire temple stack, not a removed grid area. */
+#battle-main .temple-stack>.enemyhand{grid-area:auto;justify-self:auto;align-self:auto;left:auto;right:0;width:24%;bottom:2px}
+#battle-main .temple-hp{width:min(48cqw,calc(var(--hp-h) * 4.25))}
