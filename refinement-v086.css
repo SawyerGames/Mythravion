@@ -1,0 +1,33 @@
+/* V0.8.6: arena gate, larger walls, denser one-way drifting clouds. */
+#arena-panel.difficulty-card{position:relative;z-index:2;width:min(100%,430px);margin:auto;padding:20px 16px;border:1px solid #c5a05c;border-radius:16px;background:linear-gradient(155deg,#21180d,#100c09);box-shadow:0 12px 44px #0008;text-align:center}
+#arena-panel h2{font:700 clamp(22px,6vw,28px) Georgia,serif;color:#f2d28b;margin:0 0 18px;text-align:center}
+.arena-options{display:grid;gap:8px}
+.arena-options button{display:grid;gap:4px;text-align:left;padding:12px 15px;min-height:67px;background:#2c2116;border:1px solid #94703a;border-radius:9px;color:#f2d28b}
+.arena-options strong{font:700 18px Georgia,serif;letter-spacing:.07em}
+.arena-options small{font:13px/1.3 system-ui;color:#e1d3b9}
+.arena-options button:disabled{opacity:.66;cursor:default}
+.arena-options button:not(:disabled):active{background:#49361c}
+#arena-back{background:#21180d;margin:18px auto 0}
+/* Reserve a larger row, with a deliberately small overlap at the foot of the wall. */
+#battle-main .enemy{grid-template-rows:minmax(0,41fr) minmax(0,22fr) minmax(0,37fr)}
+#battle-main .own{grid-template-rows:minmax(0,37fr) minmax(0,22fr) minmax(0,41fr)}
+#battle-main .walls{gap:2%;align-items:center}
+#battle-main .walls>.wall{display:block;flex:0 0 31%;width:31%;max-width:31%;height:auto;aspect-ratio:1000/390;max-height:100%;min-height:0;position:relative}
+#battle-main .walls>.wall>img{position:absolute;inset:0 0 5px;width:100%;height:calc(100% - 5px);object-fit:contain;object-position:center bottom}
+#battle-main .walls>.wall .wall-hp{position:absolute;bottom:0;left:50%;transform:translateX(-50%);margin:0;white-space:nowrap;font-size:clamp(8px,2.4cqw,12px);padding:1px 5px;line-height:1.05;z-index:1}
+/* Each band has two staggered passes. All eight travel left to right, never reverse. */
+#battle-main .battle-clouds i:nth-child(n){left:0;width:140%;height:34%;opacity:1;filter:brightness(1.32);animation:cloud-flow-086 21s linear infinite;will-change:transform;mix-blend-mode:normal}
+#battle-main .battle-clouds i:nth-child(1),#battle-main .battle-clouds i:nth-child(2){top:-5%;animation-duration:20s}
+#battle-main .battle-clouds i:nth-child(1){animation-delay:-5s}
+#battle-main .battle-clouds i:nth-child(2){animation-delay:-15s}
+#battle-main .battle-clouds i:nth-child(3),#battle-main .battle-clouds i:nth-child(4){top:20%;animation-duration:24s}
+#battle-main .battle-clouds i:nth-child(3){animation-delay:-9s}
+#battle-main .battle-clouds i:nth-child(4){animation-delay:-21s}
+#battle-main .battle-clouds i:nth-child(5),#battle-main .battle-clouds i:nth-child(6){top:46%;animation-duration:22s}
+#battle-main .battle-clouds i:nth-child(5){animation-delay:-4s}
+#battle-main .battle-clouds i:nth-child(6){animation-delay:-15s}
+#battle-main .battle-clouds i:nth-child(7),#battle-main .battle-clouds i:nth-child(8){top:72%;animation-duration:26s}
+#battle-main .battle-clouds i:nth-child(7){animation-delay:-10s}
+#battle-main .battle-clouds i:nth-child(8){animation-delay:-23s}
+@keyframes cloud-flow-086{from{transform:translate3d(-100%,0,0)}to{transform:translate3d(72%,0,0)}}
+@media(prefers-reduced-motion:reduce){#battle-main .battle-clouds i:nth-child(n){animation:none;transform:translate3d(-16%,0,0);will-change:auto}#battle-main .battle-clouds i:nth-child(even){display:none}}
