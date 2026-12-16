@@ -1,0 +1,19 @@
+/* V0.8.7 — five controls and a read-only, two-column hand viewer. */
+#battle-main .controls{gap:clamp(4px,2cqw,10px);padding-inline:3%;}
+#battle-main .controls .iconbtn{width:min(16cqw,6.4dvh,58px);height:auto;max-height:100%;max-width:none;flex:0 0 auto;aspect-ratio:1;}
+body.hand-view-open #battle-main{visibility:hidden;pointer-events:none;}
+#hand-view[hidden]{display:none!important;}
+#hand-view{position:fixed;inset:0;z-index:62;isolation:isolate;display:flex;flex-direction:column;overflow:hidden;background:radial-gradient(ellipse at 50% 42%,#2b1d0e,#100b08 58%,#050406 100%);padding:max(8px,env(safe-area-inset-top)) max(9px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(9px,env(safe-area-inset-left));color:#ffe4aa;}
+#hand-view .menu-mist{z-index:0;}
+.hand-view-header{position:relative;z-index:1;flex:none;display:grid;grid-template-columns:clamp(38px,12vw,54px) minmax(0,1fr) clamp(38px,12vw,54px);align-items:center;padding-bottom:8px;gap:5px;}
+#hand-view-title{grid-column:2;margin:0;text-align:center;font:700 clamp(20px,5.6vw,30px)/1.2 Georgia,serif;color:#f6d491;text-shadow:0 2px 8px #000;}
+#hand-view-close{grid-column:3;display:block;width:100%;aspect-ratio:1;padding:0;min-height:0;line-height:0;border:0;background:none;border-radius:12%;}
+#hand-view-close img{display:block;width:100%;height:100%;object-fit:contain;}
+.hand-view-scroll{position:relative;z-index:1;flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;touch-action:pan-y;scrollbar-width:thin;scrollbar-color:#b38a43 transparent;}
+.hand-view-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(8px,2.8vw,16px);width:min(100%,560px);margin-inline:auto;padding:4px 3px 12px;align-content:start;}
+.hand-view-card{display:block;min-width:0;min-height:0;width:100%;aspect-ratio:3/4;padding:0;border:0;border-radius:5%;overflow:hidden;line-height:0;background:#1b140e;box-shadow:0 3px 10px #0009;}
+.hand-view-card .art{width:100%;height:100%;aspect-ratio:3/4;border-radius:5%;overflow:hidden;}
+.hand-view-card .art img{display:block;width:100%;height:100%;object-fit:contain;}
+.hand-view-card:focus-visible,#hand-view-close:focus-visible{outline:2px solid #ffe1a0;outline-offset:2px;}
+.hand-view-empty{grid-column:1/-1;text-align:center;font:16px system-ui;margin-top:20vh;}
+/* The existing info shade is above the viewer (z-index 65). */
