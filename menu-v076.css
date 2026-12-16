@@ -15,7 +15,7 @@
 #home .menu-btn{min-height:47px;background:linear-gradient(165deg,#302313ef,#100c09ef)}
 #home .menu-btn.primary{background:linear-gradient(120deg,#f0d28e,#b77a33);box-shadow:none;color:#1e1207}
 #home .menu-btn.primary small{font-size:12px}
-.author-credit{display:block;margin-top:6px;font-size:12px;letter-spacing:.04em;text-transform:none;color:#e1cba3}
+.author-credit{display:block;margin-top:0;color:#e1cba3;font:600 12px/1.2 Georgia,serif;letter-spacing:.08em;text-transform:uppercase}
 /* The selection is a standalone page; the board remains hidden and inert until selection. */
 .difficulty-screen{position:fixed;inset:0;z-index:20;overflow-y:auto;display:flex;align-items:center;justify-content:center;padding:max(16px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(16px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
 #difficulty-panel.difficulty-card{position:relative;z-index:1;width:min(100%,430px);margin:auto;padding:20px 16px;border:1px solid #c5a05c;border-radius:16px;background:linear-gradient(155deg,#21180de8,#100c09e8);box-shadow:0 12px 44px #0008;text-align:center}
@@ -33,6 +33,7 @@
 #home .menu-logo,#splash .splash-logo{mix-blend-mode:normal}
 #home .menu-btn:not(.primary){background:linear-gradient(165deg,#302313,#100c09)}
 #home .brand-credit,#splash .brand-credit,#splash .splash-skip{position:relative;text-shadow:0 2px 5px #000,0 0 9px #000}
+#home .brand-credit,#splash .brand-credit{margin-top:18px}
 #difficulty-panel.difficulty-card{z-index:2;background:linear-gradient(155deg,#21180d,#100c09)}
 #difficulty-options label{background:#2c2116}
 /* Only legal placement is green; attack selection retains its existing colour. */

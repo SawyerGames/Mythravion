@@ -1,0 +1,35 @@
+/* V0.8.5 – wall panel layout, centered sanctuary text, full-screen fate table, stable coin landing. */
+#shade .art, #shade .art img, #shade .art .overlay {border-radius:5%;overflow:hidden;}
+.overlay .value.boosted {fill:#92ff9e;stroke:#142318;stroke-width:1;}
+/* The side padding belongs to the slots, not the sanctuary/AP row. */
+#battle-main .temple-stack{margin-inline:-2cqw;--hp-h:min(32cqh,12cqw,48px);--hp-width:min(48%,calc(var(--hp-h)*4.25));}
+#battle-main .temple-hp{width:var(--hp-width);}
+#battle-main .temple-stack>.ap,#battle-main .temple-stack>.enemyhand{width:calc((100% - var(--hp-width))/2);max-width:none;height:var(--hp-h);bottom:0;padding:0;gap:2px;justify-content:center;align-items:center;}
+#battle-main .enemy .temple-stack>.ap{left:0;right:auto;}
+#battle-main .own .temple-stack>.ap{right:0;left:auto;}
+#battle-main .temple-stack>.ap img{flex:0 0 auto;width:min(calc((100% - 8px)/3),var(--hp-h));height:100%;max-width:none;object-fit:contain;}
+#battle-main .enemy .temple-stack>.ap img{width:min(calc((100% - 8px)/3),calc(var(--hp-h)*.86));}
+#battle-main .temple-stack>.enemyhand{left:auto;right:0;}
+/* A dedicated layer: behind the interactive UI, above the static image. */
+#battle-main{isolation:isolate;}
+#battle-main>.battle-clouds{position:absolute;inset:0;z-index:0;isolation:isolate;overflow:hidden;pointer-events:none;}
+#battle-main>.topline,#battle-main>.side,#battle-main>.divider,#battle-main>.hand,#battle-main>.controls{position:relative;z-index:1;}
+#battle-main .battle-clouds i{position:absolute;display:block;left:0;width:135%;height:30%;background:url('battlefield-v08/CLOUD_WISP.webp?v=085') center/100% 100% no-repeat;opacity:.9;filter:brightness(1.18);mix-blend-mode:normal;will-change:transform;animation:cloud-cross-084 24s linear infinite;}
+#battle-main .battle-clouds i:nth-child(1){top:0;animation-duration:27s;animation-delay:-11s;}
+#battle-main .battle-clouds i:nth-child(2){top:24%;opacity:.78;animation-name:cloud-cross-reverse-084;animation-duration:31s;animation-delay:-18s;}
+#battle-main .battle-clouds i:nth-child(3){top:49%;opacity:.88;animation-duration:25s;animation-delay:-17s;}
+#battle-main .battle-clouds i:nth-child(4){top:74%;opacity:.72;animation-name:cloud-cross-reverse-084;animation-duration:34s;animation-delay:-21s;}
+@keyframes cloud-cross-084{0%{transform:translate3d(-100%,0,0)}100%{transform:translate3d(78%,5%,0)}}
+@keyframes cloud-cross-reverse-084{0%{transform:translate3d(78%,0,0)}100%{transform:translate3d(-100%,-5%,0)}}
+@media(prefers-reduced-motion:reduce){#battle-main .battle-clouds i{animation:none;transform:translate3d(-20%,0,0);will-change:auto;}}
+
+#battle-main .temple-hp strong{display:flex;align-items:center;justify-content:center;width:100%;text-align:center;}
+#battle-main .walls{align-items:stretch;}
+#battle-main .walls>.wall{display:grid;grid-template-rows:minmax(0,1fr) auto;align-items:end;justify-items:center;gap:2px;overflow:visible;max-width:28%;}
+#battle-main .walls>.wall>img{grid-row:1;align-self:end;width:100%;height:100%;object-fit:contain;}
+#battle-main .walls>.wall .wall-hp{position:static;transform:none;justify-self:center;margin-top:2px;padding:1px 6px;line-height:1.1;z-index:1;background:#191009ee;border:1px solid #b38a43;border-radius:6px;}
+#fate-screen{--coin-size:min(26vw,16dvh,148px);}
+#fate-screen .fate-table{inset:0;width:100%;height:100%;aspect-ratio:auto;transform:none;filter:none;}
+#fate-screen .fate-table img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:none;}
+#fate-screen .fate-coin{border-radius:50%;}
+#fate-screen .fate-anchor,#fate-screen .fate-shadow{top:61%;}

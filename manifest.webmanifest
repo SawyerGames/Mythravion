@@ -1,25 +1,9 @@
 {
-  "id": "./",
-  "name": "Mythravion – The Age of Gods",
-  "short_name": "Mythravion",
-  "lang": "hu",
-  "start_url": "./",
-  "scope": "./",
+  "name": "MYTHRAVION – The Age of Gods",
+  "short_name": "MYTHRAVION",
+  "start_url": "./index.html",
   "display": "standalone",
   "background_color": "#070609",
   "theme_color": "#070609",
-  "icons": [
-    {
-      "src": "./icon-192.png",
-      "sizes": "192x192",
-      "type": "image/png",
-      "purpose": "any"
-    },
-    {
-      "src": "./icon-512.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "any"
-    }
-  ]
+  "icons": [{"src":"./icon-192.png","sizes":"192x192","type":"image/png"}]
 }

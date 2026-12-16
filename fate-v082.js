@@ -29,7 +29,7 @@ try{
  {transform:'translateY(0) scale(1) rotateZ(0deg)',offset:.648},{transform:'translateY(0) scale(1)',offset:1}]);
  // First impact at 5.10 s; audible secondary impacts 5.43, 5.59, 5.75 s,
  // then progressively faster contact/wobble until the final click at 6.48 s.
- const tilt=final+28;
+ const settle=final;
  animate('.fate-coin',[{transform:'rotateX(0deg) rotateZ(0deg)',offset:0},{transform:'rotateX(0deg) rotateZ(0deg)',offset:.08},{transform:'rotateX(720deg) rotateZ(110deg)',offset:.29},{transform:'rotateX(1170deg) rotateZ(235deg)',offset:.51},
  {transform:`rotateX(${final-80}deg) rotateZ(310deg)`,offset:.543},
  {transform:`rotateX(${final+65}deg) rotateZ(390deg)`,offset:.559},
@@ -41,8 +41,8 @@ try{
  {transform:`rotateX(${final+37}deg) rotateZ(364deg)`,offset:.615},
  {transform:`rotateX(${final+18}deg) rotateZ(357deg)`,offset:.622},
  {transform:`rotateX(${final+32}deg) rotateZ(362deg)`,offset:.634},
- {transform:`rotateX(${tilt}deg) rotateZ(360deg)`,offset:.648},
- {transform:`rotateX(${tilt}deg) rotateZ(360deg)`,offset:1}]);
+ {transform:`rotateX(${settle}deg) rotateZ(360deg)`,offset:.648},
+ {transform:`rotateX(${settle}deg) rotateZ(360deg)`,offset:1}]);
  animate('.fate-table',[{opacity:0,offset:0},{opacity:0,offset:.24},{opacity:1,offset:.48},{opacity:1,offset:1}]);
  animate('.fate-shadow',[{opacity:0,offset:0},{opacity:0,offset:.37},{opacity:.65,offset:.51},{opacity:.25,offset:.526},{opacity:.68,offset:.543},{opacity:.8,offset:.648},{opacity:.8,offset:1}]);
  animate('.fate-front-mist',[{opacity:.9,transform:'translateY(12%)',offset:0},{opacity:.9,offset:.1},{opacity:.35,transform:'translateY(-13%)',offset:.33},{opacity:.7,offset:.45},{opacity:.08,transform:'translateY(12%)',offset:.78},{opacity:.1,offset:1}]);
