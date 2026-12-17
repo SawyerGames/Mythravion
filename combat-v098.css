@@ -1,0 +1,51 @@
+/* Full-screen diagonal split. Portraits are never stretched; the edges crop them cinematically. */
+.roar-scene{position:absolute;inset:0;z-index:10;isolation:isolate;overflow:hidden;pointer-events:none;background:linear-gradient(135deg,#780700 0%,#2d0303 30%,#090303 57%,#480500 100%);color:#fff2d6;font-family:Georgia,serif}
+.roar-fighter{position:absolute;inset:0;overflow:hidden;z-index:1;pointer-events:none}
+.roar-left{clip-path:polygon(0 0,100% 0,100% 30%,0 72%);background:linear-gradient(145deg,#7d0802,#160303 64%,#080101)}
+.roar-right{clip-path:polygon(0 72%,100% 30%,100% 100%,0 100%);background:linear-gradient(155deg,#070101 42%,#210302 65%,#680700 100%)}
+.roar-portrait{display:block;position:absolute;width:auto;height:70%;max-width:none;max-height:none;object-fit:contain;user-select:none;filter:drop-shadow(0 3px 8px #0005);transform-origin:center;animation:roar-slide-in .62s cubic-bezier(.16,.8,.27,1) both}
+.roar-left .roar-portrait{top:4%;right:42%;--mirror:1;--entry:-10vw}
+.roar-right .roar-portrait{bottom:-10%;left:43%;height:67%;--mirror:-1;--entry:10vw;animation-delay:.14s}
+.roar-divider{position:absolute;inset:0;z-index:3;background:linear-gradient(120deg,#fff0a0,#dca438 45%,#ffe99b 75%,#a6650a);clip-path:polygon(0 71.2%,100% 29.2%,100% 30.5%,0 72.5%);animation:roar-line .45s .16s both}
+.roar-solo{background:linear-gradient(112deg,#720803 0%,#3a0403 36%,#100302 75%,#080202 100%)}
+.roar-solo .roar-left{clip-path:none;background:none}
+.roar-solo .roar-left .roar-portrait{top:8%;right:24%;height:97%}
+.roar-result{position:absolute;z-index:4;right:max(5%,env(safe-area-inset-right));bottom:max(10%,calc(env(safe-area-inset-bottom) + 20px));text-align:right;padding:.5em .75em;border-radius:8px;background:#200503c9;box-shadow:0 2px 15px #0006;border:1px solid #dba54b80;animation:roar-line .3s both}
+.roar-damage{font:bold clamp(21px,7vw,46px) Georgia,serif;color:#ffbb9d;text-shadow:0 2px 4px #000}.roar-detail{font:600 clamp(11px,3vw,18px) system-ui,sans-serif;color:#ffedca;margin-top:4px}
+.roar-impact::after{content:'';position:absolute;inset:0;z-index:3;pointer-events:none;background:#ffe5a3;animation:roar-impact .42s ease-out both}
+.roar-out{animation:roar-exit .24s ease-in both}
+@keyframes roar-slide-in{from{opacity:0;transform:translateX(var(--entry)) scaleX(var(--mirror))}to{opacity:1;transform:translateX(0) scaleX(var(--mirror))}}
+@keyframes roar-line{from{opacity:0}to{opacity:1}}
+@keyframes roar-impact{0%{opacity:.42}100%{opacity:0}}
+@keyframes roar-exit{to{opacity:0}}
+.roar-simple .roar-portrait{animation:none;transform:scaleX(var(--mirror))}.roar-simple .roar-divider,.roar-simple .roar-result,.roar-simple.roar-out{animation:none}.roar-simple.roar-impact::after{display:none}
+body.log-open .roar-scene,body.log-open .roar-scene *,body.log-open .roar-scene::after{animation-play-state:paused!important}
+@media (min-aspect-ratio: 4/5){.roar-left .roar-portrait{right:48%;height:95%;top:0}.roar-right .roar-portrait{left:48%;height:90%;bottom:-5%}.roar-solo .roar-left .roar-portrait{right:35%;height:100%;top:0}}
+@media(prefers-reduced-motion:reduce){.roar-scene,.roar-scene *,.roar-scene::after{animation:none!important}.roar-portrait{transform:scaleX(var(--mirror))}.roar-impact::after{display:none}}
+
+/* Large blades in their own full-screen layer, both meet at the blade anchor. */
+.grand-clash{position:absolute;inset:0;z-index:8;isolation:isolate;pointer-events:none;overflow:hidden;background:radial-gradient(ellipse at center,#36080d88 0%,#0d0206bf 70%);--sword-h:min(74vw,62dvh,450px);--strike-angle:38deg}
+.grand-clash .myth-sword{position:absolute;top:50%;left:50%;height:var(--sword-h);width:auto;aspect-ratio:699/2048;display:block;max-height:none;max-width:none;transform-origin:50% 26%;filter:drop-shadow(0 5px 10px #000b) drop-shadow(0 0 10px #ff9b3c70);z-index:1;opacity:0;pointer-events:none}
+.myth-sword-image{display:block;width:100%;height:100%;object-fit:contain;transform:rotate(180deg);user-select:none}
+.grand-clash .left{--from-x:-44vw;--from-angle:-18deg;--angle:var(--strike-angle);--recoil:-8px}
+.grand-clash .right{--from-x:44vw;--from-angle:18deg;--angle:calc(-1 * var(--strike-angle));--recoil:8px}
+.grand-swing .myth-sword{animation:grand-swing .52s cubic-bezier(.52,.02,.8,.35) both}
+@keyframes grand-swing{0%{opacity:0;transform:translate(calc(-50% + var(--from-x)),-10%) rotate(var(--from-angle))}15%{opacity:1}100%{opacity:1;transform:translate(-50%,-26%) rotate(var(--angle))}}
+.grand-contact .myth-sword{opacity:1;animation:grand-recoil .52s cubic-bezier(.19,.76,.28,1) both}
+@keyframes grand-recoil{0%{transform:translate(-50%,-26%) rotate(var(--angle));filter:drop-shadow(0 0 17px #fff1b8)}24%{transform:translate(calc(-50% + var(--recoil)),-26%) rotate(var(--angle))}60%,100%{transform:translate(-50%,-26%) rotate(var(--angle))}}
+.grand-impact{position:absolute;inset:0;z-index:2;pointer-events:none}
+.grand-flare,.grand-ring{position:absolute;left:50%;top:50%;border-radius:50%;transform:translate(-50%,-50%);pointer-events:none}
+.grand-flare{width:min(70vw,350px);aspect-ratio:1;background:radial-gradient(circle,#fff9e6 0%,#fff0a9e8 7%,#ffb44d8a 19%,#f76c293b 35%,transparent 65%);animation:grand-flare .48s ease-out both}
+.grand-ring{width:40px;height:40px;border:2px solid #ffd18c;box-shadow:0 0 12px #ff9d3b,inset 0 0 8px #ffd197;animation:grand-wave .62s ease-out both}
+.grand-spark{position:absolute;left:50%;top:50%;height:2px;width:var(--len);border-radius:50%;background:linear-gradient(90deg,#fffdf0,#ffd37b,#f2712e00);box-shadow:0 0 6px #ffbe61;animation:grand-spark .75s cubic-bezier(.12,.7,.37,1) both}
+@keyframes grand-flare{0%{opacity:.95;transform:translate(-50%,-50%) scale(.52)}100%{opacity:0;transform:translate(-50%,-50%) scale(1.25)}}
+@keyframes grand-wave{0%{opacity:.9;transform:translate(-50%,-50%) scale(.2)}100%{opacity:0;transform:translate(-50%,-50%) scale(5)}}
+@keyframes grand-spark{0%{opacity:1;transform:translate(0,0) rotate(var(--angle))}100%{opacity:0;transform:translate(var(--dx),var(--dy)) rotate(var(--angle))}}
+@media(prefers-reduced-motion:reduce){.grand-clash .myth-sword{animation:none!important;opacity:1;transform:translate(-50%,-26%) rotate(var(--angle))}.grand-flare{animation:none;opacity:.24}.grand-ring{animation:none;opacity:.8}.grand-spark{display:none}}
+
+/* Both portraits and the divider appear on the first audible frame. */
+.roar-synced .roar-portrait{animation:none!important;opacity:1;transform:scaleX(var(--mirror))}
+.roar-synced .roar-divider{animation:none!important;opacity:1}
+.roar-stone,.roar-stone .roar-left,.roar-stone .roar-right{background:linear-gradient(135deg,#696969,#1a1a1a 65%,#4c4c4c)}
+.roar-stone .roar-right .roar-portrait{filter:grayscale(1) contrast(.9)}
+.roar-stone .roar-divider{background:linear-gradient(120deg,#d5d5d5,#777,#eee)}
