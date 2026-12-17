@@ -1,0 +1,30 @@
+/* Scoped cinematic effect scene; nothing here changes the board layout. */
+#action-layer.transfer-mode{background:radial-gradient(ellipse at 50% 42%,#503c20 0%,#241b13 48%,#0b0908 90%);--fx:#e6bb69}
+#action-layer.transfer-mode #action-card,#action-layer.transfer-mode #action-label{display:none!important}
+#action-layer.transfer-mode #fx-stage{z-index:6;display:block;overflow:hidden}
+.effect-arena{position:absolute;inset:0;display:grid;grid-template-rows:auto minmax(0,1fr) auto minmax(0,.77fr);justify-items:center;align-items:center;gap:6px;padding:max(10px,env(safe-area-inset-top)) 12px max(10px,env(safe-area-inset-bottom));text-align:center;color:#fff1cf;overflow:hidden}
+.effect-header{display:flex;flex-direction:column;align-items:center;gap:2px;max-width:90vw;margin:0!important}
+.effect-header strong{font:700 clamp(14px,4vw,22px) Georgia,serif;color:#f5d58e;line-height:1.1}
+.effect-header small{font:600 11px system-ui;color:#c9b28a}
+.effect-target,.effect-source-zone{min-height:0;max-height:100%;width:min(94vw,440px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+.effect-name,.effect-source-name{font:700 clamp(11px,3.4vw,16px) Georgia,serif;color:#f8dfaa;line-height:1.1}
+.effect-face,.effect-source-face{width:min(42vw,24dvh,200px);aspect-ratio:3/4;flex:0 0 auto;position:relative;border-radius:8px;overflow:hidden;box-shadow:0 4px 15px #000a,0 0 14px #c59b4f40}
+.effect-source-face{width:min(37vw,21dvh,180px);z-index:3;will-change:transform,opacity}
+.effect-face .art,.effect-source-face .art{width:100%!important;height:100%!important;max-width:none!important;aspect-ratio:3/4!important;position:relative!important;border-radius:inherit;overflow:hidden}
+.effect-face .art img,.effect-source-face .art img{width:100%;height:100%;object-fit:contain;display:block;border-radius:inherit}
+.effect-face .art .overlay,.effect-source-face .art .overlay{position:absolute;inset:0;width:100%;height:100%}
+.effect-face.structure{aspect-ratio:2/1;width:min(62vw,38dvh,280px);display:grid;place-items:center;background:#24190d}
+.effect-structure{max-width:100%;max-height:100%;width:100%;height:100%;object-fit:contain}
+.effect-face.stone{filter:grayscale(1)}.effect-face.defeated{opacity:.35;filter:grayscale(1)}
+.effect-gears{display:flex;justify-content:center;gap:5px;max-width:100%;flex-wrap:wrap;min-height:0}
+.effect-gear{display:inline-flex;align-items:center;gap:3px;border:1px solid #ac8a48;border-radius:6px;background:#1b140d;padding:2px 4px;font:600 10px system-ui;line-height:1.1;color:#e8d7b3}
+.effect-icon{width:22px;height:22px;object-fit:contain}
+.effect-numbers{display:flex;justify-content:center;gap:4px;width:min(94vw,360px)}
+.effect-stat{flex:1;min-width:0;border:1px solid #98713a;border-radius:7px;padding:3px;background:#1c160e;display:grid;gap:1px;place-items:center;line-height:1.06}
+.effect-stat small{font:600 10px system-ui;color:#ddc293}.effect-stat strong{font:800 clamp(16px,4.5vw,22px) system-ui;color:#fff1d1;white-space:nowrap}
+.effect-stat.gain{border-color:#74ca8c;background:#193725}.effect-stat.gain strong,.effect-stat.gain .effect-delta{color:#a5efaf}
+.effect-stat.loss{border-color:#e38275;background:#44201d}.effect-stat.loss strong,.effect-stat.loss .effect-delta{color:#ffb3a8}
+.effect-stat.changed{border-color:#e9bf6e}.effect-delta{font:700 clamp(9px,2.8vw,12px) system-ui;white-space:nowrap}
+.effect-caption{width:min(94vw,440px);min-height:35px;max-height:15dvh;overflow:auto;padding:5px 9px;background:#160f09c9;border:1px solid #a57e43;border-radius:8px;color:#fce6bb;font:600 clamp(11px,3.2vw,14px)/1.25 system-ui}
+.effect-reveal .effect-face{box-shadow:0 0 22px #f2ce77a0}
+@media(max-height:650px){.effect-arena{gap:3px;padding-block:6px}.effect-face{width:min(37vw,21dvh,180px)}.effect-source-face{width:min(32vw,17dvh,145px)}.effect-gear{font-size:9px}.effect-icon{width:16px;height:16px}.effect-stat{padding:2px}.effect-caption{font-size:11px;min-height:28px}}
