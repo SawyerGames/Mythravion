@@ -1,0 +1,211 @@
+/* MYTHRAVION – core engine 0.8.6 (V4.3 + starting walls). No UI dependency. */
+(function(root,factory){const api=factory();if(typeof module==='object'&&module.exports)module.exports=api;else root.Mythravion=api;})(typeof globalThis==='object'?globalThis:this,function(){
+'use strict';
+const TYPES={ifh:20,weapon:6,armor:6,relic:4,wall:8,trap:8};
+const fail=m=>{throw new Error(m)};
+const count=(a,f)=>a.filter(x=>x&&f(x)).length;
+class Game{
+ constructor(data,{random=Math.random}={}){
+  if(!Array.isArray(data.cards)||data.cards.length!==52||new Set(data.cards.map(c=>c.id)).size!==52)fail('Hibás kártyaadatbázis.');
+  for(const [t,n] of Object.entries(TYPES))if(count(data.cards,c=>c.type===t)!==n)fail('Hibás pakliösszetétel: '+t);
+  this.defs=new Map(data.cards.map(c=>[c.id,Object.freeze({...c})]));this.random=random;this.reset();
+ }
+ shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(this.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+ reset(){
+  this.events=[];this.sequence=0;this.phase='setup';this.active=this.random()<.5?0:1;this.result=null;this.log=[];
+  this.players=[0,1].map(owner=>({owner,deck:this.shuffle([...this.defs.values()].map(d=>({uid:owner+':'+d.id,id:d.id,owner,hp:d.hp??null,maxHp:d.hp??null,weapon:null,armor:null,placedTurn:0,attackReadyTurn:1,acted:false,abilityUsed:false,abilityDisabled:false,suppressed:false,placement:0}))),hand:[],discard:[],slots:[null,null,null],walls:[null,null,null],relic:null,ap:0,turn:0,placements:0,mulligan:false,ready:false,sanctuary:50}));
+  for(const p of this.players){
+   // Reserve three of the original eight walls before drawing the opening hand.
+   for(let j=0;j<3;j++){const k=p.deck.findIndex(c=>this.def(c).type==='wall');const w=p.deck.splice(k,1)[0];w.placement=++this.sequence;p.walls[j]=w;}
+   p.hand.push(...p.deck.splice(0,7));
+  }
+  this.note('Új mérkőzés. Mindkét játékos 3 ép fallal és 7 kézlappal kezd.');
+ }
+ def(c){return this.defs.get(c.id)}
+ note(s){this.log.push(s)}
+ player(i){if(i!==0&&i!==1)fail('Ismeretlen játékos.');return this.players[i]}
+ mulligan(i){const p=this.player(i);if(this.phase!=='setup'||p.ready||p.mulligan)fail('A kezdőkézcsere már nem elérhető.');p.deck=this.shuffle(p.deck.concat(p.hand));p.hand=p.deck.splice(0,7);p.mulligan=true;this.note(`${i+1}. játékos: kezdőkézcsere.`)}
+ ready(i){const p=this.player(i);if(this.phase!=='setup'||p.ready)fail('A kezdőkéz már elfogadva.');p.ready=true;if(this.players.every(x=>x.ready)){this.phase='play';this.startTurn(this.active)}}
+ startTurn(i){this.active=i;const p=this.players[i];p.turn++;p.ap=3+(p.nextApBonus||0);p.turnApMax=p.ap;p.nextApBonus=0;for(const c of p.slots)if(c)c.acted=false;this.note(`${i+1}. játékos – ${p.turn}. saját kör, ${p.ap} AP.`)}
+ guard(i){const p=this.player(i);if(this.phase!=='play')fail('Nincs aktív kör.');if(i!==this.active)fail('Most a másik játékos következik.');return p}
+ ifh(c){return !!c&&this.def(c).type==='ifh'}
+ legalPlay(i,uid){
+  const p=this.player(i),e=this.players[1-i],c=p.hand.find(x=>x.uid===uid);
+  const bad=reason=>({ok:false,reason,targets:[]});
+  if(this.phase!=='play'||this.active!==i)return bad('Nem a saját aktív köröd.');
+  if(!c)return bad('A lap nincs a kézben.');
+  const d=this.def(c);if(p.ap<d.play_ap)return bad('Nincs elegendő AP.');
+  let targets=[];
+  if(d.type==='ifh'){
+   if(p.turn<(d.min_own_turn??0))return bad(`Legalább ${d.min_own_turn}. saját kör szükséges.`);
+   if(p.placements<(d.min_own_ifh_placements??0))return bad(`Legalább ${d.min_own_ifh_placements} korábbi IFH-lehelyezés szükséges.`);
+   if(count(e.walls,()=>true)<(d.min_enemy_walls??0))return bad('Nincs elegendő ellenséges fal.');
+   if(count(e.slots,x=>this.ifh(x))<(d.min_enemy_ifh_on_field??0))return bad('Nincs elegendő ellenséges IFH.');
+  }
+  if(d.type==='ifh'||d.type==='trap')targets=p.slots.flatMap((x,j)=>x?[]:[j]);
+  else if(d.type==='wall')targets=p.walls.flatMap((x,j)=>x?[]:[j]);
+  else if(d.type==='weapon'||d.type==='armor')targets=p.slots.flatMap((x,j)=>this.ifh(x)&&!x.stone?[j]:[]);
+  else if(d.type==='relic')targets=this.relicTargets(i,c);
+  return targets.length?{ok:true,targets,reason:''}:bad('Nincs megfelelő szabad mező vagy saját IFH.');
+ }
+ legalExchange(i){const p=this.player(i),bad=reason=>({ok:false,reason,max:0});
+  if(this.phase!=='play'||this.active!==i)return bad('Nem a saját aktív köröd.');
+  if(p.ap<2)return bad('A kártyacsere 2 AP-ba kerül.');
+  if(p.hand.some(c=>this.legalPlay(i,c.uid).ok))return bad('Van szabályosan kijátszható lapod.');
+  const max=Math.min(3,p.hand.length,p.deck.length);return max?{ok:true,max,reason:''}:bad('Nincs eldobható vagy húzható lap.');
+ }
+ exchange(i,uids){const p=this.guard(i),l=this.legalExchange(i);if(!l.ok)fail(l.reason);
+  if(!Array.isArray(uids)||uids.length<1||uids.length>l.max||new Set(uids).size!==uids.length||uids.some(u=>!p.hand.some(c=>c.uid===u)))fail('Válassz 1–3 különböző kézben lévő lapot.');
+  const chosen=new Set(uids);p.discard.push(...p.hand.filter(c=>chosen.has(c.uid)));p.hand=p.hand.filter(c=>!chosen.has(c.uid));p.ap-=2;
+  p.hand.push(...p.deck.splice(0,uids.length));this.note(`${i+1}. játékos: ${uids.length} lap cseréje (−2 AP).`);if(!p.deck.length)this.finishDeck();
+ }
+ traps(p,id){return p.slots.filter(x=>x&&x.id===id).sort((a,b)=>a.placement-b.placement)}
+ consumeTrap(p,c){this.events?.push({kind:'trap',owner:p.owner,id:c.id});p.slots[p.slots.indexOf(c)]=null;p.discard.push(c);this.note(`${this.def(c).name_hu} automatikusan aktiválódott.`)}
+ removeGear(p,c,t){const old=c[t];if(!old)return;c[t]=null;p.discard.push(old);if(old.id==='GR-028'){c.maxHp=this.def(c).hp;c.hp=Math.min(c.hp,c.maxHp)}}
+ play(i,uid,target){
+  const p=this.guard(i),e=this.players[1-i],legal=this.legalPlay(i,uid);
+  if(!legal.ok)fail(legal.reason);if(!legal.targets.includes(target))fail('Érvénytelen célmező.');
+  const c=p.hand.find(x=>x.uid===uid),d=this.def(c);
+  p.hand.splice(p.hand.indexOf(c),1);p.ap-=d.play_ap;c.placedTurn=p.turn;c.attackReadyTurn=p.turn+1;c.placement=++this.sequence;
+  this.note(`${i+1}. játékos: ${d.type==='trap'&&i===1?'Lefordított csapda':d.name_hu} kijátszva (−${d.play_ap} AP).`);
+  if(d.type==='ifh'||d.type==='trap'){
+   p.slots[target]=c;
+   if(d.type==='ifh'){p.placements++;c.acted=false;c.stone=null;c.blessed=c.nectar=c.charmed=c.command=c.suppressed=false;
+    if(count(p.slots,x=>this.ifh(x))===3){const t=this.traps(e,'GR-047')[0];if(t){this.consumeTrap(e,t);for(const x of p.slots)if(this.ifh(x))x.suppressed=true}}
+   }
+  }else if(d.type==='wall')p.walls[target]=c;
+  else if(d.type==='relic'){p.discard.push(c);this.resolveRelic(i,c,target);}
+  else {
+   const host=p.slots[target],t=this.traps(e,'GR-048')[0];
+   if(t){this.consumeTrap(e,t);p.discard.push(c);this.note('Az új felszerelés megsemmisült, hatása nem lépett életbe.');return}
+   this.removeGear(p,host,d.type);host[d.type]=c;
+   if(c.id==='GR-028'){host.maxHp+=5;host.hp+=5}
+   const st=this.stats(host);this.note(`${this.def(host).name_hu}: ${st.te} TE, ${st.ve} VE, ${st.hp}/${st.maxHp} ÉE. ${d.name_hu}: ${d.effect_hu}`);
+  }
+ }
+ remove(i,slot){const p=this.guard(i);if(p.ap<1)fail('Nincs elegendő AP.');const c=p.slots[slot];if(!c)fail('Üres mező.');if(c.stone)fail('A kővé dermedt IFH nem távolítható el így.');p.ap--;p.slots[slot]=null;this.removeGear(p,c,'weapon');this.removeGear(p,c,'armor');p.discard.push(c);this.note(`${this.def(c).type==='trap'&&i===1?'Lefordított csapda':this.def(c).name_hu} eltávolítva (−1 AP).`)}
+ stats(c){const d=this.def(c);if(c.stone)return {te:0,ve:0,hp:c.hp,maxHp:c.maxHp};
+  const weapon=c.weapon?.id,armor=c.armor?.id;
+  return {te:d.te==null?null:d.te+(c.nectar?5:0)+(c.id==='GR-012'&&!c.weapon&&!c.abilityDisabled&&!c.suppressed?5:0),ve:d.ve==null?null:d.ve+(c.nectar?5:0)+(armor==='GR-027'?5:0),hp:c.hp,maxHp:c.maxHp,
+   conditionalTE:['GR-021','GR-022','GR-023','GR-024','GR-025'].includes(weapon)||!!c.command,conditionalVE:['GR-030','GR-031'].includes(armor),
+   gear:[c.weapon,c.armor].filter(Boolean).map(x=>({name:this.def(x).name_hu,effect:this.def(x).effect_hu,used:!!x.abilityUsed}))};
+ }
+
+ passive(c){return !!c&&!c.abilityDisabled&&!c.suppressed&&!c.stone}
+ legalAttack(i,slot){
+  const p=this.player(i),e=this.players[1-i],c=p.slots[slot],bad=reason=>({ok:false,reason,targets:[],cost:0});
+  if(this.phase!=='play'||this.active!==i)return bad('Nem a saját aktív köröd.');
+  if(!this.ifh(c))return bad('Nincs támadó IFH ezen a mezőn.');
+  if(c.stone)return bad('A karakter kővé dermedt.');if(c.charmed)return bad('A karakter nem támadhat ebben a körben.');
+  if(c.acted)return bad('Ez az IFH már cselekedett ebben a körben.');
+  const fresh=p.turn<Math.max(c.attackReadyTurn??0,(c.placedTurn??0)+1),hermes=c.releasedTurn!==p.turn&&c.id==='GR-009'&&c.placedTurn===p.turn&&this.passive(c)&&!c.abilityUsed;
+  if(fresh&&!hermes)return bad('A frissen kijátszott IFH csak a következő saját körben támadhat.');
+  const cost=this.def(c).attack_ap;
+  if(!Number.isInteger(cost)||p.ap<cost)return bad('Nincs elegendő AP a támadáshoz.');
+  const ath=e.slots.findIndex(x=>x?.id==='GR-004'&&this.passive(x));
+  let targets=[];
+  if(ath>=0)targets=[{kind:'ifh',slot:ath}];
+  else{
+   targets=e.slots.flatMap((x,j)=>this.ifh(x)?[{kind:'ifh',slot:j}]:[]);
+   targets=targets.filter(t=>!e.slots[t.slot].stone||e.slots[t.slot].stone.by!==i||p.turn>e.slots[t.slot].stone.turn);
+   if(!fresh){targets.push(...e.walls.flatMap((x,j)=>x?[{kind:'wall',slot:j}]:[]));}
+  }
+  if(!fresh){if(!e.walls.some(Boolean))targets.push({kind:'sanctuary',slot:0});targets.push(...p.slots.flatMap((x,j)=>x?.stone?[{kind:'ownStone',slot:j}]:[]));}
+  targets=targets.filter(t=>{const x=t.kind==='ifh'?e.slots[t.slot]:t.kind==='ownStone'?p.slots[t.slot]:null;return !x?.stone||x.stone.by!==i||p.turn>x.stone.turn;});
+  return targets.length?{ok:true,reason:'',targets,cost}:bad('Hermész a kijátszás körében csak ellenséges IFH-t támadhat.');
+ }
+ attackProfile(a,t,kind,command=a.command){
+  let te=this.stats(a).te+(command?5:0),ve=kind==='ifh'?this.stats(t).ve:0,weapon=a.weapon?.id;
+  if(kind==='wall'&&weapon==='GR-022')te+=10;
+  if(kind==='ifh'&&!t.stone){
+   if(weapon==='GR-021')te+=10;
+   if(weapon==='GR-023'&&t.hp<t.maxHp)te+=5;
+   if(weapon==='GR-024'&&t.hp===t.maxHp&&t.weapon)te+=10;
+   if(t.armor?.id==='GR-030')te=Math.max(0,te-5);
+   if(t.armor?.id==='GR-031'&&a.weapon)ve+=10;
+   if(weapon==='GR-025')ve=Math.max(0,ve-5);
+  }
+  const bonus=kind==='ifh'&&!t.stone&&a.id==='GR-018'&&this.passive(a)&&['chief_god','major_god','god'].includes(this.def(t).rank)?5:0;
+  return {te,ve,damage:Math.max(0,te-ve)+bonus};
+ }
+ damageFor(a,t,kind,command=a.command){return this.attackProfile(a,t,kind,command).damage}
+
+ destroyIFH(p,c){
+  const j=p.slots.indexOf(c);if(j<0)return;
+  p.slots[j]=null;c.hp=0;c.defeated=true;c.stone=null;this.removeGear(p,c,'weapon');this.removeGear(p,c,'armor');p.discard.push(c);this.note(this.def(c).name_hu+' megsemmisült.');
+ }
+ damageShrine(p,n){p.sanctuary=Math.max(0,p.sanctuary-n);this.note(`${p.owner+1}. játékos szentélye: −${n} ÉE.`)}
+ checkShrines(){
+  const dead=this.players.map(p=>p.sanctuary<=0);
+  if(!dead.some(Boolean))return false;
+  const winner=dead.every(Boolean)?null:dead[0]?1:0;
+  this.phase='finished';this.result={winner,reason:'sanctuary'};this.players.forEach(p=>p.ap=0);
+  this.note(winner===null?'Döntetlen.':`${winner+1}. játékos győzött: a szentély megsemmisült.`);return true
+ }
+ attack(i,slot,target,choose){
+  const p=this.guard(i),e=this.players[1-i],a=p.slots[slot],legal=this.legalAttack(i,slot);
+  if(!legal.ok)fail(legal.reason);
+  if(!target||!legal.targets.some(t=>t.kind===target.kind&&t.slot===target.slot))fail('Érvénytelen támadási célpont.');
+  p.ap-=legal.cost;a.acted=true;if(a.id==='GR-009'&&a.placedTurn===p.turn)a.abilityUsed=true;
+  const kind=target.kind;
+  this.lastAttack={kind,owner:kind==='ownStone'?i:1-i,slot:target.slot};
+  let t=kind==='ifh'?e.slots[target.slot]:kind==='wall'?e.walls[target.slot]:kind==='ownStone'?p.slots[target.slot]:null;
+  let damage=this.damageFor(a,t,kind);const command=a.command;a.command=false;a.sandals=false;
+  const actualProfile=this.attackProfile(a,t,kind,command);this.note(`${this.def(a).name_hu} támad (−${legal.cost} AP): ${actualProfile.te} TE − ${actualProfile.ve} VE, számított sebzés ${actualProfile.damage}.`);
+  if(t?.stone){const owner=kind==='ownStone'?p:e;t.hp=Math.max(0,t.hp-damage);this.note(`Kő: ${damage} sebzés, ${t.hp} ÉE.`);if(!t.hp){if(kind==='ownStone'){const old=t.stone;t.stone=null;t.hp=old.hp;t.maxHp=old.maxHp;t.attackReadyTurn=p.turn+1;t.releasedTurn=p.turn;t.acted=true;this.note(this.def(t).name_hu+' kiszabadult.')}else{this.destroyIFH(owner,t);this.revenge?.(owner,p,a)}}this.checkShrines();return}
+  if(kind==='sanctuary'){this.damageShrine(e,damage);this.checkShrines();return}
+  if(kind==='wall'){
+   t.hp=Math.max(0,t.hp-damage);this.note(`Fal: ${damage} sebzés, ${t.hp} ÉE.`);
+   if(t.hp===0){
+    e.walls[target.slot]=null;e.discard.push(t);
+    // Both wall traps resolve oldest-first, rechecking whether the last wall is still absent.
+    const events=[...this.traps(p,'GR-045').map(c=>[p,c]),...this.traps(e,'GR-050').map(c=>[e,c])].sort((a,b)=>a[1].placement-b[1].placement);
+    for(const [owner,c] of events){
+     if(c.id==='GR-045'){this.consumeTrap(owner,c);this.damageShrine(e,10)}
+     else if(!e.walls.some(Boolean)){this.consumeTrap(owner,c);e.discard.splice(e.discard.indexOf(t),1);t.hp=15;e.walls[target.slot]=t;this.note('A fal visszaépült: 15 ÉE.')}
+    }
+   }
+   this.checkShrines();return
+  }
+  // Prototype precedence: attack cancellation (helmet), then eligible traps in placement order,
+  // then Achilles before Hector. Cross-effect priority awaits final confirmation.
+  const helmet=()=>{if(!t.stone&&t.armor?.id==='GR-029'&&!t.armor.abilityUsed){t.armor.abilityUsed=true;this.removeGear(e,t,'armor');this.note('Hádész sisakja meghiúsította a támadást.');return true}return false};
+  if(helmet())return;
+  const bless=()=>{if(t.blessed){damage=Math.max(0,damage-5);t.blessed=false;this.note('Héra áldása csökkentette a sebzést.')}};bless();
+  const alternatives=()=>e.slots.flatMap((c,j)=>this.ifh(c)&&!c.stone&&c!==t&&(!e.slots.some(x=>x?.id==='GR-004'&&this.passive(x))||c.id==='GR-004')?[j]:[]);
+  const traps=e.slots.filter(c=>c&&['GR-046','GR-052'].includes(c.id)).sort((a,b)=>a.placement-b.placement);
+  for(const trap of traps){
+   if(damage<t.hp)continue;
+   if(trap.id==='GR-046'&&['demigod','hero'].includes(this.def(t).rank)){this.consumeTrap(e,trap);damage=Math.max(0,damage-10)}
+   else if(trap.id==='GR-052'){
+    const opts=alternatives();if(!opts.length)continue;
+    const chosen=choose?.(e.owner,opts.map(j=>({slot:j,fieldSlot:j,name:this.def(e.slots[j]).name_hu})),'GR-052');
+    const j=opts.includes(chosen)?chosen:opts[0];
+    this.consumeTrap(e,trap);t=e.slots[j];this.lastAttack.slot=j;damage=this.damageFor(a,t,'ifh',command);this.note('A támadás új célpontja: '+this.def(t).name_hu+'.');if(helmet())return;bless();
+   }
+  }
+  const deaths=[];
+  const harpe=()=>{if(a.weapon?.id==='GR-026'&&!a.weapon.abilityUsed&&t.weapon){a.weapon.abilityUsed=true;this.removeGear(e,t,'weapon');this.note('Harpé megsemmisítette a célpont fegyverét.')}};
+  if(damage>=t.hp&&t.id==='GR-013'&&this.passive(t)&&!t.abilityUsed){t.abilityUsed=true;if(t.hp>1)harpe();t.hp=1;this.note('Akhilleusz sebezhetetlensége aktiválódott.')}
+  else{
+   const hector=e.slots.find(x=>x?.id==='GR-017'&&x!==t&&this.passive(x)&&!x.abilityUsed);
+   if(damage>=t.hp&&hector){hector.abilityUsed=true;this.destroyIFH(e,hector);deaths.push(hector);this.note('Hektór önfeláldozása megmentette a célpontot.')}
+   else{
+    t.hp=Math.max(0,t.hp-damage);this.note(`${this.def(t).name_hu}: ${damage} sebzés, ${t.hp} ÉE.`);
+    if(damage>0)harpe();
+    if(!t.hp){this.destroyIFH(e,t);deaths.push(t)}
+   }
+  }
+  if(deaths.length)this.revenge?.(e,p,a);
+  this.checkShrines();
+ }
+ endTurn(i){const p=this.guard(i);p.ap=0;
+  this.endEffects?.(i);if(this.phase==='finished')return;
+  for(const c of p.slots)if(c){c.suppressed=false;c.charmed=false;c.command=false;c.sandals=false;}for(const c of this.players[1-i].slots)if(c){c.blessed=false;c.nectar=false;}
+  let drawn=0;while(p.hand.length<7&&p.deck.length){p.hand.push(p.deck.shift());drawn++;if(!p.deck.length){this.note(`${i+1}. játékos: ${drawn} lap húzása.`);this.finishDeck();return}}
+  if(drawn)this.note(`${i+1}. játékos: ${drawn} lap húzása.`);this.startTurn(1-i)
+ }
+ finishDeck(){const keys=p=>[p.sanctuary,count(p.walls,()=>true),count(p.slots,x=>this.ifh(x)),Number(p.deck.length>0)];const a=keys(this.players[0]),b=keys(this.players[1]);let winner=null;for(let j=0;j<a.length;j++)if(a[j]!==b[j]){winner=a[j]>b[j]?0:1;break}this.phase='finished';this.result={winner,reason:'deck_empty'};this.players.forEach(p=>p.ap=0);this.note(winner===null?'Döntetlen.':`${winner+1}. játékos nyert: pakli elfogyott.`)}
+}
+return {Game};
+});

@@ -1,0 +1,27 @@
+/* V0.9.1 – immediate relics and symmetric field. */
+#battle-main .units{grid-template-columns:minmax(0,.75fr) repeat(3,minmax(0,1fr)) minmax(0,.75fr);gap:3px;align-items:center}
+#battle-main .units>.utility{height:100%;width:100%;align-self:center;min-height:0;position:relative;display:grid;place-items:center}
+#battle-main .units>.utility img{position:absolute;left:50%;top:50%;height:min(75cqh,145cqw);width:auto;max-width:100%;aspect-ratio:435/640;object-fit:contain;transform:translate(-50%,-50%);}
+#battle-main .units>.utility b{bottom:12%;right:0}
+#battle-main .units>.slot{min-width:0;min-height:0}
+#battle-main .units>.slot>.tile{width:min(100cqw,75cqh);max-width:100%;height:auto}
+#battle-main .temple-stack{--hp-width:min(48cqw,calc(var(--hp-h) * 4.25));}
+#battle-main .temple-stack>.ap,#battle-main .own .temple-stack>.ap,#battle-main .enemy .temple-stack>.ap{position:absolute;left:0;right:auto;bottom:0;width:calc((100% - var(--hp-width))/2);max-width:none;height:var(--hp-h);display:flex;align-items:center;justify-content:center;gap:2px}
+#battle-main .temple-stack>.ap img{width:calc((100% - (var(--ap-count,3) - 1)*2px)/var(--ap-count,3));max-width:28%;height:100%;object-fit:contain;flex:0 1 auto}
+#battle-main .temple-stack>.temple-combat-controls{position:absolute;right:0;left:auto;bottom:0;width:calc((100% - var(--hp-width))/2);height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;pointer-events:none;z-index:4}
+#battle-main .temple-combat-controls>.iconbtn{width:min(100%,11cqw,46px);height:auto;max-height:43%;aspect-ratio:1;pointer-events:auto;flex:0 1 auto}
+#battle-main .temple-combat-controls>.iconbtn img{height:100%;width:100%;object-fit:contain}
+#battle-main .controls{justify-content:flex-end;gap:4px;padding:0 2%}
+#battle-main .controls #enlarge-btn{margin-right:auto}
+#battle-main .controls .iconbtn{height:88%;max-width:15cqw}
+#gear-confirm{width:min(90vw,400px);border:2px solid #bd9954;border-radius:12px;background:#23190e;color:#fff0d2;padding:18px;text-align:center;box-shadow:0 8px 36px #0009}
+#gear-confirm::backdrop{background:#000b}
+#gear-confirm h2{font:700 21px Georgia,serif;color:#f5d58e}
+#gear-confirm p{font-size:15px;line-height:1.4}
+#gear-confirm-names{color:#e4c174}
+#gear-confirm .gear-actions{display:flex;gap:10px}
+#gear-confirm .gear-actions button{flex:1}
+#gear-confirm button[value=replace]{background:#6a4a1e;color:#fff0c9}
+#shade .art{border-radius:5%;overflow:hidden}
+
+#battle-main .temple-stack>.ap,#battle-main .own .temple-stack>.ap,#battle-main .enemy .temple-stack>.ap{bottom:2px}
