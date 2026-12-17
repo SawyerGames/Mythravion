@@ -1,0 +1,37 @@
+/* Full-screen diagonal split. Portraits are never stretched; the edges crop them cinematically. */
+.roar-scene{position:absolute;inset:0;z-index:10;isolation:isolate;overflow:hidden;pointer-events:none;background:linear-gradient(135deg,#780700 0%,#2d0303 30%,#090303 57%,#480500 100%);color:#fff2d6;font-family:Georgia,serif}
+.roar-fighter{position:absolute;inset:0;overflow:hidden;z-index:1;pointer-events:none}
+.roar-left{clip-path:polygon(0 0,100% 0,100% 30%,0 72%);background:linear-gradient(145deg,#7d0802,#160303 64%,#080101)}
+.roar-right{clip-path:polygon(0 72%,100% 30%,100% 100%,0 100%);background:linear-gradient(155deg,#070101 42%,#210302 65%,#680700 100%)}
+.roar-portrait{display:block;position:absolute;width:auto;height:70%;max-width:none;max-height:none;object-fit:contain;user-select:none;filter:drop-shadow(0 3px 8px #0005);transform-origin:center;animation:roar-slide-in .62s cubic-bezier(.16,.8,.27,1) both}
+.roar-left .roar-portrait{top:4%;right:42%;--mirror:1;--entry:-10vw}
+.roar-right .roar-portrait{bottom:-10%;left:43%;height:67%;--mirror:-1;--entry:10vw;animation-delay:.14s}
+.roar-divider{position:absolute;inset:0;z-index:3;background:linear-gradient(120deg,#fff0a0,#dca438 45%,#ffe99b 75%,#a6650a);clip-path:polygon(0 71.2%,100% 29.2%,100% 30.5%,0 72.5%);animation:roar-line .45s .16s both}
+.roar-solo{background:linear-gradient(112deg,#720803 0%,#3a0403 36%,#100302 75%,#080202 100%)}
+.roar-solo .roar-left{clip-path:none;background:none}
+.roar-solo .roar-left .roar-portrait{top:8%;right:24%;height:97%}
+.roar-result{position:absolute;z-index:4;right:max(5%,env(safe-area-inset-right));bottom:max(10%,calc(env(safe-area-inset-bottom) + 20px));text-align:right;padding:.5em .75em;border-radius:8px;background:#200503c9;box-shadow:0 2px 15px #0006;border:1px solid #dba54b80;animation:roar-line .3s both}
+.roar-damage{font:bold clamp(21px,7vw,46px) Georgia,serif;color:#ffbb9d;text-shadow:0 2px 4px #000}.roar-detail{font:600 clamp(11px,3vw,18px) system-ui,sans-serif;color:#ffedca;margin-top:4px}
+.roar-impact::after{content:'';position:absolute;inset:0;z-index:3;pointer-events:none;background:#ffe5a3;animation:roar-impact .42s ease-out both}
+.roar-out{animation:roar-exit .24s ease-in both}
+@keyframes roar-slide-in{from{opacity:0;transform:translateX(var(--entry)) scaleX(var(--mirror))}to{opacity:1;transform:translateX(0) scaleX(var(--mirror))}}
+@keyframes roar-line{from{opacity:0}to{opacity:1}}
+@keyframes roar-impact{0%{opacity:.42}100%{opacity:0}}
+@keyframes roar-exit{to{opacity:0}}
+.roar-simple .roar-portrait{animation:none;transform:scaleX(var(--mirror))}.roar-simple .roar-divider,.roar-simple .roar-result,.roar-simple.roar-out{animation:none}.roar-simple.roar-impact::after{display:none}
+body.log-open .roar-scene,body.log-open .roar-scene *,body.log-open .roar-scene::after{animation-play-state:paused!important}
+@media (min-aspect-ratio: 4/5){.roar-left .roar-portrait{right:48%;height:95%;top:0}.roar-right .roar-portrait{left:48%;height:90%;bottom:-5%}.roar-solo .roar-left .roar-portrait{right:35%;height:100%;top:0}}
+@media(prefers-reduced-motion:reduce){.roar-scene,.roar-scene *,.roar-scene::after{animation:none!important}.roar-portrait{transform:scaleX(var(--mirror))}.roar-impact::after{display:none}}
+
+/* The supplied portrait-oriented sword has its blade pointing down; rotate the
+   image inside the animated wrapper, never stretch or crop the original. */
+.combat-center .myth-sword{width:auto;height:clamp(72px,14dvh,122px);aspect-ratio:699/2048;display:block;transform-origin:50% 50%;filter:drop-shadow(0 0 6px #f6a34c88);pointer-events:none}
+.myth-sword-image{display:block;width:100%;height:100%;object-fit:contain;transform:rotate(180deg);user-select:none}
+.combat-center .myth-sword.left{transform:translate(-15px,0) rotate(44deg)}
+.combat-center .myth-sword.right{transform:translate(15px,0) rotate(-44deg)}
+.combat-cross .myth-sword.left{animation:myth-sword-left .5s cubic-bezier(.38,.15,.45,1) both}
+.combat-cross .myth-sword.right{animation:myth-sword-right .5s cubic-bezier(.38,.15,.45,1) both}
+@keyframes myth-sword-left{0%{transform:translate(-110px,25px) rotate(-15deg);opacity:0}35%{opacity:1}100%{transform:translate(-15px,0) rotate(44deg);opacity:1}}
+@keyframes myth-sword-right{0%{transform:translate(110px,25px) rotate(15deg);opacity:0}35%{opacity:1}100%{transform:translate(15px,0) rotate(-44deg);opacity:1}}
+@media(max-height:540px){.combat-center .myth-sword{height:65px}}
+@media(prefers-reduced-motion:reduce){.combat-cross .myth-sword{animation:none!important}}
