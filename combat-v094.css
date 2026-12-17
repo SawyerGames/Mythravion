@@ -1,0 +1,24 @@
+/* Portrait encounter. The old red card clash follows, with the same actual engine outcome. */
+.roar-scene{position:absolute;inset:0;z-index:10;display:flex;flex-direction:column;justify-content:center;align-items:center;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 50% 42%,#962f22 0%,#521521 29%,#210b12 61%,#080509 100%);pointer-events:none;color:#fff1d7;font-family:Georgia,serif}
+.roar-scene::before{content:'';position:absolute;inset:-25%;z-index:-1;background:radial-gradient(ellipse at 50% 44%,#ffaf4b33,transparent 48%),radial-gradient(ellipse at 14% 64%,#ff503622,transparent 39%),radial-gradient(ellipse at 88% 30%,#ff5c2427,transparent 34%);animation:roar-fog 3.7s ease-in-out infinite alternate}
+.roar-heading{position:absolute;top:max(9%,calc(env(safe-area-inset-top) + 25px));left:5%;right:5%;font:700 clamp(15px,4.6vw,25px) Georgia,serif;letter-spacing:.15em;text-align:center;color:#fbd99e;text-shadow:0 2px 8px #000;animation:roar-title .6s ease-out both}
+.roar-field{width:min(100%,760px);height:min(62dvh,500px);position:relative;display:grid;grid-template-columns:1fr 1fr;gap:0;align-items:center;padding:0 0 8%;}
+.roar-fighter{position:relative;width:100%;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;align-self:center;gap:8px;z-index:2;--from:-35%;--dir:1;animation:roar-enter .65s cubic-bezier(.12,.8,.25,1) both}
+.roar-left{grid-column:1;grid-row:1;--from:-35%;--dir:1}.roar-right{grid-column:2;grid-row:1;--from:35%;--dir:-1;animation-delay:.22s}
+.roar-image{width:100%;height:clamp(95px,45vw,340px);display:flex;justify-content:center;align-items:flex-end;filter:drop-shadow(0 5px 10px #000b) drop-shadow(0 0 12px #ff9c3b36)}
+.roar-portrait{width:100%;height:100%;object-fit:contain;object-position:center bottom;transform:scaleX(var(--dir));user-select:none;display:block;}
+.roar-structure .roar-portrait{transform:none;width:90%;height:82%;object-position:center;}
+.roar-caption{width:95%;min-height:78px;display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;padding:9px 3px 5px;background:linear-gradient(180deg,#26100be6,#10070cce);border-top:1px solid #c28c50;border-bottom:1px solid #7c4b26;box-shadow:0 4px 12px #0008}
+.roar-role{font:700 clamp(9px,2.6vw,12px) system-ui,sans-serif;letter-spacing:.1em;color:#eabda2}.roar-fighter[data-owner="0"] .roar-role{color:#8de9a8}.roar-fighter[data-owner="1"] .roar-role{color:#ff9a8f}
+.roar-name{font:700 clamp(13px,4vw,22px) Georgia,serif;color:#ffe8ad;overflow-wrap:anywhere;line-height:1.13}.roar-stat{font:700 clamp(10px,2.9vw,15px) system-ui,sans-serif;color:#fff6e8}
+.roar-vs{position:absolute;z-index:3;left:50%;top:40%;transform:translate(-50%,-50%);font-size:clamp(25px,8vw,52px);color:#ffe1a3;text-shadow:0 0 16px #ff673c,0 2px 5px #000;animation:roar-title .5s .72s both}
+.roar-embers{position:absolute;inset:0;z-index:1;overflow:hidden}.roar-ember{position:absolute;left:var(--x);top:var(--y);width:3px;height:3px;background:#ffbe77;box-shadow:0 0 7px #ff6f3a;border-radius:50%;animation:roar-ember 1.9s var(--delay) ease-out both}
+.roar-out{animation:roar-exit .24s ease-in both}.roar-simple *{animation:none!important}.roar-simple.roar-out{animation:none!important}
+@keyframes roar-enter{0%{opacity:0;transform:translateX(var(--from)) scale(.94)}100%{opacity:1;transform:translateX(0) scale(1)}}
+@keyframes roar-fog{from{transform:translate(-4%,2%) scale(1)}to{transform:translate(4%,-3%) scale(1.12)}}
+@keyframes roar-title{from{opacity:0}to{opacity:1}}
+@keyframes roar-ember{0%{transform:translateY(20px);opacity:0}28%{opacity:.9}100%{transform:translate(12px,-65px);opacity:0}}
+@keyframes roar-exit{to{opacity:0;transform:scale(1.04)}}
+body.log-open .roar-scene,body.log-open .roar-scene *,body.log-open .roar-scene::before{animation-play-state:paused!important}
+@media(max-height:560px){.roar-heading{top:8%}.roar-field{height:68dvh;padding-bottom:0}.roar-image{height:min(42dvh,45vw)}.roar-caption{min-height:57px;padding:4px 2px;gap:2px}.roar-vs{top:30%}}
+@media(prefers-reduced-motion:reduce){.roar-scene,.roar-scene *, .roar-scene::before{animation:none!important}}
