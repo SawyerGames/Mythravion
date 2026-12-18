@@ -1,0 +1,24 @@
+MYTHRAVION – 0.10.2 (v102)
+SawyerGames | A game by Zsolnai Tamás
+
+Telepítés:
+1. Csomagold ki a ZIP-et.
+2. A kicsomagolt fájlokat és mappákat másold a meglévő GitHub-repository gyökérmappájába. A fájlok felülírása szükséges.
+3. A már feltöltött, változatlan játékfájlokat ne töröld. Ez frissítőcsomag, nem a teljes grafikai gyűjtemény.
+4. Nyisd meg vagy frissítsd a játék főoldalát. A főmenüben a 0.10.2 legyen látható.
+
+Változtatások:
+- 20 eredeti üvöltő harcosportré: GR-001–GR-020, ellenőrzött egységes fájlnevek.
+- A fal- és szentélyképek, valamint a támadási hang előkészítése a jelenet előtt. Az üvöltő harcos után azonnal jön a célpont előző állapota, rövid (320 ms) bevezetés, majd a valódi sebzés, porfelhő, eredeti romboló hang és az új állapot.
+- A saját szentély zöld, az ellenfélé vörös. Mindkettő négy állapottal: 50 ép, 49–26 sérült, 25–1 súlyosan sérült, 0 teljesen lerombolt.
+- A csatatéri kép és az animáció ugyanazt a tényleges ÉE-alapú képválasztót használja.
+- Szentélypusztuláskor a romok képernyőjéről közvetlenül aranyködös Győzelem vagy szürkeporos Vereség jelenik meg. A profiladatok és az XP megmaradnak.
+- Artemisz közvetlen szentélytámadása és a szentélyt sebző automatikus hatások (pl. trójai faló) is az új szentélyjelenetet használják.
+- A képességképek aránytartó teljes képernyős kitöltést kapnak. Mind a húsz kép egyéni arcközéppont alapján igazodik a képernyőhöz.
+
+Ellenőrzés:
+- JavaScript és HTML-be ágyazott JavaScript szintaxis: rendben.
+- 20 portré, 20 képességkép, 8 szentélykép, 6 falkép: fájlok léteznek és dekódolhatók.
+- Teszt: mindkét oldal normál szentélytámadása, Hermész faltámadása, Artemisz, trójai faló, 50/49/26/25/1/0 ÉE-határok, győzelem és vereség közvetlen átmenete, egyszeri sebzés.
+- A képességképek arckivágása vizuálisan ellenőrizve 16:9 arányon, a kitöltés matematikailag öt kijelzőméreten ellenőrizve.
+- Böngésző- és valódi készülékes hangteszt nem futott: a helyi Chromium futtatható állománya nem volt telepítve. A játékmotor és jelenetvezérlés tesztje szimulált DOM-környezetben futott.

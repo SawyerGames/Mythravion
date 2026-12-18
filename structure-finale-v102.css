@@ -1,0 +1,23 @@
+/* Temple cut: the wide, original art keeps its exact proportions, even on mobile. */
+.temple-impact .wall-impact-unit{width:min(98%,1150px);transform:translateY(0)}
+.temple-impact .wall-impact-picture{aspect-ratio:3/1}
+.temple-impact .wall-impact-result{top:calc(50% + min(24vw,17vh) + 50px)}
+.temple-impact.wall-crushed.wall-reveal .wall-impact-image{animation:temple-ruins-reveal .75s ease-out both}
+@keyframes temple-ruins-reveal{from{opacity:.15;filter:brightness(.76) drop-shadow(0 8px 12px #000b)}to{opacity:1;filter:brightness(1) drop-shadow(0 8px 12px #000b)}}
+#result-screen.temple-finale{z-index:58;animation:temple-finale-fade 1.45s ease-in-out both}
+#result-screen.victory-dust{background:radial-gradient(ellipse at 50% 48%,#75501d 0%,#33200f 44%,#0b0806 85%)}
+#result-screen.defeat-dust{background:radial-gradient(ellipse at 50% 48%,#3c3e40 0%,#1d1e20 46%,#08090a 88%)}
+#result-screen.defeat-dust .menu-mist i{filter:grayscale(1) brightness(.79);opacity:.7}
+#result-screen.defeat-dust .result-title{color:#f0f0f0;text-shadow:0 3px 10px #000,0 0 20px #bec5ce65}
+#result-screen.victory-dust .result-title{color:#ffe8a7;text-shadow:0 2px 10px #2b1b02,0 0 32px #ffbf456e}
+#result-screen.temple-finale .result-content{animation:finale-content 1.05s .4s ease-out both}
+#result-screen.temple-finale .menu-mist i{height:82%;width:max(155vw,720px)}
+@keyframes temple-finale-fade{from{opacity:0}to{opacity:1}}
+@keyframes finale-content{from{opacity:0;transform:translateY(14px);filter:blur(5px)}to{opacity:1;transform:translateY(0);filter:blur(0)}}
+@media(prefers-reduced-motion:reduce){#result-screen.temple-finale,#result-screen.temple-finale .result-content,.temple-impact.wall-crushed.wall-reveal .wall-impact-image{animation:none!important}}
+
+#result-screen.temple-finale .result-content>:not(.result-title){animation:finale-details .45s 1.4s ease-out both}
+#result-screen.defeat-dust #progress-reward{background:#222327e8;border-color:#76777c;color:#e2e2e4}
+#result-screen.defeat-dust #progress-reward strong,#result-screen.defeat-dust .xp-levelup,#result-screen.defeat-dust .xp-achievement{color:#e4e4e7}
+@keyframes finale-details{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){#result-screen.temple-finale .result-content>*{animation:none!important}}
