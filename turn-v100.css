@@ -1,0 +1,42 @@
+/* MYTHRAVION 0.10.0 — the shared gold-mist artwork, reserved for the handoff announcement. */
+#action-layer.turn-mode{
+  background:radial-gradient(ellipse at 50% 50%,#402814ef 0%,#19100be8 54%,#070608f5 100%);
+  isolation:isolate;
+}
+#action-layer.turn-mode #fx-stage{
+  position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none;
+}
+#action-layer.turn-mode #action-label{
+  position:absolute;z-index:3;top:50%;left:50%;right:auto;
+  width:calc(100% - 28px);max-width:850px;margin:0;
+  transform:translate(-50%,-50%);text-align:center;
+  font:700 clamp(25px,7.5vw,58px)/1.15 Georgia,'Times New Roman',serif;
+  color:#ffe3a3;letter-spacing:.015em;
+  text-shadow:0 2px 4px #0b0602,0 0 16px #d8a35399,0 0 36px #b7752e77;
+  overflow-wrap:normal;
+}
+.turn-fog{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.turn-cloud{
+  position:absolute;display:block;left:50%;top:50%;width:min(185vw,1150px);
+  height:min(67dvh,570px);background:url('gold-mist-v074.webp') center/100% 100% no-repeat;
+  mix-blend-mode:screen;will-change:transform,opacity;
+}
+.turn-cloud.rear{animation:turn-rear var(--turn-duration,1450ms) ease-out both}
+.turn-cloud.front{animation:turn-front var(--turn-duration,1450ms) ease-out both}
+@keyframes turn-rear{
+  0%{opacity:0;transform:translate(-64%,-28%) scale(.91)}
+  20%{opacity:.85}
+  70%{opacity:.63}
+  100%{opacity:0;transform:translate(-39%,-73%) scale(1.13)}
+}
+@keyframes turn-front{
+  0%{opacity:.1;transform:translate(-36%,-17%) scaleX(-1) scale(.87)}
+  17%{opacity:.95}
+  53%{opacity:.40}
+  100%{opacity:0;transform:translate(-67%,-70%) scaleX(-1) scale(1.2)}
+}
+body.log-open .turn-cloud{animation-play-state:paused!important}
+@media(prefers-reduced-motion:reduce){
+  .turn-cloud.rear{animation:none;transform:translate(-50%,-50%);opacity:.65}
+  .turn-cloud.front{display:none}
+}
