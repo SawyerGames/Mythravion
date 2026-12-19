@@ -1,0 +1,30 @@
+MYTHRAVION 0.10.3 – SawyerGames
+A game by Zsolnai Tamás
+
+TELEPÍTÉS
+Ez egy frissítőcsomag a működő 0.10.2 (v102) verzióhoz.
+1. Csomagold ki az archívumot a GitHub-repository gyökérmappájába.
+2. A meglévő azonos nevű fájlokat írd felül. A régebbi grafikai és hangfájlokat NE töröld!
+3. A GitHub Pages frissülése után töltsd újra a főoldalt.
+4. A főmenü alján ellenőrizd: 0.10.3. Ha a régi verziót látod, frissítsd a böngészőben (Ctrl+F5), PWA-nál zárd be és indítsd újra.
+A 0.10.2-ben már telepített attack-portraits-v102, abilities-v101, temples-v102, audio és egyéb grafikai mappák szükségesek. Ezeket az archívum nem duplikálja.
+
+VÁLTOZÁSOK
+- A normál támadás szabálymotorja egyetlen tényleges támadási profilt alkalmaz. A később átirányított támadásnál újraszámítja a végleges célponttal.
+- Minden feltételes fegyver és védőeszköz hatása a tényleges támadóerő, védőerő vagy sebzés értékében jelentkezik. A felszerelés valóban a szabályok szerint működik.
+- A találati napló és a harci jelenet a tényleges TE, VE, sebzést, esetleges védőhatást, valamint a megmaradó ÉE-t mutatja.
+- A harcos statisztikáján a feltételes felszerelések * jelölést kapnak; a konkrét célpont ismeretében jelenik meg a valódi érték.
+- A teljesen ép Apollón 15 ÉE / 10 VE. Akhilleusz Zeusz villámával 20 TE-t ér el, így 10 ÉE sebzést okoz (Apollónnak 5 ÉE marad). Ha Apollón legfeljebb 10 ÉE-vel rendelkezik, a támadás végzetes, más védőhatás hiányában. A régi meccs pontos állapota nem áll rendelkezésre.
+- Mind a 20 üvöltő portré a saját áttetsző képhatára alapján aránytartóan illeszkedik. A támadó a bal felső, a védekező a jobb alsó, a szóló portré a középső területen jelenik meg. Nincs túlcsúszó arc vagy levágott haj a rendelkezésre álló eredeti grafikán belül.
+- Képességkép: 2600 ms (ebből kb. 2080 ms teljes fényerőn), csökkentett mozgásnál 2000 ms.
+- Akhilleusz: eredeti kártya szétesése, 2600 ms képességkép, 1500 ms visszaállás, 1000 ms az új 1 ÉE-s kártya.
+- A v103 név alatt betöltődő JavaScript és a friss PWA-gyorsítótár csökkenti a régi verzió fájljainak keveredését.
+- A korábbi 0.10.2 rombolási, győzelmi és vereségi jelenetek, a kártyaszabályok és meglévő grafika megmaradnak.
+
+TESZTELÉS
+30 játékmotor-teszt; mind a 6 fegyver és 6 védelmi eszköz, helyes feltételekkel és feltétel hiányában; Akhilleusz–Apollón mindkét oldalon, felszereléscsere, Héra, Hektór és Akhilleusz tényleges hatásai.
+420 geometriai ellenőrzés (20 portré × 7 kijelzőméret × 3 beállítás).
+Az összes 20 portré vizuálisan ellenőrizve a tényleges képekből készült 390×844-es kompozíciókban.
+20 képesség-jelenet időzítése, 2 feltámadás-idővonal, 60 portré-jelenet életciklusa szimulált DOM-mal ellenőrizve.
+JavaScript szintaxis, HTML szkripthivatkozások és ZIP-integritás ellenőrizve.
+Valódi telefonos/böngészős hang- és látványteszt nem történt: a helyi Chromium futtatható állománya nem elérhető.
