@@ -1,0 +1,57 @@
+MYTHRAVION 0.10.6 – Secret Pack
+SawyerGames · A game by Zsolnai Tamás
+
+FRISSÍTÉS A 0.10.5-ÖS VERZIÓRÓL
+1. Csomagold ki a ZIP-et. Ez frissítőcsomag, nem az összes korábbi grafika.
+2. A benne található fájlokat és mappákat másold a meglévő GitHub-tároló
+   gyökerébe. A meglévő index.html, sw.js, collection.html,
+   collection-v3.html, data/cards.json és a többi azonos nevű fájl
+   felülírható. A korábbi grafikai, hang- és motormappákat ne töröld!
+   A secret-packs mappát is töltsd fel, mind az öt WebP fájllal.
+3. Commit után várd meg a GitHub Pages közzétételét, majd frissítsd a játékot.
+   A főmenü verziószáma 0.10.6 legyen.
+4. A korábbi játékosprofil és statisztika a helyén marad. A frissítés
+   nem törli a böngésző helyi mentését.
+
+SECRET PACK JUTALMAK
+- Egy csomag jár minden meglévő kitüntetésért és minden elért új szintért
+  (a kezdő 1. szint kivételével). A korábban már teljesített, a profilban
+  rögzített kitüntetések és szintek is egyszeri csomagot kapnak.
+- A mérkőzés eredményképernyőjén és a Játékosprofilban a Begyűjtés gomb
+  elérhető, ha maradt felbontatlan csomag; a gyűjteményből is elérhető.
+- A csomag felbontása: aranyköd, eredeti csomaggrafika, érintésre a
+  felső fóliacsík leszakad, a burkolat lecsúszik, aranyfényből kiemelkedik
+  egy kártya. A grafikák betöltése előbb megtörténik.
+- A négy jelenlegi eredeti, felhasználói grafika: Zeusz, Poszeidón,
+  Hádész és Fal. A kártyák neve, értéke, AP-költsége és hatása mindig
+  az eredeti kártyaadatbázisból származik.
+- Amíg van hiányzó kinézet, a csomag véletlenszerűen a még hiányzó
+  grafikák egyikét adja. Mind a négy megszerzése után az új csomagok
+  ismét véletlenszerűek; az ismétlődő példányok is számlálódnak.
+- Kártyagyűjtemény > Secret Pack: kizárólag megszerzett kinézetek,
+  darabszámok és kijelölés. Használom: a saját lap grafikája megváltozik.
+  Alapkinézet visszaállítása: az eredeti ábrázolás lép életbe.
+- A Fal új grafikája a fal kártyájának megjelenése. A csatatéren a fal
+  ép, sérült és romos állapotát továbbra is a korábbi átlátszó
+  csatatéri falgrafikák mutatják. Nincsenek új szentélykinézetek, mert
+  a hozzájuk tartozó grafikák és állapotok még nem érkeztek meg.
+- A pakli 52 lapos marad: a kinézetek nem új játéklapok és nem adnak
+  harci előnyt. A gép továbbra is az eredeti grafikákat használja.
+- A bontatlan csomagok és gyűjtemény helyben mentődnek. Ha a játékos
+  bontás előtt bezárja az ablakot, a csomag megmarad; a tényleges
+  felbontáskor a jutalom azonnal mentődik, nem sorsolható újra.
+  A böngésző adatainak törlése ezeket az adatokat is törölheti.
+- Az új, végleges mérföldkövek és járó jutalmak később hozzáadhatók.
+
+ELLENŐRZÉS
+- A v105 kártyaadatbázisa változatlan, az öt új kép bájtra azonos a
+  kapott grafikákkal.
+- 37 játékmotor/halálesemény, 22 csapda-, 20 képességidőzítés,
+  2 feltámadás, 60 portréjelenet-életciklus és a kapcsolódó korábbi
+  betöltési/sorrendi/halálanimációs tesztek sikeresek.
+- Az új jutalomtesztek ellenőrizték a valós profilból a jutalomképzést,
+  korábbi teljesítmények beszámítását, az ismételt megnyitás tiltását,
+  a négy eltérő jutalmat, későbbi ismétlést, a mentési hibát, a
+  kinézetváltást, az újratöltést és a felbontási UI eseménysorrendjét.
+- A JavaScript szintaxisellenőrzése sikeres. A vizuális animáció
+  tényleges mobilböngészős megjelenése még kipróbálandó.
