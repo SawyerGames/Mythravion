@@ -1,0 +1,26 @@
+MYTHRAVION 0.10.4 – SawyerGames
+A game by Zsolnai Tamás
+
+FRISSÍTÉS (a 0.10.3 verzióhoz)
+1. Csomagold ki ezt a ZIP-et.
+2. A fájlokat és mappákat másold a SawyerGames/Mythravion GitHub-repository gyökerébe. Az index.html és sw.js meglévő példányát írd felül. Az audio mappát egyesítsd a meglévő mappával, NE töröld a többi hangot!
+3. A régebbi fájlokat és a grafikai mappákat tartsd meg: szükségesek a játékhoz.
+4. A GitHub Pages frissülése után nyisd meg: https://sawyergames.github.io/Mythravion/
+5. A főmenüben ellenőrizd a 0.10.4 verziószámot. Ha a régi verzió látszik, frissítsd a böngészőt vagy zárd be és nyisd meg újra a PWA-t.
+
+JAVÍTÁSOK
+- Nem jelenik meg többé külön, teljes képernyős összesítő a támadás vagy egyéb akció végén. A részletes TE/VE/sebzés és események továbbra is elérhetők a játéknaplóban; a csapdák és kártyák animációi megmaradnak.
+- A harci portrék aránytartóak, nagyobbak, a támadó balról fut be az átlós arany elválasztóba, a védekező jobb oldalról a képernyő aljáig ér. A határvonal meredeksége alkalmazkodik a kijelző arányához. Mind a 20 kép eredeti átlátszó határa alapján illesztve. Az eredeti képek szándékosan a bal szélen és alul végződnek; a forrásképeket nem módosítottuk.
+- A képesség által megölt IFH-k kártyája 0 ÉE-re vált, majd ugyanazzal a darabokra törő animációval és halálhanggal tűnik el, mint a normál támadásoknál. A többi érintett kártya sorrendben következik. A túlélő lap nem törik szét. Az Akhilleusz-féle újjáépítés és a kővé változott lapok porrá omlása megmarad.
+- Az eredeti, felhasználó által beküldött ifh_death.mp3 az audio mappában is megtalálható. Kikapcsolt hang vagy csökkentett mozgás beállítása esetén a játék továbbra is tiszteletben tartja a beállítást.
+- A szabálymotor, képességértékek, életerő, felszerelés és mentések adatai változatlanok.
+- Új PWA gyorsítótár-verzió.
+
+ELLENŐRZÉS
+37 játékmotor- és eseményteszt (beleértve az előző 30 tesztet, valamint Árész mindkét oldal, több célpont, Zeusz, Pandóra, Hektór, tükörpajzs és Nemezisz).
+480 portrégeometriai ellenőrzés (20 harcos × 8 kijelzőméret × 3 megjelenési mód) és mind a 20 eredeti portré vizuális ellenőrzése tesztkompozíciókon.
+6 közös halálanimációs teszt, 5 képességhalál-jelenet, két egymás utáni halál és nem végzetes találat ellenőrzése szimulált DOM-mal.
+20 képesség-időzítés, 2 feltámadás-idővonal és 60 portréjelenet életciklusa is újra tesztelve.
+Az eredeti MP3 olvasható; az aktív hang körülbelül 1,32 mp, utána csendes szakasz. A halálanimáció 1,4 mp-ig tart.
+JavaScript szintaxis és ZIP-integritás ellenőrizve.
+Valódi telefonos futtatás és hallható hangpróba nem történt; a helyi Chromium futtatható állománya nem áll rendelkezésre. A GitHubon sem történt közvetlen módosítás.
