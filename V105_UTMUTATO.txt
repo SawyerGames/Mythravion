@@ -1,0 +1,52 @@
+MYTHRAVION 0.10.5 – SawyerGames
+A game by Zsolnai Tamás
+
+FRISSÍTÉS A 0.10.4-ES VERZIÓRÓL
+1. Csomagold ki a ZIP-et; ez egy kis méretű frissítőcsomag, nem a teljes játék.
+2. A kicsomagolt fájlokat és mappákat másold a SawyerGames/Mythravion
+   GitHub-tároló gyökerébe. A meglévő index.html, sw.js, collection.html,
+   collection-v3.html és data/cards.json fájlokat írd felül. Az audio mappát
+   egyesítsd a meglévővel; a többi fájlt és a korábbi grafikai mappákat ne töröld.
+3. Commitold a változtatásokat, várd meg a GitHub Pages sikeres közzétételét.
+4. https://sawyergames.github.io/Mythravion/
+5. A főmenüben 0.10.5 jelenjen meg. Ha még a régi verziót látod, frissítsd
+   az oldalt, majd indítsd újra a telepített PWA-t.
+
+ÚJ JAVÍTÁSOK
+- Fal és szentély elleni üvöltő portré: a látható grafika a kijelző bal
+  és alsó széléhez illeszkedik, kitölti az elérhető szélességet anélkül,
+  hogy a fej montázsa levágódna. A párbajban az átlós illesztés marad.
+- A 20 eredeti portré külön ellenőrizve; nincs aránytorzítás.
+- Saját harcosonként támadásikon jobb felül, legális támadás esetén
+  választható. Újabb érintés ugyanazon a gombon megszünteti a kijelölést.
+  A szentély mellett csak a középre igazított képességikon marad.
+- A potenciális fal- és szentélycélpontok áttetsző vörös derengést kapnak
+  az eredeti kép alakja mentén, piros téglalap nélkül.
+- A kártyanevek optikai középpontja lejjebb került minden kártyatípusnál,
+  a gyűjteményben és a csatában is.
+- Együttes betöltés: a képek dekódolását megvárja a kártyafelirat, a teljes
+  részletezőablak és a csatatér. Lassabb betöltésnél aranyköd takarja el
+  az átmenetet és a csoport egyszerre válik láthatóvá.
+- A mind a nyolc automatikus csapda aktiválása sorrendezett eseményként
+  szerepel a megjelenítési naplóban. Először a teljes csapdakártya és a
+  hozzá tartozó hang, azután a kiváltott hatás jelenik meg. A Trójai faló
+  a fal lerombolása után, de a szentély sebzése előtt látható.
+- A korábbi játékszabályok, TE/VE/ÉE értékek, felszerelések és játékosmentések
+  változatlanok. A 0.10.4 halálanimációi és Akhilleusz feltámadása megmaradtak.
+- Új PWA gyorsítótár-verzió.
+
+ELLENŐRZÉS
+37 korábbi játékmotor- és halálesemény-regressziós teszt sikeres.
+22 új csapdateszt: a 8 csapda mindkét oldalon, kombinált csapdák
+elhelyezési sorrendje, végzetes Trójai faló.
+Külön szimulált megjelenítési teszt: felfedés a hatás előtt, végzetes
+szentély, nincs dupla szentélyanimáció, támadásgomb és céljelölés bekötése.
+480 portrégéometriai ellenőrzés (20 harcos x 8 képernyő x 3 elrendezés),
+és mind a 20 eredeti rohamkép vizuális ellenőrzése képkompozíciókon.
+20 képesség-időzítés, 2 Akhilleusz-feltámadás, 60 portré-életciklus.
+6 halálanimációs teszt, 5 képességhalál-jelenet, ismételt halál és túlélés.
+Szimulált betöltési tesztek késleltetett kép- és háttérdekódolással,
+valamint időközben bezárt információs ablakkal.
+JavaScript-szintaxis és ZIP-integritás ellenőrizve.
+Valódi telefonos/böngészős futtatás nem történt: a helyi Chromium
+futtatható állománya nem áll rendelkezésre. GitHub nem lett módosítva.
