@@ -1,0 +1,25 @@
+OPCIONÁLIS KÖZVETÍTŐ FEJLESZTŐKNEK
+
+A GitHub Pages frissítéséhez ezt a mappát nyugodtan kihagyhatod.
+Az alapértelmezett baráti módhoz nem kell saját szervert beállítani.
+
+Ha saját WebSocket-közvetítővel szeretnéd futtatni a kétfős játékot,
+a relay.py külön, Python futtatására alkalmas szerveren indítható.
+A helyi böngészőpróbák is ezt a programot használták.
+
+1. Python 3.11 vagy újabb virtuális környezetben telepítsd a függőséget.
+   python3 -m pip install websockets==16.0
+2. A MYTH_ORIGIN változóban add meg a játék pontos webes eredetét,
+   útvonal és záró perjel nélkül. Példa egy parancssori indításra
+   MYTH_ORIGIN=https://sawyergames.github.io python3 relay.py
+3. A szerver a 127.0.0.1 címen, a 8654-es porton figyel. HTTPS-alapú
+   fordított proxyn keresztül biztosíts WSS-elérést WebSocket-támogatással.
+   A proxyban korlátozd a kapcsolatok és a csatlakozási próbák számát.
+4. A friend-link-v107.js elején a relayURL értékének add meg a saját
+   wss:// címedet. A változtatás után frissítsd a sw.js CACHE azonosítóját,
+   hogy a telefonok újratöltsék a módosított fájlt.
+
+A szobákat egy futó folyamat a memóriában tartja. A közvetítő továbbítja
+a két fél üzeneteit. Nem vezet fiókokat és nem ment mérkőzést.
+Ezt a kiegészítést csak megbízható játékosokkal végzett privát próbára
+használd. A csatakód négy számjegyű, nem biztosít személyazonosítást.

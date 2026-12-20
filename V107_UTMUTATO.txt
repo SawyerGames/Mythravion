@@ -1,0 +1,91 @@
+MYTHRAVION 0.10.7 – Játék barátokkal
+SawyerGames · A game by Zsolnai Tamás
+
+FRISSÍTÉS A 0.10.6-OS VERZIÓRÓL
+
+1. Csomagold ki a ZIP-et. A gyökérben lévő fájlokat töltsd fel a meglévő
+   GitHub-tárolódba, oda, ahol az index.html található. Az azonos nevű
+   fájlokat cseréld le. Az opcionalis-szerver mappa kihagyható.
+2. A korábbi játékfájlokat, a data, secret-packs, attack-portraits-v102
+   és a többi grafikai és hangmappát hagyd a helyén. A csomag a működő
+   0.10.6-os játékot frissíti.
+3. Várd meg, amíg a GitHub Pages közzéteszi az új változatot. Mindketten
+   nyissátok meg újra a játékot. A főmenü legalján 0.10.7 látszódjon.
+   Ha még a régi szám látszik, zárjátok be a játék minden ablakát, majd
+   indítsátok újra. A böngésző webhelyadatait ne töröljétek, mert a
+   játék ezekben tárolja a profilt és a megszerzett jutalmakat.
+
+JÁTÉK BARÁTOKKAL
+
+1. Válasszátok a Játék barátokkal menüpontot két külön készüléken.
+2. A házigazda a Csata indítása gombbal kap egy négyjegyű kódot.
+   A kód a csatlakozásig látható. Csak a barátodnak add meg.
+3. A másik játékos válassza a Csatlakozz egy csatához lehetőséget,
+   írja be a kódot, és nyomja meg a Csatlakozás gombot.
+4. Az aranyködben a házigazda kódját felváltja a Csata indítása gomb.
+   Megnyomására mindkét készüléken elindul ugyanaz az érmefeldobás.
+   Jobb felül a saját szín látszik. A házigazda zöld, a vendég piros.
+   A középre érkező érme dönti el, ki kezd.
+5. Mindkét játékos alul látja a saját térfelét. Döntsetek a kezdőkézről,
+   majd mindketten nyomjátok meg a Készen állok gombot. A kártyákon
+   a tulajdonosuk által kiválasztott grafikát látjátok. A saját
+   csapdájáról a védekező játékos dönt, ha a hatás választást kér.
+6. A játék megvárja mindkét oldalon az animáció végét, és összeveti
+   a két csatateret. A baráti eredmény külön sorban is megjelenik a
+   statisztikában. Az Új mérkőzés visszavisz a baráti menübe.
+
+A kapcsolathoz mindkét készüléken internet és HTTPS-en megnyitott játék
+kell. A normál változat a PeerJS 1.5.5 könyvtárat csak szobanyitáskor vagy
+csatlakozáskor tölti le. Az egymásra találáshoz a PeerJS Cloud szolgál
+közvetítőként, a játéklépéseket WebRTC adatcsatornán adják át a készülékek.
+A gép elleni játéknak nincs szüksége erre a szolgáltatásra.
+
+Ha a kapcsolat nem épül fel, ellenőrizzétek a verziószámot és a kódot.
+Egyes hálózatok korlátozhatják a közvetlen kapcsolatot. Próbáljatok új
+kódot vagy másik hálózatot. Tartsátok előtérben a játékot. Megszakadt
+csatát új kóddal lehet újrakezdeni. A befejezetlen meccsért nem jár
+győzelem. A baráti mód egymásban megbízó játékosokhoz készült.
+A két készülék helyben futtatja a játékot, nincs központi játékbíró.
+
+PROFILKÉPEK ÉS SECRET PACK
+
+A Játékosprofil és statisztikák oldalon koppints a négyzetes portréra
+vagy a Profilkép módosítása gombra. Zeuszt, Athénét és Hádészt választhatod.
+A kiválasztott profilképet a játék azonnal menti ezen a készüléken.
+A későbbi csomagos profilképekhez előkészítettem a választót.
+Most a csomagok a négy korábbi kártyakinézetet tartalmazzák.
+
+• A frissítéstől kezdve minden gép elleni győzelem egy Secret Packet ér.
+• Minden új kitüntetésért és minden szintlépésért is egy-egy csomag jár.
+• A baráti csata eredményéért nem jár XP vagy győzelmi csomag.
+  Ha közben új kitüntetést szerzel, azért külön megkapod a csomagot.
+• A csomagok összeadódnak. Ha nyersz a gép ellen, kitüntetést szerzel
+  és szintet is lépsz, három csomagot bonthatsz ki egymás után.
+• Az első új csomag az eredmény és az XP megjelenése után körülbelül
+  három másodperccel érkezik. Koppints a csomagra a kibontáshoz.
+  A Következő csomag gombbal folytathatod. Ha bezárod az ablakot,
+  a bontatlan csomagokat a profilban a Begyűjtés gombbal éred el.
+• A meglévő statisztikák, a megszerzett grafikák és a bontatlan
+  csomagok a korábbi helyi mentésben maradnak.
+
+LÁTVÁNY ÉS KEZELÉS
+
+Az érme az első koppanástól megtartja a méretét. Nagyobbak a támadásikonok.
+A képességgomb a szentély és a jobb képernyőszél közé igazodik.
+Mind a húsz támadóportré külön beállítást kapott. A fal támadásakor
+nagyobb és magasabban van az arc. Párharcban a támadó balra fent,
+a védő jobbra lent látható. A körváltást félkövér fekete szöveg jelzi
+az aranyködön. A főmenüben a készítők neve a verziószám fölé került.
+
+A felszerelés villanás nélkül indul el. Cserénél a régi fegyver vagy
+védőeszköz kiemelkedik, majd darabokra törik. Ezután repül be az új lap.
+A gép az új Zeusz-grafikát használja. A saját lapjaidon a saját
+beállításaid érvényesek. A kártyák értékei és a harci szabályok változatlanok.
+
+ELLENŐRZÉS
+
+A két nézőpontot 100 teljes, szimulált mérkőzésben, összesen 5996 lépés
+után ellenőriztem. Két külön böngészőablakban helyi WebSocket-kapcsolaton
+próbáltam ki a csatlakozást, az érmefeldobást, a körváltást, a felszerelést,
+a csapdát, a támadásokat és az eltérő eredményeket. A két valódi telefon
+közötti, nyilvános PeerJS-kapcsolatot nem tudtam élőben ellenőrizni.
