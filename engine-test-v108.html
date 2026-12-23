@@ -1,0 +1,604 @@
+<!doctype html><html lang="hu"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>MYTHRAVION V0.10.8 – Játék barátokkal és gép ellen</title><style>
+*{box-sizing:border-box}body{margin:0;background:#101013;color:#f6e8cb;font:16px system-ui,sans-serif}button,input,select{font:inherit}button,a,select{touch-action:manipulation}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #f1c971;outline-offset:3px}main{max-width:1120px;margin:auto;padding:16px 12px 32px}header{display:flex;align-items:center;justify-content:space-between;gap:12px}h1{font:700 clamp(19px,5vw,32px) Georgia,serif;color:#e9c77e;margin:12px 0}a{color:#f1d29b}header a{border:1px solid #a17d41;border-radius:8px;padding:10px;text-decoration:none;font-size:14px;white-space:nowrap}.filters{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}input,select{width:100%;min-width:0;border:1px solid #967440;background:#23201c;color:#fff0d3;border-radius:8px;padding:10px}#status{font-size:14px;color:#d6c7ac;margin:10px 0}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:12px}.tile{display:block;width:100%;border:1px solid #9c793d;padding:0;border-radius:9px;overflow:hidden;background:#211a11;cursor:pointer;color:inherit}.art{position:relative;width:100%;aspect-ratio:3/4;container-type:inline-size;isolation:isolate}.art img{display:block;width:100%;height:100%;object-fit:contain}.name{position:absolute;left:17%;width:66%;top:83%;height:11%;display:flex;align-items:center;justify-content:center;text-align:center;color:#17100a;font:900 7.8cqw/1.02 Georgia,serif;text-transform:uppercase;overflow:hidden;overflow-wrap:anywhere}.art.ifh:not(.portrait) .name{top:72%;height:9%}.stat{position:absolute;top:87%;height:10%;width:15%;display:grid;place-items:center;color:#f9d47b;text-shadow:0 1px 2px #000;font:900 8.5cqw/1 Georgia,serif}.te{left:18%}.ve{left:50%}.hp{left:82%}.tile:hover{border-color:#f8d58a}.shade{position:fixed;inset:0;display:grid;place-items:center;background:#000b;padding:8px;z-index:10}.shade[hidden]{display:none}.popup{position:relative;width:min(96vw,69dvh,570px);aspect-ratio:3/4;container-type:inline-size;background-size:100% 100%;background-repeat:no-repeat;color:#21170d;font-family:Georgia,serif;isolation:isolate}.close{position:absolute;right:2%;top:2%;width:20%;height:15%;border:0;background:transparent;cursor:pointer;border-radius:50%}.inside{position:absolute;left:13%;right:13%;top:16%;bottom:13%;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;padding:0 1% 2%;font-size:3.7cqw;line-height:1.27}.top{display:grid;grid-template-columns:42% 1fr;gap:4%;align-items:start}.facts{display:grid;gap:1.4cqw;min-width:0}.fact{display:flex;align-items:baseline;justify-content:space-between;gap:3px;font-weight:bold;font-size:3.5cqw}.fact span:last-child{white-space:nowrap}h2{font-size:4.5cqw;line-height:1.1;text-align:center;margin:1cqw 0 2cqw;overflow-wrap:anywhere}.code{font-size:2.7cqw;text-align:center;margin:0 0 2cqw;color:#5a4733}.desc{margin:3cqw 0 0;text-align:center}.desc h3{font-size:4.3cqw;line-height:1.1;margin:0 0 1.5cqw}.desc p{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}.error{color:#ffb3a6}.note{font-size:13px;color:#bfb29e}body.modal{overflow:hidden}@media(max-width:350px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}}@media(orientation:landscape) and (max-height:500px){.shade{overflow:auto;display:block}.popup{width:min(90vw,440px);margin:8px auto}}
+
+/* V2: safe text placement, single-line card names and transparent popup. */
+.name{left:18%;width:64%;top:85.8%;height:6.7%;padding:0;white-space:nowrap;overflow-wrap:normal;word-break:normal;line-height:1.05;font-size:7.8cqw;overflow:hidden}
+.art.ifh:not(.portrait) .name{top:74.2%;height:5.1%}
+.name>span,.stat>span{display:block;flex:none;white-space:nowrap;max-width:none;width:max-content;line-height:1.05}
+.stat{white-space:nowrap;overflow:hidden}
+.popup{background-color:transparent}
+.inside{left:13.5%;right:13.5%;top:16%;bottom:13.5%;padding:0 1% 2%;overflow-x:hidden;overflow-y:auto;scrollbar-width:none;-ms-overflow-style:none;line-height:1.32;font-size:3.7cqw;touch-action:pan-y}
+.inside::-webkit-scrollbar,.shade::-webkit-scrollbar{display:none;width:0;height:0}
+.shade{scrollbar-width:none}
+.top{grid-template-columns:40% minmax(0,1fr);gap:3.5%;align-items:center}
+.facts{gap:1.3cqw;min-width:0}
+.fact{display:flex;align-items:baseline;justify-content:space-between;gap:.9cqw;min-width:0;font-size:3.4cqw;line-height:1.15;white-space:nowrap}
+.fact span{flex:none;white-space:nowrap}
+.code{font-size:2.7cqw;margin:0 0 2.1cqw;line-height:1.1;white-space:nowrap}
+.desc{margin:2.5cqw 0 0;text-align:center}
+.desc h3{font-size:4.05cqw;line-height:1.15;margin:0 0 1.2cqw;text-wrap:balance;overflow-wrap:normal}
+.desc p{white-space:pre-line;overflow-wrap:break-word;word-break:normal;hyphens:none;text-wrap:pretty;line-height:1.32;margin:0}
+
+/* V3 – coordinate-locked vector text, no visible popup scrollbar. */
+.art .overlay{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;overflow:hidden}
+.overlay text{font-family:Georgia,"Times New Roman",serif;font-weight:700;text-anchor:middle;dominant-baseline:central}
+.overlay .label{fill:#17100a}.overlay .value{fill:#f9d47b;stroke:#201508;stroke-width:.8;paint-order:stroke fill}
+.inside{left:13.5%;right:13.5%;top:16%;bottom:13.5%;padding:0 1.5% 2%;overflow-x:hidden!important;overflow-y:scroll!important;scrollbar-width:none!important;-ms-overflow-style:none!important;scrollbar-gutter:auto!important;touch-action:pan-y}
+.inside::-webkit-scrollbar,.inside *::-webkit-scrollbar,.shade::-webkit-scrollbar{display:none!important;width:0!important;height:0!important;background:transparent!important}
+.shade{scrollbar-width:none!important;-ms-overflow-style:none!important}
+.full-title{font-size:4.1cqw;line-height:1.15;text-align:center;margin:0 0 2cqw;overflow-wrap:break-word;text-wrap:balance}
+.desc p{overflow-wrap:break-word;hyphens:none;word-break:normal;text-wrap:pretty}
+@media(orientation:landscape) and (max-height:500px){.shade{display:grid;overflow:hidden}.popup{width:min(94vw,68dvh,570px);margin:0}}
+
+
+main{max-width:720px;padding:12px 12px 32px}header{flex-wrap:wrap}h1{font-size:23px}
+button{cursor:pointer;color:#ffe8b9;background:#272018;border:1px solid #ab8747;border-radius:7px;padding:9px;min-height:40px}button:disabled{opacity:.5;cursor:default}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}.bar button{flex:1}
+.zone{background:#1b1a1a;border:1px solid #80653e;border-radius:10px;padding:10px;margin:10px 0}
+.zone h2{font:700 17px Georgia,serif;color:#f0d194;margin:0 0 8px;text-align:left}
+.zone p{font-size:13px;margin:6px 0;color:#e0cba5}
+.slots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:7px 0}
+.slot{min-width:0;min-height:50px;border:1px dashed #9c8050;border-radius:7px;padding:5px;text-align:center;background:#151515;font-size:12px;display:flex;flex-direction:column;gap:4px;justify-content:center}
+.slot .tile{width:min(100%,130px);margin:auto;min-height:0}.slot.target{border:2px solid #f7d780}.slot.target>button{background:#62501e}
+.hand-scroll{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:5px 2px;overscroll-behavior-x:contain}.hand-scroll::-webkit-scrollbar{display:none}
+.hand-card{flex:0 0 clamp(100px,31vw,160px);min-width:0;display:flex;flex-direction:column;gap:5px}.hand-card .tile{min-height:0}.hand-card>button:last-child{font-size:12px}
+.back-small{width:23px;aspect-ratio:3/4;object-fit:contain}.mini{display:flex;gap:3px;flex-wrap:wrap}
+.selected{color:#ffe8a1;font-weight:bold}#message{min-height:20px;color:#f6d48c;font-size:13px}#log{white-space:pre-wrap;font-size:12px;max-height:180px;overflow:auto;scrollbar-width:none;color:#d9caaa}#log::-webkit-scrollbar{display:none}
+.controls{position:sticky;bottom:0;background:#101013ee;padding:8px 0;z-index:2}
+@media(max-width:360px){main{padding:8px}.zone{padding:6px}.slot{padding:3px}}
+
+#targets button{min-height:44px;flex:1 1 95px;background:#62491d;border-color:#f2ce79}
+#hand-message{color:#f6d48c;font-size:14px;margin:6px 0;min-height:1em}
+.hand-card>button:last-of-type{min-height:44px;font-size:13px}
+.hand-card.chosen .tile{outline:3px solid #eec56a;outline-offset:-3px}
+.popup .play-from-info{width:100%;min-height:38px;margin:1.4cqw 0 2cqw;font:700 3.4cqw system-ui;background:#553d18;color:#fff0ca}
+.popup .play-reason{font:700 3.1cqw/1.3 system-ui;text-align:center;margin:1cqw 0 2cqw}
+.popup .close{padding:0;min-height:0;border:none;background:transparent}
+#start:not(:disabled){background:#64491e;border-color:#f2ce79}
+
+#log-open{position:relative;z-index:41}.busy #log-open{position:fixed;top:max(8px,env(safe-area-inset-top));right:12px;z-index:41}#action-layer{position:fixed;inset:0;z-index:40;background:#000b;pointer-events:auto;display:grid;place-items:center}
+#action-layer[hidden],#log-layer[hidden]{display:none!important}
+#action-label{position:absolute;top:12%;left:8%;right:8%;text-align:center;font:700 clamp(15px,4vw,23px) Georgia,serif;color:#f9df9f;text-shadow:0 2px 5px black;z-index:2;white-space:pre-line}
+#action-card{position:fixed;width:min(64vw,48dvh,340px);aspect-ratio:3/4;top:50%;left:50%;transform:translate(-50%,-50%);filter:drop-shadow(0 0 18px #e9bd5b70);transform-origin:center}
+#action-card:empty{display:none}#action-card>img{width:100%;height:100%;object-fit:contain}
+#log-layer{position:fixed;inset:0;display:grid;place-items:center;background:#000b;z-index:60;padding:12px}
+.log-panel{width:min(94vw,480px);max-height:84dvh;display:flex;flex-direction:column;gap:12px;background:linear-gradient(130deg,#f9ecd4,#d6c3a2 50%,#f7ead5);border:4px double #b28a43;border-radius:12px;color:#291c0c;padding:14px;box-shadow:0 10px 40px #0009}
+.log-header{display:flex;justify-content:space-between;align-items:center}.log-header h2{font-family:Georgia;margin:0}
+#log{color:#291c0c;max-height:60dvh;overflow:auto;white-space:normal;font-size:14px;scrollbar-width:thin}
+#log div{padding:8px 0;border-bottom:1px solid #af92664a}
+#log-back{flex:none}body.log-open{overflow:hidden}
+.busy main button:not(#log-open){pointer-events:none;opacity:.65}
+.cell-stone{filter:grayscale(1)}.ability-ready{border-color:#e7bc65!important;color:#ffe6a3!important}
+#difficulty-options{display:grid;gap:8px}#difficulty-options label{display:flex;align-items:center;gap:10px;padding:12px;border:1px solid #94703a;border-radius:9px;background:#241b13;cursor:pointer}#difficulty-options label:has(input:checked){border-color:#f3c967;background:#403019}#difficulty-options input{width:20px;height:20px;accent-color:#e2b758;flex:none}#difficulty-options strong,#difficulty-options small{display:block}#difficulty-options strong{color:#f2d28b;margin-bottom:4px}#difficulty-options small{color:#e1d3b9;line-height:1.3}#difficulty-panel[hidden],#difficulty-current[hidden],#opp[hidden]{display:none!important}</style><link rel="stylesheet" href="divine-v052.css"><link rel="stylesheet" href="combat-v052.css"><link rel="stylesheet" href="combat-v107.css"><link rel="stylesheet" href="settings-v07.css"><link rel="stylesheet" href="polish-v071.css"><link rel="stylesheet" href="mist-v074.css"><link rel="stylesheet" href="menu-v076.css"><link rel="stylesheet" href="battlefield-v083.css"><link rel="stylesheet" href="atmosphere-v081.css"><link rel="stylesheet" href="refinement-v083.css"><link rel="stylesheet" href="refinement-v085.css"><link rel="stylesheet" href="refinement-v084.css"><link rel="stylesheet" href="hand-view-v087.css"><link rel="stylesheet" href="rules-v091.css"><link rel="stylesheet" href="effects-v092.css"><link rel="stylesheet" href="progression-v093.css"><link rel="stylesheet" href="turn-v100.css"><link rel="stylesheet" href="ability-cinematics-v108.css"><link rel="stylesheet" href="structure-finale-v102.css"><link rel="stylesheet" href="ui-v108.css"><link rel="stylesheet" href="secret-packs-v107.css"><link rel="stylesheet" href="friends-v107.css"></head><body>
+<section id="friend-screen" hidden aria-labelledby="friend-title">
+ <div class="menu-mist" aria-hidden="true"><i></i><i></i><i></i></div>
+ <div id="friend-inner">
+  <header id="friend-head">
+   <img src="logo-front-v085.webp" alt="Mythravion">
+   <h1 id="friend-title">Játék barátokkal</h1>
+  </header>
+  <section id="friend-choices" class="friend-panel">
+   <button id="friend-host" type="button" class="gold-action" disabled>Csata indítása</button>
+   <button id="friend-join" type="button" disabled>Csatlakozz egy csatához</button>
+  </section>
+  <form id="friend-form" class="friend-panel" hidden>
+   <label for="friend-digits">A barátod négyjegyű kódja</label>
+   <div class="friend-fields">
+    <div id="digit-mirror" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+    <input id="friend-digits" type="text" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" autocomplete="off" enterkeyhint="go" required>
+   </div>
+   <button id="friend-submit" class="gold-action" type="submit" disabled>Csatlakozás</button>
+  </form>
+  <section id="friend-center" hidden aria-live="polite">
+   <p id="friend-kicker"></p>
+   <output id="friend-code" aria-label="Csatakód" hidden></output>
+   <button id="friend-begin" class="gold-action" type="button" hidden>Csata indítása</button>
+   <p id="friend-state" role="status"></p>
+   <button id="friend-retry" type="button" hidden>Újrapróbálom</button>
+  </section>
+  <button type="button" id="friend-back">Vissza a főmenübe</button>
+ </div>
+</section>
+<dialog id="friend-trap" aria-labelledby="friend-trap-title">
+ <h2 id="friend-trap-title"></h2><p id="friend-trap-help"></p><div id="friend-trap-options"></div>
+</dialog>
+<div id="friend-sync" role="status" hidden></div>
+<section id="arena-screen" class="difficulty-screen" aria-labelledby="arena-title"><div class="menu-mist" aria-hidden="true"><i></i><i></i><i></i></div><section id="arena-panel" class="zone difficulty-card"><h2 id="arena-title" tabindex="-1">Válassz pályát</h2><div class="arena-options"><button type="button" id="arena-olympus"><strong>OLYMPUS</strong><small>Görög pálya</small></button><button type="button" disabled><strong>AARU</strong><small>Egyiptomi pálya · Fejlesztés alatt</small></button><button type="button" disabled><strong>CAPITOLIUM</strong><small>Római pálya · Fejlesztés alatt</small></button><button type="button" disabled><strong>ASGARD</strong><small>Skandináv pálya · Fejlesztés alatt</small></button></div><a class="difficulty-back" href="index.html">← Főmenü</a></section></section><div id="difficulty-screen" hidden inert class="difficulty-screen"><div class="menu-mist" aria-hidden="true"><i></i><i></i><i></i></div><section id="difficulty-panel" class="zone difficulty-card" aria-labelledby="difficulty-title"><h2 id="difficulty-title" tabindex="-1">Válassz nehézségi szintet</h2><p class="note">Válaszd ki a nehézségi szintet a mérkőzés előtt.</p><div id="difficulty-options" role="radiogroup" aria-label="Nehézségi szint"><label><input type="radio" name="difficulty" disabled value="mortal"><span><strong>Halandó szint</strong><small>Egyszerű stratégia, kezdő játékosok számára.</small></span></label><label><input type="radio" name="difficulty" disabled value="hero"><span><strong>Hős szint</strong><small>Tudatos támadások, védekezés és képességkombinációk.</small></span></label><label><input type="radio" name="difficulty" disabled value="divine"><span><strong>Isteni szint</strong><small>Összetett stratégia, előretervezés és optimalizált akciópont-felhasználás.</small></span></label></div><p id="difficulty-loading" role="status" class="note">Betöltés…</p><button id="arena-back" class="difficulty-back" type="button">← Pályaválasztás</button></section></div><main id="battle-main" hidden inert><div class="battle-clouds" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><header class="topline"><button id="log-open" class="iconbtn" type="button" aria-label="Akciónapló" title="Akciónapló"><img src="battlefield-v08/BTN_LOG.webp" alt=""></button><div><button id="settings-open" class="iconbtn" type="button" aria-label="Beállítások" title="Beállítások"><img src="battlefield-v08/BTN_SETTINGS.webp" alt=""></button><button id="restart" class="iconbtn" type="button" aria-label="Új csata" title="Új csata"><img src="battlefield-v08/BTN_RESTART.webp" alt=""></button><button id="home-btn" class="iconbtn" type="button" aria-label="Főmenü" title="Főmenü"><img src="battlefield-v08/BTN_HOME.webp" alt=""></button></div></header><section id="enemy" class="side enemy"></section><div class="divider"><img src="battlefield-v08/BATTLE_DIVIDER.webp" alt=""></div><section id="own" class="side own"></section><section class="hand"><div id="hand" class="hand-scroll"></div></section><nav class="controls"><button id="enlarge-btn" class="iconbtn" type="button" aria-label="Kézben tartott kártyák nagyítása" title="Kártyák nagyítása" aria-haspopup="dialog" aria-controls="hand-view"><img src="battlefield-v08/BTN_ENLARGE.webp" alt=""></button><button id="exchange-btn" class="iconbtn" type="button" aria-label="Kártyacsere" title="Kártyacsere"><img src="battlefield-v08/BTN_EXCHANGE.webp" alt=""></button><button id="end" class="iconbtn" type="button" aria-label="Kör vége" title="Kör vége"><img src="battlefield-v08/BTN_END_TURN.webp" alt=""></button></nav><div id="combat-controls-staging" hidden><button id="ability-btn" class="iconbtn" type="button" aria-label="Különleges képesség" title="Különleges képesség"><img src="battlefield-v08/BTN_ABILITY.webp" alt=""></button></div><div id="status" role="status"></div><p id="difficulty-current" hidden></p><div id="message" role="status"></div><div id="setup-panel" class="battle-overlay" hidden><strong>Kezdőkéz</strong><div class="bar"><button id="mulligan">Kezdőkéz cseréje</button><button id="start">Mérkőzés indítása</button></div></div><div id="choice-panel" class="battle-overlay" hidden><div id="selection" role="status"></div><div id="targets" class="bar"></div><div id="exchange-zone"></div><button id="cancel">Mégse</button><button id="opp" hidden>Az ellenfél körének folytatása</button></div><div id="hand-message" role="status"></div></main>
+<section id="hand-view" class="hand-view" role="dialog" aria-modal="true" aria-labelledby="hand-view-title" hidden inert>
+ <div class="menu-mist" aria-hidden="true"><i></i><i></i><i></i></div>
+ <header class="hand-view-header"><h1 id="hand-view-title">Kártyáid</h1><button id="hand-view-close" type="button" aria-label="Bezárás – vissza a csatatérre"><img src="battlefield-v08/BTN_CLOSE.webp" alt=""></button></header>
+ <div id="hand-view-scroll" class="hand-view-scroll" tabindex="0" aria-label="Kézben tartott kártyák – függőlegesen görgethető"><div id="hand-view-grid" class="hand-view-grid"></div></div>
+</section>
+<section id="result-screen" class="result-screen" hidden inert aria-labelledby="result-title"><div class="menu-mist" aria-hidden="true"><i></i><i></i><i></i></div><div class="result-content"><h1 id="result-title" class="result-title" tabindex="-1" role="status" aria-live="polite"></h1><p id="profile-save-status" role="status" style="color:#e5cba0;font:14px system-ui;text-align:center"></p><div id="progress-reward" hidden aria-live="polite"></div><div id="secret-result" class="secret-claim" hidden></div><div class="result-buttons"><a href="profile-v107.html">Játékosprofil és statisztikák</a><button id="result-restart" type="button">Új mérkőzés</button><a href="index.html">Főmenü</a></div></div></section>
+<dialog id="gear-confirm" aria-labelledby="gear-confirm-title"><form method="dialog"><h2 id="gear-confirm-title">Felszerelés cseréje</h2><p id="gear-confirm-text"></p><p id="gear-confirm-names"></p><div class="gear-actions"><button value="cancel" autofocus>Mégse</button><button value="replace">Lecserélem</button></div></form></dialog><div id="action-layer" hidden aria-hidden="true"><div id="fx-stage"></div><div id="action-label"></div><div id="action-card"></div></div>
+<div id="log-layer" hidden><section class="log-panel" role="dialog" aria-modal="true" aria-labelledby="log-title"><div class="log-header"><h2 id="log-title">Akciónapló</h2><button id="log-close" aria-label="Bezárás">✕</button></div><div id="log" role="log"></div><button id="log-back">Vissza a csatatérre</button></section></div>
+<div id="shade" class="shade" hidden><section id="popup" class="popup" role="dialog" aria-modal="true" aria-label="Kártya részletei"><button class="close" id="close" type="button" aria-label="Bezárás"></button><div id="inside" class="inside"></div></section></div>
+<dialog id="settings-dialog" aria-labelledby="settings-title"><div class="settings-top"><h2 id="settings-title">Beállítások</h2><button id="settings-close" type="button" aria-label="Bezárás">✕</button></div>
+<section class="setting-section"><h3>Hang</h3><label class="setting-toggle"><span>Játékhangok</span><input id="sound-enabled" type="checkbox"></label><label for="sound-volume">Hanghatások hangereje <output id="sound-value"></output></label><input id="sound-volume" type="range" min="0" max="100" step="1"><button id="sound-preview" type="button">Hang kipróbálása</button><label class="setting-toggle"><span>Háttérzene</span><input id="music-enabled" type="checkbox"></label><label for="music-volume">Zene hangereje <output id="music-value"></output></label><input id="music-volume" type="range" min="0" max="100" step="1"><p id="audio-note" class="note" role="status">A hang az első érintés vagy kattintás után indulhat el.</p></section>
+<section class="setting-section"><h3>Megjelenés</h3><div class="fx-options"><label for="fx-quality">Animáció minősége</label><select id="fx-quality"><option value="simple">Egyszerű</option><option value="normal">Normál</option><option value="cinema">Filmszerű</option></select></div></section><p class="note">A beállítások ezen a készüléken automatikusan megmaradnak.</p><button id="settings-back" type="button">Vissza a csatatérre</button></dialog><script src="duel-rules-v107.js"></script><script src="friend-link-v107.js"></script><script src="asset-ready-v107.js"></script><script src="audio-v100.js"></script><script src="fate-v107.js"></script><script src="divine-v108.js"></script><script src="structure-art-v107.js"></script><script src="warrior-portraits-v107.js"></script><script src="combat-v108.js"></script><script src="game-v107.js"></script><script src="abilities-v107.js"></script><script src="ability-cues-v101.js"></script><script src="ability-cinematics-v108.js"></script><script src="effect-trace-v107.js"></script><script src="effect-scenes-v107.js"></script><script src="stability-v088.js"></script><script src="ai-v091.js"></script><script src="progression-v093.js"></script><script src="profile-v107.js"></script><script src="secret-packs-v107.js"></script><script>'use strict';
+const friendGame=new URLSearchParams(location.search).get('mode')==='friends';
+let duel=null;
+globalThis.MythSide=owner=>(owner^(duel?.seat??0))?'RED':'GREEN';
+function matchSkin(c,owner){
+ if(duel&&owner!=null)return duel.skin(c,owner);
+ if(owner===1&&c.id==='GR-001')return MythSecretPacks.catalog.find(v=>v.cardId===c.id);
+ return MythSecretPacks.active(c,owner);
+}
+
+DivineFX.init();MythAudio.init();FateCoin.preload();SanctuaryArt.preload();WarriorPortraits.preload();AbilityFX.preload();
+const $=id=>document.getElementById(id), types={ifh:'IFH',weapon:'Fegyver',armor:'Védelmi felszerelés',relic:'Ereklye',wall:'Fal',trap:'Csapda'};let cards=[],lastFocus=null;const shade=$('shade'),popup=$('popup'),inside=$('inside');
+function el(tag,cls,text){const x=document.createElement(tag);if(cls)x.className=cls;if(text!==undefined)x.textContent=text;return x}
+function fitNames(root){
+  // Measure actual rendered glyphs after layout; do not let a long name wrap.
+  root.querySelectorAll('.name,.stat').forEach(n=>{
+    const text=n.firstElementChild;if(!text||!n.clientWidth||!n.clientHeight)return;
+    text.style.fontSize='';const max=parseFloat(getComputedStyle(n).fontSize);
+    const w=n.clientWidth,h=n.clientHeight;
+    const r=text.getBoundingClientRect();
+    if(!r.width||!r.height)return;
+    let size=max*Math.min(1,(w-.7)/r.width,(h-.5)/r.height);
+    text.style.fontSize=Math.max(1,size)+'px';
+    // Font metrics can differ slightly after scaling; verify the fitted size.
+    for(let i=0;i<5&&(text.getBoundingClientRect().width>w||text.getBoundingClientRect().height>h);i++){
+      size*=.97;text.style.fontSize=Math.max(1,size)+'px';
+    }
+  });
+  root.querySelectorAll('.fact').forEach(f=>{
+    f.style.fontSize='';const max=parseFloat(getComputedStyle(f).fontSize);
+    if(!f.clientWidth)return;
+    const [label,value]=f.children;
+    const needed=label.getBoundingClientRect().width+value.getBoundingClientRect().width+parseFloat(getComputedStyle(f).columnGap)+1;
+    if(needed>f.clientWidth)f.style.fontSize=(max*f.clientWidth/needed*.98)+'px';
+  });
+}
+const shortNames = {"GR-022": "Szigony", "GR-024": "Buzogány", "GR-025": "Lándzsa", "GR-026": "Harpé", "GR-027": "Aigisz", "GR-028": "Páncél", "GR-029": "Hádész sisakja", "GR-030": "Oroszlánbőr", "GR-032": "Tükörpajzs", "GR-034": "Szelence", "GR-035": "Saru", "GR-036": "Nektár", "GR-046": "Oltalom", "GR-047": "Szirének", "GR-048": "Átok", "GR-049": "Bosszú", "GR-050": "Szüsziphosz", "GR-051": "Moirák", "GR-052": "Aranyalma", "GR-045": "Faló"};
+const shortName=c=>shortNames[c.id]||c.name_hu;
+const svgNS='http://www.w3.org/2000/svg';
+const measure=document.createElement('canvas').getContext('2d');
+function svgText(svg,text,x,y,maxWidth,maxSize,cls){
+  let size=maxSize;measure.font=`700 ${size}px Georgia, "Times New Roman", serif`;
+  const width=measure.measureText(text).width;
+  if(width>maxWidth)size=Math.floor(size*maxWidth/width*10)/10;
+  const node=document.createElementNS(svgNS,'text');
+  for(const [k,v] of Object.entries({x,y,'font-size':size,'class':cls}))node.setAttribute(k,v);
+  node.textContent=text;svg.append(node);
+}
+function viewStats(c){return {...g.stats(c),owner:c.owner};}
+function art(c,detail=false,state={}){
+  const skin=matchSkin(c,state.owner);if(skin)return MythSecretPacks.card(c,skin,state);
+  const a=el('div','art '+c.type+(detail?' portrait':''));const im=el('img');
+  im.src=detail?c.detail_image_path:c.image_path;im.alt='';im.loading='eager';
+  const svg=document.createElementNS(svgNS,'svg');svg.setAttribute('class','overlay');svg.setAttribute('viewBox','0 0 300 400');svg.setAttribute('aria-hidden','true');
+  const ifhFront=c.type==='ifh'&&!detail;
+  svgText(svg,shortName(c).toLocaleUpperCase('hu'),150,ifhFront?313:363,184,ifhFront?21:23,'label');
+  if(ifhFront)for(const [k,x] of [['te',77],['ve',173],['hp',269]]){
+    const value=state[k]??c[k],conditional=k==='te'?state.conditionalTE:k==='ve'?state.conditionalVE:false;
+    svgText(svg,String(value)+(conditional?'*':''),x,367,38,25,'value'+(value>c[k]?' boosted':''));
+  }
+  a.append(im,svg);AssetReady.card(a,im);return a;
+}
+// Keep ranges (5-5) and values with their units together without changing the database.
+function typography(s){return String(s).replace(/\bHP-(val|nál|ját|jáig|ból|ja|ra|jú)(?![\p{L}])/gu,(_,s)=>'ÉE-'+({val:'vel',nál:'nél',ját:'jét',jáig:'jéig',ból:'ből',ja:'je',ra:'re',jú:'jű'}[s])).replace(/\bHP\b/g,'ÉE').replace(/(\d)[-–](?=\d)/g,'$1\u2011').replace(/(\d) (?=(?:AP|ÉE|TE|VE)(?![\p{L}\p{N}]))/gu,'$1\u00a0')}
+function section(title,body){if(!body)return;const s=el('section','desc');s.append(el('h3','',title),el('p','',typography(body)));inside.append(s)}
+function open(c,state={},handCard=null){lastFocus=document.activeElement;popup.style.backgroundImage=`url("${c.detail_template_path}?v=33")`;popup.setAttribute('aria-label',c.name_hu+' – részletek');inside.replaceChildren();const top=el('div','top'),pic=art(c,true,state),facts=el('div','facts');top.append(pic,facts);if(shortName(c)!==c.name_hu){const head=el('div');head.append(el('h2','full-title',c.name_hu));inside.append(head)}inside.append(top);
+if(false&&handCard){
+ const legal=g.legalPlay(0,handCard.uid);
+ const b=el('button','play-from-info',legal.ok?'Kijátszás · '+c.play_ap+' AP':'Nem játszható ki');
+ b.type='button';b.disabled=!legal.ok;
+ b.onclick=()=>{close();pick(handCard)};
+ inside.append(b);
+ if(!legal.ok)inside.append(el('p','play-reason',g.phase==='setup'?'Először indítsd el a mérkőzést.':legal.reason));
+}
+const fact=(label,value)=>{if(value===null||value===undefined)return;const f=el('div','fact');f.append(el('span','',label),el('span','',typography(value)));facts.append(f)};fact('Támadóerő:',state.te??c.te);fact('Védekezőerő:',state.ve??c.ve);fact('Életerő:',state.maxHp!=null&&(state.maxHp!==c.hp||state.hp!==state.maxHp)?`${state.hp} / ${state.maxHp}`:state.hp??c.hp);fact('Kijátszás:',c.play_ap==null?null:c.play_ap+' AP');fact('Támadás:',c.attack_ap==null?null:c.attack_ap+' AP');fact('Képesség:',c.ability_ap==null?null:c.ability_ap+' AP');section('Kijátszási feltétel',c.play_condition_hu);section('Aktiválási feltétel',c.trigger_hu);section((c.effect_name_hu||'Hatás').replace(/:$/,''),c.effect_hu);if(state.conditionalTE||state.conditionalVE)section('Feltételes értékek','A * jelölt érték a célponttól függően módosul. A harci jelenet a tényleges TE és VE értéket mutatja.');for(const gear of state.gear||[])section(gear.name+(gear.used?' – egyszeri hatás elhasználva':''),gear.effect);shade.hidden=false;document.body.classList.add('modal');inside.scrollTop=0;AssetReady.gate(shade,[c.detail_template_path+'?v=33','battlefield-v08/BTN_CLOSE.webp'],()=>{fitNames(inside);$('close').focus({preventScroll:true})},true)}
+function close(){AssetReady.cancel(shade);shade.hidden=true;document.body.classList.remove('modal');if(lastFocus)lastFocus.focus()}
+$('close').addEventListener('click',close);shade.addEventListener('click',e=>{if(e.target===shade)close()});inside.addEventListener('click',e=>{if(e.target.closest('.art'))close()});document.addEventListener('keydown',e=>{if(shade.hidden)return;if(e.key==='Escape')close();if(e.key==='Tab'){e.preventDefault();(document.activeElement===$('close')?inside:$('close')).focus()}});inside.tabIndex=0;document.addEventListener('keydown',e=>{if(!shade.hidden&&['ArrowDown','ArrowUp','PageDown','PageUp'].includes(e.key)){e.preventDefault();inside.scrollBy(0,({ArrowDown:35,ArrowUp:-35,PageDown:inside.clientHeight*.8,PageUp:-inside.clientHeight*.8})[e.key])}});
+
+
+let arena=null,difficulty=null,gameData=null,coinRunning=false,matchProfile=null;
+let handViewOpen=false,templeFinale=false;
+let g=null,selected=null,attacker=null,ability=null,busy=false,logOpen=false,currentAnimation=null,back='cards/BACK.webp?v=085';
+const settingsDialog=$('settings-dialog');
+function refreshSettings(){const v=MythAudio.get();$('sound-enabled').checked=v.effects;$('music-enabled').checked=v.music;$('sound-volume').value=Math.round(v.effectsVolume*100);$('music-volume').value=Math.round(v.musicVolume*100);$('sound-value').textContent=Math.round(v.effectsVolume*100)+'%';$('music-value').textContent=Math.round(v.musicVolume*100)+'%';$('sound-volume').disabled=!v.effects;$('music-volume').disabled=!v.music;$('sound-preview').disabled=!v.effects||v.effectsVolume===0||!MythAudio.supported();if(!MythAudio.supported())$('audio-note').textContent='Ez a böngésző nem támogatja a játékhangokat.';}
+$('settings-open').onclick=()=>{if(busy||logOpen)return;refreshSettings();settingsDialog.showModal()};
+$('settings-close').onclick=$('settings-back').onclick=()=>settingsDialog.close();
+settingsDialog.addEventListener('close',()=>$('settings-open').focus());
+$('sound-enabled').onchange=e=>{MythAudio.set({effects:e.target.checked});refreshSettings()};
+$('music-enabled').onchange=e=>{MythAudio.set({music:e.target.checked});refreshSettings()};
+$('sound-volume').oninput=e=>{MythAudio.set({effectsVolume:Number(e.target.value)/100});refreshSettings()};
+$('music-volume').oninput=e=>{MythAudio.set({musicVolume:Number(e.target.value)/100});refreshSettings()};
+$('sound-preview').onclick=()=>MythAudio.play('clash');refreshSettings();
+let msgTimer;const msg=s=>{clearTimeout(msgTimer);$('message').textContent=s;$('hand-message').textContent=s;if(s)msgTimer=setTimeout(()=>{$('message').textContent='';},3500)};
+function chooseTrap(owner,options,trapId){
+ if(duel)return duel.choose(options);
+ return Stability088.chooseTrap(g,difficulty,owner,options,trapId,window.prompt.bind(window));
+}
+function trapChoice(trapId){return (owner,options,reportedId)=>chooseTrap(owner,options,reportedId||trapId);}
+
+const wait=ms=>new Promise(resolve=>{let remaining=ms,last=performance.now();function frame(now){if(!logOpen)remaining-=Math.min(50,now-last);last=now;if(remaining<=0)resolve();else requestAnimationFrame(frame)}requestAnimationFrame(frame)});
+const actor=i=>i?'Ellenfél':'Te';
+function updateLog(){const node=$('log');node.replaceChildren(...g.log.map(line=>el('div','',line)));node.scrollTop=node.scrollHeight}
+function showLog(){if(!g)return;logOpen=true;MythAudio.pause("log",true);updateLog();$('log-layer').hidden=false;document.body.classList.add('log-open');currentAnimation?.pause();$('log-close').focus()}
+function hideLog(){logOpen=false;MythAudio.pause("log",false);$('log-layer').hidden=true;document.body.classList.remove('log-open');currentAnimation?.play();$('log-open').focus()}
+$('log-open').onclick=showLog;$('log-close').onclick=hideLog;$('log-back').onclick=hideLog;
+document.addEventListener('keydown',e=>{if(logOpen&&e.key==='Escape'){e.preventDefault();hideLog()}});
+function lock(v){busy=v;$('fx-quality').disabled=v;document.body.classList.toggle('busy',v);if(v){for(const b of document.querySelectorAll('main button:not(#log-open)'))b.disabled=true}else {render();$('settings-open').disabled=false}}
+function animateNode(node,frames,ms){const anim=node.animate(frames,{duration:ms,easing:'ease-in-out',fill:'forwards'});currentAnimation=anim;if(logOpen)anim.pause();return anim.finished.finally(()=>{if(currentAnimation===anim)currentAnimation=null})}
+async function present(i,c,title,target=null,secret=false,hold=2000,kind='play'){
+ const layer=$('action-layer'),node=$('action-card');node.replaceChildren();
+ if(c){
+  if(secret){const im=el('img');im.src=back;im.alt='';node.append(im)}
+  else node.append(art(g.def(c),false,viewStats(c)));
+  await AssetReady.group(node);
+ }
+ $('action-label').textContent=title;layer.hidden=false;
+ DivineFX.start(c?g.def(c):null,kind,secret);
+ if(c){
+  MythAudio.play(kind==='ability'?'ability':kind==='trap'?'trap':kind==='remove'?'card':({ifh:'summon',trap:'trap',relic:'relic',weapon:'gear',armor:'gear',wall:'wall'}[g.def(c).type]||'card'));
+  await animateNode(node,DivineFX.entrance(),kind==='play'&&DivineFX.mode()!=='simple'?900:400);
+ }
+ await wait(hold);
+ if(c&&target){
+  const r=node.getBoundingClientRect(),t=target.getBoundingClientRect();
+  const dx=t.left+t.width/2-(r.left+r.width/2),dy=t.top+t.height/2-(r.top+r.height/2),scale=Math.min(t.width/r.width,t.height/r.height,1);
+  await animateNode(node,DivineFX.flight(dx,dy,scale),600);
+ }else if(c)await animateNode(node,[{transform:'translate(-50%,-50%) scale(1)',opacity:1},{transform:'translate(-50%,-50%) scale(.75)',opacity:0}],350);
+ // cancel finished transforms before next presentation
+ node.getAnimations().forEach(x=>x.cancel());layer.hidden=true;node.replaceChildren();DivineFX.clear();if(c&&target){MythAudio.play('place');const ring=kind==='play'?null:DivineFX.impact(target);if(ring){wait(650).then(()=>ring.remove())}}
+}
+function showAbility(cue){
+ if(!cue)return Promise.resolve(false);
+ const d=g.def({id:cue.id});return AbilityFX.show(cue,{wait,mode:d.ability_mode,alt:d.name_hu+' – '+d.effect_name_hu});
+}
+function cellFor(i,kind,j){return document.querySelector(`[data-cell="${i}:${kind}:${j}"]`)}
+// The journal is an ordered presentation queue. Each trap reveal is an explicit
+// event, even when its effect changes no visible stat. The rules still resolve once.
+async function revealTrap(step){
+ const d=g.def({id:step.source.id}),screen=el('div','trap-reveal-v107'),face=art(d,false,step.source.stats);
+ screen.append(face);await AssetReady.group(screen);
+ document.body.append(screen);MythAudio.play('trap');
+ try{await animateNode(face,[{opacity:0,transform:'scale(.90)'},{opacity:1,transform:'scale(1)'}],350);await wait(1800);await animateNode(face,[{opacity:1},{opacity:0}],250);}finally{screen.remove();}
+}
+async function finishSanctuary(){
+ if(templeFinale||g.phase!=='finished'||g.result?.reason!=='sanctuary')return;
+ templeFinale=true;
+ MythAudio.play(g.result.winner===0?'victory':g.result.winner===1?'defeat':'turn');
+ syncDifficultyGate();
+ await wait(matchMedia('(prefers-reduced-motion: reduce)').matches?300:1550);
+}
+async function transfer(steps,already=[]){
+ const skip=[...already];let batch=[];
+ const flush=async()=>{if(!batch.length)return;
+  await EffectScenes.run({g,steps:batch,art,wait,animate:animateNode,layer:$('action-layer'),stage:$('fx-stage'),label:$('action-label'),quality:DivineFX.mode(),play:s=>MythAudio.play(s)});
+  skip.push(...batch.map(x=>`${x.after.owner}:${x.after.kind==='ifh'?'slot':x.after.kind}:${x.before.slot??x.after.slot??0}`));batch=[];
+ };
+ for(const step of steps){
+  if(step.kind==='trap-reveal'){await flush();await revealTrap(step);continue;}
+  if(step.after.kind==='sanctuary'){
+   await flush();const owner=step.after.owner,key=owner+':sanctuary:0',prior=step.before.stats.hp,hp=step.after.stats.hp;
+   if(already.includes(key)||hp>=prior)continue;
+   skip.push(key);await CombatFX.shrineChange({layer:$('action-layer'),stage:$('fx-stage'),label:$('action-label'),owner,victim:{hp:prior},wait,quality:DivineFX.mode(),resolve:()=>({damage:prior-hp,hp,destroyed:hp===0,targetKind:'sanctuary'}),onFinal:finishSanctuary});
+   if(templeFinale)break;
+  }else batch.push(step);
+ }
+ if(!templeFinale)await flush();return skip;
+}
+async function playAnimated(i,uid,j){
+ const l=g.legalPlay(i,uid);if(!l.ok||!l.targets.includes(j))throw Error(l.reason||'Érvénytelen célmező.');
+ const c=g.players[i].hand.find(x=>x.uid===uid),d=g.def(c),kind=d.type==='wall'?'wall':'slot',target=cellFor(i,kind,j);
+ const direct=['weapon','armor','relic'].includes(d.type),secret=i===1&&d.type==='trap';
+ const ev=g.events.length,n=g.log.length,before=DivineFX.snapshot(g),source=EffectTrace.describe(g,c,i);
+ if(!direct){target?.scrollIntoView({block:'nearest'});await present(i,c,actor(i)+' · '+(secret?'Lefordított csapda':d.name_hu),target,secret);}
+ const {steps:rawSteps}=EffectTrace.capture(g,direct?source:null,()=>g.play(i,uid,j));
+ const steps=rawSteps;
+ await showAbility(AbilityCues.summon(g,c,i));
+ if(direct&&!steps.some(x=>x.source?.id===c.id&&x.source?.owner===i))await present(i,c,actor(i)+' · '+d.name_hu,null,false,1600);
+ const skip=await transfer(steps);if(templeFinale)return;await render();await DivineFX.results(g,before,wait,skip);await wait(1500);
+}
+async function attackAnimated(i,j,t){
+ const l=g.legalAttack(i,j);if(!l.ok||!l.targets.some(x=>x.kind===t.kind&&x.slot===t.slot))throw Error(l.reason||'Érvénytelen célpont.');
+ const c=g.players[i].slots[j],owner=t.kind==='ownStone'?i:1-i;
+ const ev=g.events.length,n=g.log.length,before=DivineFX.snapshot(g);
+ const victim=t.kind==='sanctuary'?null:t.kind==='wall'?g.players[owner].walls[t.slot]:g.players[owner].slots[t.slot],profile=g.attackProfile(c,victim,t.kind);
+ const makeCard=(owner,kind,slot,role)=>{
+  const p=g.players[owner],x=kind==='sanctuary'?null:kind==='wall'?p.walls[slot]:p.slots[slot];
+  const box=el('div','combat-face');
+  if(x){const st=viewStats(x);if(role==='attacker'){st.te=profile.te;st.conditionalTE=false;}else if(kind==='ifh'){st.ve=profile.ve;st.conditionalVE=false;}const a=art(g.def(x),false,st);a.querySelector('img').loading='eager';box.append(a);if(x.stone)box.classList.add('combat-stone');}
+  else{box.classList.add('combat-shrine');const im=el('img','combat-temple');im.src=SanctuaryArt.path(owner,p.sanctuary);im.alt='';box.append(im,el('strong','','Szentély'),el('span','',p.sanctuary+' ÉE'));}
+  return {box,id:x?.id,kind,owner,name:x?g.def(x).name_hu:'Szentély',hp:x?x.hp:p.sanctuary,stone:!!x?.stone,te:role==='attacker'?profile.te:undefined,ve:kind==='ifh'&&role!=='attacker'?profile.ve:undefined};
+ };
+ const attackerCard=makeCard(i,'ifh',j,'attacker'),victimCard=makeCard(owner,t.kind,t.slot,'victim');
+ const preCue=AbilityCues.attack(g,i,j,t);
+ let actual={owner,kind:t.kind,slot:t.slot};let outcome,steps=[],pendingLog=null;
+ const resolveAttack=()=>{
+  if(outcome)return outcome;
+  steps=EffectTrace.capture(g,EffectTrace.describe(g,c,i,'attack'),()=>g.attack(i,j,t,trapChoice('GR-052'))).steps;actual=g.lastAttack||actual;
+  const key=`${actual.owner}:${actual.kind==='sanctuary'?'sanctuary':actual.kind==='wall'?'wall':'slot'}:${actual.slot}`;
+  const prior=before.get(key),after=DivineFX.snapshot(g).get(key),redirected=actual.slot!==t.slot||actual.owner!==owner;
+  let nextCard=null;
+  if(redirected){const name=prior?.name||'IFH';const def=prior?.uid?g.def(g.players[actual.owner].discard.find(x=>x.uid===prior.uid)||g.players[actual.owner].slots[actual.slot]):null;
+   if(def){const box=el('div','combat-face'),a=art(def,false,{owner:actual.owner,hp:prior.hp,ve:actual.profile?.ve,conditionalVE:false});a.querySelector('img').loading='eager';box.append(a);nextCard={box,name,hp:prior.hp};}}
+  // A last wall may already have been rebuilt by Sisyphus before the attack returns.
+  const rebuilt=actual.kind==='wall'&&g.events.slice(ev).some(e=>e.id==='GR-050'&&e.owner===actual.owner);
+  const destroyed=rebuilt|| (actual.kind==='sanctuary'?!!prior&&!!after&&after.hp<=0:!!prior?.uid&&(!after||after.uid!==prior.uid));
+  const freed=!!prior?.stone&&!after?.stone&&!destroyed;const damage=actual.appliedDamage??(prior?Math.max(0,prior.hp-(destroyed||freed?0:after?.hp??prior.hp)):0);
+  const abilityEvents=(g.lastAttackAbilities||[]).slice();
+  outcome={key,damage,destroyed,rebuilt,redirected,nextCard,name:prior?.name||victimCard.name,hp:destroyed?0:after?.hp??prior?.hp,stoneChange:freed,wasStone:!!prior?.stone,targetKind:actual.kind,abilityEvents,profile:actual.profile,mitigation:actual.mitigation||[]};
+  // Achilles already gets an exact old→new card reconstruction, so never repeat that same change.
+  steps=steps.filter(step=>!abilityEvents.some(event=>event.id==='GR-013'&&step.source?.id===event.id&&step.source?.owner===event.owner&&step.after?.key===event.uid));
+  return outcome;
+
+ };
+ // When a redirection trap exists, the target rank can change. Resolve that attack once
+ // before the visual entry, then replay its cached outcome at impact (without extra damage/AP).
+ // Keep the visible board and log in their pre-attack state until the normal impact callback.
+ const canRedirect=c.id==='GR-018'&&t.kind==='ifh'&&g.passive(c)&&g.traps(g.players[1-i],'GR-052').length>0;
+ try{
+  if(canRedirect){
+   resolveAttack();pendingLog=g.log.splice(n);
+   await showAbility(g.lastAttack.diomedesBonus?{id:c.id,owner:i}:null);
+  }else await showAbility(preCue);
+ await CombatFX.run({i,owner,attacker:attackerCard,victim:victimCard,wait,animate:animateNode,layer:$('action-layer'),stage:$('fx-stage'),label:$('action-label'),quality:DivineFX.mode(),scene:victimCard.stone?'stoneAttack':'attack',targetKind:t.kind,onFinal:finishSanctuary,defense:async result=>{
+  for(const event of result.abilityEvents||[]){
+   if(event.id==='GR-013'){
+    const d=g.def({id:event.id});
+    await AbilityFX.revive(event,{wait,mode:d.ability_mode,alt:d.name_hu+' – '+d.effect_name_hu,renderCard:stats=>art(d,false,{...stats,owner:event.owner})});
+   }else if(event.id==='GR-017')await showAbility(event);
+  }
+  return result.abilityEvents?.some(event=>event.id==='GR-013')?'achilles':null;
+
+ },resolve:async()=>{
+  const result=resolveAttack();if(pendingLog){g.log.push(...pendingLog);pendingLog=null;}
+  const pre=steps.filter(x=>x.kind==='trap-reveal'&&x.phase==='before-impact');steps=steps.filter(x=>!pre.includes(x));for(const x of pre)await revealTrap(x);return result;
+ }});
+ }finally{if(pendingLog)g.log.push(...pendingLog);}
+ if(templeFinale)return;const skip=await transfer(steps,outcome?.targetKind==='sanctuary'?[outcome.key]:[]);if(templeFinale)return;await render();await DivineFX.results(g,before,wait,[...skip,...(outcome?[outcome.key]:[])]);if(g.phase==='finished')MythAudio.play(g.result.winner===0?'victory':g.result.winner===1?'defeat':'turn');await wait(1500);
+}
+function orderFor(i){if(i===1)return difficulty==='mortal'?[0,1,2]:MythAI.order(g,i);const names=g.players[i].deck.slice(0,3).map((x,k)=>(k+1)+'. '+g.def(x).name_hu);const raw=prompt('Add meg a felső három lap új sorrendjét (pl. 3,1,2):\n'+names.join('\n'),'1,2,3');if(raw===null)return null;const a=raw.split(',').map(s=>Number(s.trim())-1);if(a.length!==3||new Set(a).size!==3||a.some(k=>![0,1,2].includes(k)))throw Error('Érvénytelen sorrend.');return a}
+async function abilityAnimated(i,j,t,relic=false){
+ const c=relic?g.players[i].relic:g.players[i].slots[j],d=g.def(c),ev=g.events.length,n=g.log.length,before=DivineFX.snapshot(g);
+ if(!relic){const l=g.legalAbility(i,j);if(!l.ok||!l.targets.some(x=>x.kind===t?.kind&&x.slot===t.slot))throw Error(l.reason||'Érvénytelen célpont.');}
+ let order=null;if(c.id==='GR-016'){order=duel?duel.order:orderFor(i);if(!order)return;}
+ const illustrated=!relic&&await showAbility(AbilityCues.active(g,i,j,t));
+ if(!relic&&c.id==='GR-008'&&t.kind==='sanctuary'){
+  const owner=1-i,prior=g.players[owner].sanctuary;
+  const box=el('div','combat-face');box.append(art(d,false,viewStats(c)));
+  let steps=[],result;
+  await CombatFX.run({i,owner,attacker:{id:c.id,name:d.name_hu,box},victim:{name:'Szentély',hp:prior},wait,animate:animateNode,layer:$('action-layer'),stage:$('fx-stage'),label:$('action-label'),quality:DivineFX.mode(),targetKind:'sanctuary',onFinal:finishSanctuary,resolve:()=>{
+   if(result)return result;
+   steps=EffectTrace.capture(g,EffectTrace.describe(g,c,i),()=>g.activate(i,j,t,{order,choose:trapChoice('GR-051')})).steps;
+   const hp=g.players[owner].sanctuary;return result={targetKind:'sanctuary',name:'Szentély',hp,damage:Math.max(0,prior-hp),destroyed:hp===0};
+  }});
+  if(templeFinale)return;
+  const skip=await transfer(steps,[owner+':sanctuary:0']);if(templeFinale)return;await render();await DivineFX.results(g,before,wait,skip);return;
+ }
+ if(!relic&&c.id==='GR-014'){
+  let steps=[];const victim=g.players[1-i].slots[t.slot],make=x=>{const box=el('div','combat-face');box.append(art(g.def(x),false,viewStats(x)));return {box,name:g.def(x).name_hu,hp:x.hp};};
+  await CombatFX.run({i,owner:1-i,attacker:make(c),victim:make(victim),wait,animate:animateNode,layer:$('action-layer'),stage:$('fx-stage'),label:$('action-label'),quality:DivineFX.mode(),scene:'petrify',targetKind:'ifh',resolve:async()=>{steps=EffectTrace.capture(g,EffectTrace.describe(g,c,i,'petrify'),()=>g.activate(i,j,t,{order,choose:trapChoice('GR-051')})).steps;return {petrified:!!victim.stone,hp:victim.hp,name:g.def(victim).name_hu,damage:0};}});
+  const skip=await transfer(steps);if(templeFinale)return;await render();await DivineFX.results(g,before,wait,[...skip,`${1-i}:slot:${t.slot}`]);await wait(1500);return;
+ }
+ const {steps:rawSteps}=EffectTrace.capture(g,EffectTrace.describe(g,c,i),()=>{if(relic)g.activateRelic(i,t);else g.activate(i,j,t,{order,choose:trapChoice('GR-051')});});
+ const steps=rawSteps;
+ if(!illustrated&&!steps.some(x=>x.source?.id===c.id&&x.source?.owner===i))await present(i,c,actor(i)+' · '+d.effect_name_hu+'\n'+t.label,null,false,1600,'ability');
+ const skip=await transfer(steps);if(templeFinale)return;await render();await DivineFX.results(g,before,wait,skip);await wait(1500);
+}
+// The action log keeps the complete turn history, but bookkeeping never creates a popup.
+async function turnAnnouncement(owner){
+ const layer=$('action-layer'),label=$('action-label'),stage=$('fx-stage');
+ DivineFX.clear();$('action-card').replaceChildren();
+ label.textContent=owner===0?'Te következel':'Ellenfél következik';
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const duration=reduced?900:1450;
+ layer.style.setProperty('--turn-duration',duration+'ms');
+ layer.classList.add('turn-mode');
+ const fog=el('div','turn-fog');
+ fog.setAttribute('aria-hidden','true');
+ fog.append(el('i','turn-cloud rear'),el('i','turn-cloud front'));
+ stage.append(fog);
+ layer.hidden=false;
+ MythAudio.play('turn');
+ try{
+  await animateNode(label,reduced?[
+   {opacity:1},{opacity:1,offset:.88},{opacity:0}
+  ]:[
+   {opacity:0,filter:'blur(9px)',transform:'translate(-50%,-38%) scale(.96)'},
+   {opacity:1,filter:'blur(0)',transform:'translate(-50%,-50%) scale(1)',offset:.25},
+   {opacity:1,filter:'blur(0)',transform:'translate(-50%,-50%) scale(1)',offset:.83},
+   {opacity:0,filter:'blur(2px)',transform:'translate(-50%,-56%) scale(1.015)'}
+  ],duration);
+ }finally{
+  label.getAnimations().forEach(a=>a.cancel());
+  layer.hidden=true;layer.classList.remove('turn-mode');
+  layer.style.removeProperty('--turn-duration');label.textContent='';DivineFX.clear();
+ }
+}
+async function endAnimated(i){
+ const n=g.log.length,ev=g.events.length,before=DivineFX.snapshot(g);
+ // Bloodlust appears before the end-turn mutation; one splash even with several targets.
+ await showAbility(AbilityCues.end(g,i));
+ const {steps:rawSteps}=EffectTrace.capture(g,null,()=>g.endTurn(i));
+ const steps=rawSteps;
+ // Keep real automatic effects/traps in order, suppress routine draw/turn log summaries.
+ const skip=await transfer(steps);if(templeFinale)return;await render();
+ await DivineFX.results(g,before,wait,skip);
+ if(g.phase==='finished'){MythAudio.play(g.result.winner===0?'victory':g.result.winner===1?'defeat':'turn');return;}
+ await turnAnnouncement(g.active);
+}
+async function exchangeAnimated(i,uids){const l=g.legalExchange(i);if(!l.ok)throw Error(l.reason);await present(i,null,actor(i)+' · '+uids.length+' lap cseréje (2 AP)',null,false,1100);g.exchange(i,uids);render();await wait(1500);}
+let exchangeSelection=new Set();
+function renderExchange(){const node=$('exchange-zone');node.replaceChildren();const l=g.legalExchange(0);if(!l.ok){exchangeSelection.clear();return;}node.append(el('p','note','Nincs kijátszható lap. Válassz 1–'+l.max+' lapot cserére (2 AP).'));for(const c of g.players[0].hand){const label=el('label','exchange-choice'),check=el('input');check.type='checkbox';check.checked=exchangeSelection.has(c.uid);check.disabled=busy||(!check.checked&&exchangeSelection.size>=l.max);check.onchange=()=>{if(check.checked)exchangeSelection.add(c.uid);else exchangeSelection.delete(c.uid);renderExchange();};label.append(check,document.createTextNode(g.def(c).name_hu));node.append(label);}node.append(button('Kiválasztott lapok cseréje · 2 AP',()=>{const uids=[...exchangeSelection];exchangeSelection.clear();return duel?duel.move({kind:'exchange',uids}):action(()=>exchangeAnimated(0,uids));},!exchangeSelection.size));}
+async function opponentTurn(){if(friendGame)return;
+ if(g.phase!=='play'||g.active!==1)return;
+ for(let step=0;step<12&&g.phase==='play'&&g.active===1;step++){
+  const a=MythAI.choose(g,1,difficulty);if(!a)break;
+  if(a.kind==='play')await playAnimated(1,a.uid,a.target);
+  else if(a.kind==='exchange')await exchangeAnimated(1,a.uids);
+  else if(a.kind==='attack')await attackAnimated(1,a.j,a.target);
+  else if(a.kind==='ability'||a.kind==='relic')await abilityAnimated(1,a.j,a.target,a.kind==='relic');
+  else if(a.kind==='remove'){const c=g.players[1].slots[a.j];const secret=g.def(c).type==='trap';await present(1,c,'Ellenfél · '+(secret?'Lefordított csapda':g.def(c).name_hu)+' eltávolítása',null,secret,1200,'remove');g.remove(1,a.j);render();await wait(1500);}
+ }
+ if(g.phase==='play'&&g.active===1)await endAnimated(1);
+}
+async function action(fn){if(busy||logOpen)return;lock(true);try{msg('');await fn();render()}catch(e){msg(e.message)}finally{endVisuals();lock(false)}}
+function endVisuals(){AbilityFX.clear();$('action-card').getAnimations().forEach(a=>a.cancel());$('action-card').replaceChildren();$('action-layer').hidden=true;CombatFX.clear($('action-layer'),$('fx-stage'));$('action-layer').classList.remove('transfer-mode');DivineFX.clear();}
+function attackAt(t){const j=attacker;attacker=null;return duel?duel.move({kind:'attack',j,target:t}):action(()=>attackAnimated(0,j,t))}
+function selectAttack(j){const l=g.legalAttack(0,j);if(!l.ok){msg(l.reason);return}selected=null;ability=null;sourceMode=null;exchangeOpen=false;attacker=attacker===j?null:j;msg(attacker===null?'':'Válassz támadási célpontot.');render();}
+function selectAbility(j,relic=false){const l=relic?g.legalRelic(0):g.legalAbility(0,j);if(!l.ok){msg(l.reason);return}selected=null;attacker=null;ability={j,relic};render();void 0}
+function button(label,fn,disabled=false){const b=el('button','',label);b.type='button';b.disabled=disabled||busy;b.onclick=fn;return b}
+function tile(c,fromHand=false){const b=el('button','tile');b.type='button';b.setAttribute('aria-label',g.def(c).name_hu+' – részletek');b.append(art(g.def(c),false,viewStats(c)));b.disabled=busy;b.onclick=()=>{if(fromHand){selected=null;attacker=null;ability=null;sourceMode=null;exchangeOpen=false;render();}open(g.def(c),viewStats(c));if(!fromHand&&c.owner===0&&g.phase==='play'&&g.active===0&&g.players[0].slots.includes(c)&&!c.stone&&g.players[0].ap>=1){const j=g.players[0].slots.indexOf(c),r=button('Eltávolítás · 1 AP',()=>{close();if(confirm('Eltávolítod ezt a lapot?'))removeAt(j)});r.className='play-from-info';inside.append(r);}};return b}
+function hiddenCard(){const im=el('img','back-small');im.src=back;im.alt='Lefordított lap';return im}
+function pick(c){
+ const legal=g.legalPlay(0,c.uid);
+ if(!legal.ok){msg(legal.reason);return}
+ attacker=null;ability=null;
+ if(['GR-034','GR-035'].includes(c.id)){selected=null;return duel?duel.move({kind:'play',uid:c.uid,target:legal.targets[0]}):action(()=>playAnimated(0,c.uid,legal.targets[0]));}
+ selected=c.uid;msg('Válassz egy zölddel kijelölt célmezőt.');render();
+ document.querySelector('#own .placement-target')?.scrollIntoView({block:'nearest',behavior:'instant'});
+}
+async function placeAt(j){
+ if(busy||logOpen||!selected)return;const uid=selected,l=g.legalPlay(0,uid);
+ if(!l.ok||!l.targets.includes(j)){msg(l.reason||'Érvénytelen célmező.');render();return;}
+ const c=g.players[0].hand.find(x=>x.uid===uid),d=g.def(c),host=g.players[0].slots[j];
+ if(['weapon','armor'].includes(d.type)&&host?.[d.type]){
+  const dlg=$('gear-confirm'),weapon=d.type==='weapon';
+  $('gear-confirm-text').textContent=weapon?'Ez a harcos már rendelkezik egy fegyverrel. Valóban szeretnéd lecserélni és eldobni a meglévő fegyvert?':'Ez a harcos már rendelkezik egy védőeszközzel. Valóban szeretnéd lecserélni és eldobni a meglévő védőeszközt?';
+  $('gear-confirm-names').textContent=g.def(host[d.type]).name_hu+' → '+d.name_hu;
+  dlg.returnValue='cancel';const decision=new Promise(resolve=>dlg.addEventListener('close',()=>resolve(dlg.returnValue),{once:true}));dlg.showModal();
+  if(await decision!=='replace')return;
+  if(selected!==uid||!g.legalPlay(0,uid).targets.includes(j))return;
+ }
+ selected=null;return duel?duel.move({kind:'play',uid,target:j}):action(()=>playAnimated(0,uid,j));
+}
+let sourceMode=null,exchangeOpen=false;
+const combatButtons=[$('ability-btn')];
+// Use the fitted image, including its proportional margins on wider screens.
+const alignObserver=typeof ResizeObserver==='function'?new ResizeObserver(positionAbility):null;
+let observedTemple;
+function positionAbility(){
+ const picture=document.querySelector('#own .temple>img'),control=$('ability-btn').parentElement;
+ if(!picture||!control||!control.classList.contains('temple-combat-controls'))return;
+ if(observedTemple!==picture){
+  observedTemple=picture;alignObserver?.disconnect();alignObserver?.observe(picture);
+  picture.addEventListener('load',positionAbility,{once:true});
+ }
+ const stack=control.parentElement.getBoundingClientRect(),r=picture.getBoundingClientRect();
+ if(!(r.width&&r.height&&picture.naturalWidth))return;
+ const width=Math.min(r.width,r.height*picture.naturalWidth/picture.naturalHeight);
+ const height=width*picture.naturalHeight/picture.naturalWidth;
+ const end=r.left+(r.width+width)/2;
+ const edge=$('battle-main').getBoundingClientRect().right;
+ const gap=Math.max(0,edge-end);
+ control.style.left=(end-stack.left+gap/2)+'px';
+ control.style.top=(r.bottom-height/2-stack.top)+'px';
+ control.style.width=Math.max(22,Math.min(50,innerWidth*.115,gap-6,height*.83))+'px';
+}
+window.addEventListener('resize',positionAbility);
+
+function graphic(key,cls=''){const im=el('img',cls);im.src='battlefield-v08/'+key+'.webp';im.alt='';im.draggable=false;return im}
+function zone(i,id){
+ const p=g.players[i],z=$(id),team=MythSide(i);z.replaceChildren();
+ const ts=el('div','temple-stack'),temple=el('div','temple');temple.dataset.cell=`${i}:sanctuary:0`;const templeArt=el('img');templeArt.src=SanctuaryArt.path(i,p.sanctuary);templeArt.alt='';templeArt.draggable=false;temple.append(templeArt);
+ const hp=el('div','temple-hp'),fill=el('span','hpfill'),bar=el('i');bar.style.width=Math.max(0,p.sanctuary*2)+'%';fill.append(bar);hp.append(fill,graphic('HP_FRAME'),el('strong','',p.sanctuary+' / 50'));
+ const ap=el('div','ap');ap.setAttribute('aria-label',p.ap+' akciópont');const apCount=Math.max(3,p.ap,p.turnApMax||0);ap.style.setProperty('--ap-count',apCount);for(let j=0;j<apCount;j++)ap.append(graphic(j<p.ap?'AP_ACTIVE':'AP_INACTIVE'));ts.append(temple,hp,ap);if(!i){const controls=el('div','temple-combat-controls');controls.append(...combatButtons);ts.append(controls);}z.append(ts);
+ const attacks=attacker!==null?g.legalAttack(0,attacker).targets:[];
+ if(i&&attacks.some(t=>t.kind==='sanctuary')){temple.classList.add('structure-target');temple.onclick=()=>attackAt({kind:'sanctuary',slot:0});}
+ if(i){const h=el('div','enemyhand');h.append(hiddenCard(),el('b','',String(p.hand.length)));h.setAttribute('aria-label',p.hand.length+' lap az ellenfél kezében');ts.append(h);}
+ const csel=g.players[0].hand.find(c=>c.uid===selected),dsel=csel&&g.def(csel),legal=csel&&g.legalPlay(0,csel.uid);
+ const walls=el('div','walls'),units=el('div','units');
+ const utility=(k,n)=>{const u=el('div','utility');u.append(graphic(k),el('b','',n));return u;};
+ units.append(utility('SLOT_DECK',p.deck.length));
+ for(const [kind,arr,row] of [['wall',p.walls,walls],['slot',p.slots,units]])arr.forEach((c,j)=>{
+  const cell=el('div',kind==='wall'?'wall':'slot'+(kind==='relic'?' relic':''));cell.dataset.cell=`${i}:${kind}:${j}`;cell.setAttribute('aria-label',kind==='wall'?'Falmező':kind==='relic'?'Ereklyemező':'IFH / csapda mező');
+  const d=c&&g.def(c);let face;
+  if(kind==='wall'){cell.append(graphic(c?'WALL_'+(c.hp>10?'FULL':c.hp>5?'DAMAGED':'DESTROYED')+'_'+team:'SLOT_WALL'));if(c){cell.append(el('span','wall-hp',c.hp+' / 15'));cell.onclick=()=>open(d,viewStats(c));}}
+  else{if(!c)cell.append(graphic(kind==='relic'?'SLOT_RELIC':'SLOT_IFH_TRAP'));if(c){if(i&&d.type==='trap'){face=el('button','tile trap-tile');face.append(hiddenCard());face.disabled=true;face.setAttribute('aria-label','Lefordított csapda');}else{face=tile(c);if(c.stone)face.classList.add('cell-stone');}cell.append(face);}}
+  if(c&&kind==='slot'&&g.ifh(c)){const badges=el('div','badge-icons');for(const [k,a] of [['weapon','EQUIPPED_WEAPON'],['armor','EQUIPPED_ARMOR']])if(c[k]){const b=button('',()=>open(g.def(c[k])));b.setAttribute('aria-label',g.def(c[k]).name_hu);b.append(graphic(a));badges.append(b);}if(!i){const l=g.legalAbility(0,j);if(d.ability_mode==='active_once'){const b=button('',()=>selectAbility(j),!l.ok);b.setAttribute('aria-label',d.effect_name_hu);b.append(graphic(l.ok?'ABILITY_READY':'ABILITY_USED'));badges.append(b);}if(!g.legalAttack(0,j).ok){const im=graphic('ACTION_LOCKED');im.title=g.legalAttack(0,j).reason;badges.append(im);}}if(badges.childElementCount)cell.append(badges);
+   if(!i){const legalAttack=g.legalAttack(0,j),atk=button('',event=>{event.stopPropagation();selectAttack(j)},!legalAttack.ok||g.phase!=='play'||g.active!==0);atk.className='iconbtn warrior-attack-btn';atk.setAttribute('aria-label',d.name_hu+' támadása');atk.title=legalAttack.ok?'Támadás':legalAttack.reason;atk.setAttribute('aria-pressed',String(attacker===j));atk.append(graphic('BTN_ATTACK'));cell.append(atk);}
+  }
+  const target=!i&&legal?.ok&&legal.targets.includes(j)&&((kind==='slot'&&(['ifh','trap','weapon','armor'].includes(dsel.type)||['GR-033','GR-036'].includes(dsel.id)))||(kind==='wall'&&dsel.type==='wall')||(kind==='relic'&&dsel.type==='relic'));
+  const attack=attacks.find(t=>t.slot===j&&((i&&t.kind===(kind==='slot'?'ifh':kind))||(!i&&kind==='slot'&&t.kind==='ownStone')));
+  let click=target?()=>placeAt(j):attack?()=>attackAt(attack):null;
+  if(!i&&sourceMode&&c){const can=sourceMode==='attack'?kind==='slot'&&g.ifh(c)&&g.legalAttack(0,j).ok:sourceMode==='ability'?kind==='slot'&&g.ifh(c)&&g.legalAbility(0,j).ok||kind==='relic'&&g.legalRelic(0).ok:sourceMode==='remove'&&kind==='slot'&&!c.stone&&p.ap>=1;
+   if(can){cell.classList.add('source-target');click=()=>{const m=sourceMode;sourceMode=null;if(m==='attack')selectAttack(j);else if(m==='ability')selectAbility(j,kind==='relic');else removeAt(j);};}}
+  if(target)cell.classList.add('placement-target');if(attack)cell.classList.add(kind==='wall'?'structure-target':'attack-target');if(click){cell.onclick=e=>{if(busy)return;e.stopPropagation();click();};if(face)face.onclick=e=>{e.stopPropagation();if(!busy)click();};}
+  row.append(cell);
+ });units.append(utility('SLOT_DISCARD',p.discard.length));z.append(walls,units);
+}
+async function removeAt(j){if(duel)return duel.move({kind:'remove',j});const c=g.players[0].slots[j];if(!c)return;return action(async()=>{await present(0,c,'Te · '+g.def(c).name_hu+' eltávolítása',null,false,1200,'remove');g.remove(0,j);render();await wait(1500)});}
+function selectSource(mode){if(busy||g.phase!=='play'||g.active!==0)return;selected=null;attacker=null;ability=null;exchangeOpen=false;sourceMode=sourceMode===mode?null:mode;render();if(sourceMode)msg(sourceMode==='attack'?'Válaszd ki a támadó IFH-t.':'Válaszd ki a képességet használó lapot.');}
+function showHandView(){
+ if(handViewOpen||!g||busy||logOpen||coinRunning||g.phase==='finished'||$('battle-main').hidden||!shade.hidden)return;
+ const grid=$('hand-view-grid');grid.replaceChildren();
+ for(const c of g.players[0].hand){
+  const d=g.def(c),b=el('button','hand-view-card');b.type='button';b.setAttribute('aria-label',d.name_hu+' – részletek');b.append(art(d,false,viewStats(c)));b.onclick=()=>open(d,viewStats(c));grid.append(b);
+ }
+ if(!grid.childElementCount)grid.append(el('p','hand-view-empty','Nincs kártya a kezedben.'));
+ handViewOpen=true;document.body.classList.add('hand-view-open');$('battle-main').inert=true;$('hand-view').hidden=false;$('hand-view').inert=false;AssetReady.gate($('hand-view'));$('hand-view-scroll').scrollTop=0;$('hand-view-close').focus({preventScroll:true});
+}
+function hideHandView(){
+ if(!handViewOpen)return;
+ if(!shade.hidden)close();
+ handViewOpen=false;$('hand-view').hidden=true;$('hand-view').inert=true;document.body.classList.remove('hand-view-open');syncDifficultyGate();$('enlarge-btn').focus({preventScroll:true});
+}
+$('enlarge-btn').onclick=showHandView;$('hand-view-close').onclick=hideHandView;
+document.addEventListener('keydown',e=>{
+ if(!handViewOpen||!shade.hidden)return;
+ if(e.key==='Escape'){e.preventDefault();e.stopPropagation();hideHandView();return;}
+ if(e.key==='Tab'){
+  const controls=[...$('hand-view').querySelectorAll('button:not(:disabled),[tabindex="0"]')];const first=controls[0],last=controls.at(-1);
+  if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}
+ }
+},true);
+function showProgressReward(reward){if(friendGame&&reward&&!reward.unlocked.length)reward=null;const e=$('progress-reward');e.replaceChildren();e.hidden=!reward;if(!reward)return;const add=(tag,text,cls)=>{const n=document.createElement(tag);n.textContent=text;if(cls)n.className=cls;e.append(n);};if(reward.gain)add('strong','+'+reward.gain+' XP','xp-gain');add('p',reward.after.level+'. szint – '+reward.after.name);if(reward.after.level>reward.before.level)add('p','Szintlépés!','xp-levelup');if(reward.before.name!==reward.after.name)add('p','Új rang: '+reward.after.name,'xp-levelup');for(const name of reward.unlocked)add('p','Kitüntetés: '+name,'xp-achievement');}
+function syncDifficultyGate(){
+ const choosingArena=!friendGame&&!arena;
+ const waiting=!difficulty;
+ $('arena-screen').hidden=!choosingArena;$('arena-screen').inert=!choosingArena;
+ const finished=!!(g&&difficulty&&g.phase==='finished'&&g.result&&(!duel||duel.stage==='finished')&&(!busy||templeFinale)&&!logOpen);
+ const result=$('result-screen'),wasHidden=result.hidden;
+ $('battle-main').hidden=waiting||finished||coinRunning;$('battle-main').inert=waiting||finished||coinRunning||handViewOpen;
+ result.hidden=!finished;result.inert=!finished||busy;
+ result.classList.toggle('temple-finale',finished&&templeFinale);
+ result.classList.toggle('victory-dust',finished&&g.result.winner===0);
+ result.classList.toggle('defeat-dust',finished&&g.result.winner===1);
+ if(finished){try{const saved=MythProfile.record(g,matchProfile);showProgressReward(saved?.reward);MythSecretPacks.resultPacks($('secret-result'),matchProfile,result);$('profile-save-status').textContent=saved?.saved?'Az eredmény bekerült a statisztikádba.':'Az eredmény nem került a statisztikába.';}catch(e){$('profile-save-status').textContent='Az eredmény nem menthető a készülékre.';console.warn('Profilmentés:',e);}$('result-title').textContent=g.result.winner===null?'Döntetlen':g.result.winner===0?'Győzelem':'Vereség';if(!busy&&(wasHidden||document.activeElement!==$('result-title')&&!result.contains(document.activeElement)))$('result-title').focus({preventScroll:true});}
+ $('difficulty-screen').hidden=friendGame||choosingArena||!waiting;$('difficulty-screen').inert=friendGame||choosingArena||!waiting;
+ document.querySelectorAll('input[name=difficulty]').forEach(x=>x.disabled=busy||!gameData||!arena);
+}
+function render(){
+ syncDifficultyGate();if(!g||!difficulty||coinRunning)return;
+ const p=g.players[0],q=g.players[1],ownTurn=g.phase==='play'&&g.active===0;
+ if(!ownTurn){selected=null;attacker=null;ability=null;sourceMode=null;exchangeOpen=false;}if(selected&&!g.legalPlay(0,selected).ok)selected=null;if(attacker!==null&&!g.legalAttack(0,attacker).ok)attacker=null;
+ $('status').textContent=g.phase==='setup'?'Kezdőkéz ellenőrzése':g.active===0?'Te következel':'Ellenfél következik';
+ $('setup-panel').hidden=g.phase!=='setup';$('mulligan').disabled=g.phase!=='setup'||p.mulligan||p.ready;$('start').disabled=g.phase!=='setup'||p.ready;if(duel){
+ $('start').textContent=p.ready?'Várakozás…':'Készen állok';
+ $('setup-panel').querySelector('strong').textContent=p.ready?'A barátod választ…':q.ready?'A barátod készen áll':'Kezdőkéz';
+ }$('enlarge-btn').disabled=busy||g.phase==='finished';$('restart').disabled=false;$('home-btn').disabled=false;$('end').disabled=!ownTurn;$('ability-btn').disabled=!ownTurn||!(p.slots.some((c,j)=>c&&g.ifh(c)&&g.legalAbility(0,j).ok)||g.legalRelic(0).ok);$('exchange-btn').disabled=!g.legalExchange(0).ok;
+ zone(1,'enemy');zone(0,'own');const hand=$('hand'),old=hand.scrollLeft;hand.replaceChildren();
+ for(const c of p.hand){const col=el('div','hand-card'),l=g.legalPlay(0,c.uid);if(selected===c.uid)col.classList.add('chosen');const b=button('',()=>{sourceMode=null;exchangeOpen=false;pick(c)},!l.ok);b.className='play';b.setAttribute('aria-label',g.def(c).name_hu+' kijátszása');b.title=l.ok?'Kijátszás':l.reason;b.append(graphic('BTN_CONFIRM'));col.append(tile(c,true),b);hand.append(col);}hand.scrollLeft=old;
+ const targets=$('targets');targets.replaceChildren();$('selection').textContent='';
+ if(ability){const {j,relic}=ability,l=relic?g.legalRelic(0):g.legalAbility(0,j);if(l.ok){$('selection').textContent='Képesség – válassz célpontot';for(const t of l.targets)targets.append(button(t.label,()=>{ability=null;if(duel)duel.move({kind:'ability',j,target:t});else action(()=>abilityAnimated(0,j,t,relic))}));}else ability=null;}
+ if(sourceMode){$('selection').textContent=sourceMode==='attack'?'Válaszd ki a támadó IFH-t.':sourceMode==='ability'?'Válaszd ki a képességet használó lapot.':'Válaszd ki az eltávolítandó lapot.';}
+ if(attacker!==null)$('selection').textContent='Válassz pirossal jelölt célpontot.';
+ if(selected)$('selection').textContent='Válassz zölddel jelölt célmezőt.';
+ if(exchangeOpen){$('selection').textContent='Kártyacsere';renderExchange();}else $('exchange-zone').replaceChildren();
+ $('opp').hidden=friendGame||busy||g.phase!=='play'||g.active!==1;$('opp').disabled=$('opp').hidden;
+ $('choice-panel').hidden=!(ability||exchangeOpen||!$('opp').hidden); // source/placement targets stay unobstructed
+ $('cancel').disabled=false;
+ const visuals=AssetReady.gate($('battle-main'),['battlefield-v08/BG_TEXTURE.webp','battlefield-v08/CLOUD_WISP.webp','gold-mist-v074.webp']);
+ positionAbility();if(logOpen)updateLog();if(busy)for(const b of document.querySelectorAll('main button:not(#log-open)'))b.disabled=true;return visuals;
+}
+$('arena-olympus').onclick=()=>{if(busy||difficulty)return;arena='olympus';syncDifficultyGate();$('difficulty-title').focus({preventScroll:true});};
+$('arena-back').onclick=()=>{if(busy||difficulty)return;arena=null;syncDifficultyGate();$('arena-title').focus({preventScroll:true});};
+document.querySelectorAll('input[name=difficulty]').forEach(x=>x.addEventListener('change',async()=>{if(arena==='olympus'&&!difficulty&&!busy&&gameData&&x.checked){difficulty=x.value;g=new Mythravion.Game(gameData);matchProfile=MythProfile.newMatch(difficulty,arena);coinRunning=true;for(const c of g.players[0].hand)AssetReady.warm(MythSecretPacks.artFor(g.def(c),c.owner)||g.def(c).image_path);lock(true);syncDifficultyGate();try{await FateCoin.run(g.active);}catch(e){console.warn('Érmeanimáció:',e);}finally{coinRunning=false;lock(false);window.scrollTo(0,0);$('start').focus({preventScroll:true});}}}));
+function restartMatch(){return action(()=>{MythSecretPacks.cancelResult(matchProfile);g=null;matchProfile=null;templeFinale=false;exchangeSelection.clear();arena=null;difficulty=null;document.querySelectorAll('input[name=difficulty]').forEach(x=>x.checked=false);selected=null;attacker=null;ability=null;sourceMode=null;exchangeOpen=false;render();window.scrollTo(0,0);});}
+$('restart').onclick=()=>{if(confirm('Biztosan ki akarsz lépni a jelenlegi csatából?'))restartMatch()};$('result-restart').onclick=restartMatch;
+$('home-btn').onclick=()=>{if(confirm('Biztosan ki akarsz lépni a jelenlegi csatából?'))location.href='index.html'};
+$('ability-btn').onclick=()=>selectSource('ability');$('exchange-btn').onclick=()=>{selected=null;attacker=null;ability=null;sourceMode=null;exchangeOpen=!exchangeOpen;render()};
+$('mulligan').onclick=()=>action(()=>g.mulligan(0));
+$('start').onclick=()=>action(async()=>{if(!difficulty)throw Error('Válassz nehézségi szintet.');if(MythAI.opening(g,1,difficulty))g.mulligan(1);MythProfile.start(matchProfile,g);g.ready(0);g.ready(1);render();await opponentTurn()});
+$('end').onclick=()=>action(async()=>{if(g.active!==0)return;selected=null;attacker=null;ability=null;exchangeSelection.clear();await endAnimated(g.active);await opponentTurn()});
+$('cancel').onclick=()=>{selected=null;attacker=null;ability=null;sourceMode=null;exchangeOpen=false;msg('');render()};
+$('opp').onclick=()=>action(opponentTurn);
+window.addEventListener('myth-secret-packs-change',()=>{if(g?.phase==='finished'&&matchProfile?.packTimer==null)MythSecretPacks.mountClaim($('secret-result'));});
+syncDifficultyGate();fetch('data/cards.json?v=107',{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error('Az adatbázis nem érhető el.');return r.json()}).then(data=>{gameData=data;if(friendGame){$('friend-host').disabled=$('friend-join').disabled=false;}for(const v of MythSecretPacks.catalog)AssetReady.warm(v.art);for(const key of ['BG_TEXTURE','CLOUD_WISP','BTN_ATTACK','BTN_ABILITY','BTN_CONFIRM','SLOT_IFH_TRAP','SLOT_WALL','SLOT_DECK','SLOT_DISCARD','HP_FRAME','AP_ACTIVE','AP_INACTIVE','BATTLE_DIVIDER','BTN_CLOSE'])AssetReady.warm('battlefield-v08/'+key+'.webp');AssetReady.warm('gold-mist-v074.webp');AssetReady.warm('cards/BACK.webp?v=085');back='cards/BACK.webp?v=085';$('difficulty-loading').hidden=true;syncDifficultyGate()}).catch(e=>{if(friendGame){$('friend-choices').textContent='A kártyák betöltése sikertelen. Frissítsd az oldalt.';}$('difficulty-loading').textContent=e.message+' Frissítsd az oldalt.'});
+</script><script src="friends-v108.js"></script></body></html>

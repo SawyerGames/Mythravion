@@ -1,0 +1,37 @@
+MYTHRAVION 0.10.8
+SawyerGames · A game by Zsolnai Tamás
+
+FRISSÍTÉS A 0.10.7-ES VERZIÓRÓL
+
+1. Csomagold ki a ZIP-et. A fájlokat a GitHub-tároló gyökerébe töltsd fel,
+   ahol a meglévő index.html is található.
+2. Cseréld le az azonos nevű fájlokat. A korábbi fájlokat és mappákat
+   hagyd a helyükön, a játék továbbra is használja őket.
+3. A GitHub Pages frissülése után nyisd meg újra a játékot. A főmenü
+   alján a 0.10.8 verziószámot keresd. Ha még a régi szám látszik,
+   zárd be a játék ablakait, majd nyisd meg újra. A mentéseid megőrzése
+   érdekében hagyd meg a böngésző webhelyadatait.
+
+NAGYOBB FALAK
+
+Mindkét térfélen nagyobbak az ép, a sérült és a romos falak.
+Az életerőt továbbra is a kép alatti külön sorban látod.
+A rövidebb kijelzőkön a falak kicsivel több helyet kapnak a szentély
+felőli oldalon. A harcosoknak fenntartott hely változatlan.
+
+KÉPESSÉGEK
+
+A képességhez tartozó illusztráció jobb alsó sarkában megjelenik
+a képességgomb jelképe. A jelenet alatt magától vált állapotot.
+A jelzést nem lehet megnyomni.
+
+• Az egyszer használható képességnél a fényes arany ikon kialszik.
+  Ez történik például Perszeusz kővé dermesztésekor és Akhilleusz
+  automatikus megmenekülésekor is.
+• Az állandó képességnél a sötét ikon felragyog. Így láthatod
+  Athéné, Árész, Héraklész és Diomédész képességét.
+
+A jelzés a saját és az ellenfél képességképein egyaránt látszik.
+A képességek költsége, hatása és használati feltétele változatlan.
+A kővé dermesztés és a fal leomlásának kísérő animációja a jelenlegi
+csatatér grafikáit használja.
