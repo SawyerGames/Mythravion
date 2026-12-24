@@ -1,0 +1,44 @@
+MYTHRAVION 0.10.9 – Görög és skandináv csapat
+SawyerGames · A game by Zsolnai Tamás
+
+FRISSÍTÉS A 0.10.8-AS VERZIÓRÓL
+
+1. Csomagold ki a MYTHRAVION_engine_v109.zip fájlt. A kicsomagolt
+   tartalmat a meglévő játék gyökérmappájába töltsd fel a GitHubon,
+   oda, ahol az index.html található. Az azonos nevű fájlokat cseréld le.
+2. Őrizd meg a mappák szerkezetét. A data mappában a korábbi cards.json
+   mellé kerüljön a norse-v109.json. A norse-v109 mappa a cards,
+   portraits és walls almappákkal együtt az index.html mellé kerül.
+   A régi játékfájlokat, a görög grafikákat és a hangokat hagyd a helyükön.
+3. Ha több részletben töltesz fel, először a két mappát, utána a többi
+   fájlt töltsd fel. Várd meg a GitHub Pages frissülését, majd nyisd meg
+   újra a játékot. A főmenü alján a 0.10.9 verziószámot keresd.
+4. Baráti csata előtt mindkét telefonon ellenőrizzétek a verziószámot.
+   Ha egy korábbi verzió jelenik meg, zárjátok be a játék ablakait,
+   majd nyissátok meg újra. A mentések megőrzéséhez hagyjátok meg
+   a webhely adatait.
+
+CSAPATVÁLASZTÁS
+
+Gép ellen minden új mérkőzés előtt válassz csapatot, majd nehézséget.
+A görögök ellen a skandinávok, a skandinávok ellen a görögök állnak ki.
+
+Baráti játékban a Csata indítása után a házigazda választ csapatot.
+A négyjegyű kóddal csatlakozó barát automatikusan a másik csapatot
+kapja. Az érme zöld oldala a házigazdáé, a piros a vendégé.
+Mindketten alul látjátok a saját térfeleteket.
+
+KÁRTYÁK ÉS CSATATÉR
+
+A gyűjteményben mind a 104 alapkártya elérhető. Csapat és típus
+szerint szűrhetsz, valamint név, képességnév vagy azonosító alapján
+kereshetsz. Az északi lapok kódja NO-001-től NO-052-ig tart.
+
+Az északi pakli a V4.1-es kártyakatalógust követi. A görög és az azonos
+sorszámú skandináv lapok hatásai megegyeznek. Az északi harcosoknak
+saját támadóportréjuk van. Külön képességillusztrációk hiányában az
+aktiváláskor a harcos kártyarajza, neve és a képesség neve jelenik meg.
+
+A skandináv falaknak saját ép, sérült és romos grafikájuk van,
+mindkét játékosszínben. Mindkét csapat az Olympus csataterét,
+a görög szentélyt és a meglévő hanghatásokat használja.

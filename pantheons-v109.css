@@ -1,0 +1,42 @@
+/* Each selection owns a full deck. Keep the existing arena mist behind the portraits. */
+#arena-screen[hidden],#collection-teams[hidden]{display:none!important}
+#arena-screen.difficulty-screen{isolation:isolate;z-index:135;background:radial-gradient(ellipse at 50% 46%,#432d16 0,#180f09 59%,#060506 95%);color:#ffeac4}
+#arena-screen .menu-mist{z-index:-1;pointer-events:none}
+#pantheons{width:min(100%,444px);text-align:center;margin:auto;position:relative;z-index:1;font-family:Georgia,'Times New Roman',serif;color:#ffefce;text-shadow:0 2px 6px #100905}
+#pantheons .realm{display:flex;align-items:center;justify-content:center;gap:14px;letter-spacing:.33em;color:#e8c481;font-size:13px;font-weight:bold;text-transform:uppercase}
+#pantheons .realm:before,#pantheons .realm:after{content:'';width:19%;height:1px;background:linear-gradient(to right,transparent,#e0b56d)}
+#pantheons .realm:after{transform:rotate(180deg)}
+#pantheons h2{color:#ffebbe;font:700 clamp(27px,7.6vw,36px)/1.16 Georgia,serif;margin:13px 0 clamp(22px,4.2dvh,38px);text-shadow:0 2px 10px #0e0805;outline:none}
+#pantheons .factions{display:grid;gap:clamp(12px,2.1dvh,21px)}
+#pantheons .team-choice{
+ --accent:#f6cb7e;--shine:#ffe7a7;--haze:#daa14d;--tone:#684320;--shadow:#26180d;
+ font:inherit;text-align:left;width:100%;height:clamp(102px,min(36vw,18dvh),158px);border:1px solid var(--accent);border-radius:13px;overflow:hidden;position:relative;display:flex;isolation:isolate;padding:0 9% 0 39%;align-items:center;cursor:pointer;
+ color:#fff1cf;background:radial-gradient(ellipse 52% 135% at 18% 45%,var(--haze),transparent 90%),linear-gradient(116deg,var(--tone) 20%,var(--shadow) 83%);
+ box-shadow:0 9px 23px #06030588,inset 0 0 20px 2px #10070499;transition:filter .15s,transform .15s
+}
+#pantheons [data-team="NO"]{--accent:#aacbd7;--shine:#dcf7ff;--haze:#9bc0c6;--tone:#315166;--shadow:#10202f;color:#e4f8ff}
+#pantheons .team-choice:before{content:'';inset:4px;position:absolute;border-radius:9px;border:1px solid var(--accent);opacity:.43;pointer-events:none;z-index:2}
+#pantheons .team-choice:after{content:'';position:absolute;right:5.7%;width:9px;height:9px;border-top:2px solid var(--accent);border-right:2px solid var(--accent);transform:rotate(45deg)}
+#pantheons .team-choice img{position:absolute;height:135%;width:auto;max-width:none;bottom:-37%;left:-6%;pointer-events:none;filter:drop-shadow(3px 4px 7px #04020582)}
+#pantheons [data-team="NO"] img{left:-4%;bottom:-32%}
+#pantheons .team-choice span{z-index:1;display:grid;gap:9px;text-shadow:0 2px 5px #020308}
+#pantheons .team-choice strong{font:700 clamp(16px,5vw,25px)/1.16 Georgia,serif;white-space:nowrap;letter-spacing:-.02em;color:inherit}
+#pantheons .team-choice small{font-weight:bold;font-size:clamp(11px,3.2vw,14px);color:var(--accent);letter-spacing:.21em;text-transform:uppercase}
+#pantheons .team-choice:disabled{opacity:.55}
+#pantheons .team-choice:enabled:hover,#pantheons .team-choice:focus-visible{filter:brightness(1.13)}
+#pantheons .team-choice:enabled:active{transform:scale(.982)}
+#pantheons a{display:inline-flex;color:#ffdfa8;padding:12px 20px;font:700 17px Georgia,serif;text-decoration:none}
+#team-info{font-size:clamp(15px,4.2vw,18px);line-height:1.32;margin:clamp(17px,3.6dvh,35px) auto 5px;color:#ffe9bf;text-wrap:balance}
+#difficulty-panel #match-teams{color:#f7d58d}
+#collection-teams{display:flex;align-items:stretch;gap:6px;margin:12px 0}
+#collection-teams button{cursor:pointer;flex:1;background:#221a13;border-radius:7px;border:1px solid #7d613c;color:#f6e2ba;min-height:40px;padding:7px 4px;font:700 clamp(14px,3.7vw,17px) Georgia,serif}
+#collection-teams button[aria-pressed=true]{background:linear-gradient(#ffe5a7,#c99a51);border-color:#f6d395;color:#201306;box-shadow:inset 0 0 0 2px #976228}
+#collection-teams [data-filter="NO"][aria-pressed=true]{background:linear-gradient(#d3f0f9,#8bb2c6);border-color:#bdeafa;color:#0f2737;box-shadow:inset 0 0 0 2px #54798b}
+#ability-cinematic .north-scene .ability-art{height:146%;width:min(100%,93vh);margin-inline:auto;object-fit:cover;object-position:50% top}
+#ability-cinematic .north-scene::after{content:'';position:absolute;z-index:4;inset:0;background:linear-gradient(to top,#030508ed,transparent 30%);pointer-events:none}
+.north-caption{position:absolute;z-index:5;bottom:max(5.5%,env(safe-area-inset-bottom));left:7%;right:29%;font:clamp(16px,4.4vw,25px)/1.15 Georgia,serif;color:#fff4d8;text-shadow:0 1px 5px #040405,0 1px 14px #010102;text-wrap:balance}
+.north-caption strong{display:block;font-size:1.48em;margin-bottom:.17em;color:#ffdf94}
+#battle-main .utility img.north-deck{border-radius:7%;object-fit:contain;filter:drop-shadow(1px 3px 1px #0c0b09aa)}
+@media(max-height:500px){#pantheons .team-choice{height:91px}#pantheons h2{margin:5px 0 10px}#team-info{margin:10px auto 0}#pantheons a{padding:9px 15px}}
+#filters #filter{color-scheme:dark;background-color:#26201a;background-image:none;color:#fce5b5;border-color:#967342}
+#filters #filter option{color:#fce5b5;background:#211a14}
