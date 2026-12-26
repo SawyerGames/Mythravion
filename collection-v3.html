@@ -30,11 +30,12 @@
 .full-title{font-size:4.1cqw;line-height:1.15;text-align:center;margin:0 0 2cqw;overflow-wrap:break-word;text-wrap:balance}
 .desc p{overflow-wrap:break-word;hyphens:none;word-break:normal;text-wrap:pretty}
 @media(orientation:landscape) and (max-height:500px){.shade{display:grid;overflow:hidden}.popup{width:min(94vw,68dvh,570px);margin:0}}
-#shade .art,#shade .art img,#shade .art .overlay,.shade .art,.shade .art img,.shade .art .overlay{border-radius:5%;overflow:hidden}</style><link rel="stylesheet" href="ui-v107.css"><link rel="stylesheet" href="secret-packs-v107.css"><link rel="stylesheet" href="pantheons-v109.css"><script src="teams-v109.js"></script></head><body><main><header><h1>Kártyagyűjtemény</h1><a href="./index.html">← Főmenü</a></header><div class="secret-tabs" aria-label="Gyűjtemény"><button class="secret-gold-button" id="base-tab" type="button" aria-pressed="true">Alapkártyák</button><button class="secret-gold-button" id="secret-tab" type="button" aria-pressed="false">Secret Pack</button></div><div id="secret-claim" class="secret-claim" hidden></div><div id="collection-teams" role="group" aria-label="Csapat">
-<button type="button" aria-pressed="true" data-filter="">Mindkettő</button>
+#shade .art,#shade .art img,#shade .art .overlay,.shade .art,.shade .art img,.shade .art .overlay{border-radius:5%;overflow:hidden}</style><link rel="stylesheet" href="ui-v107.css"><link rel="stylesheet" href="secret-packs-v107.css"><link rel="stylesheet" href="pantheons-v110.css"><script src="teams-v110.js"></script></head><body><main><header><h1>Kártyagyűjtemény</h1><a href="./index.html">← Főmenü</a></header><div class="secret-tabs" aria-label="Gyűjtemény"><button class="secret-gold-button" id="base-tab" type="button" aria-pressed="true">Alapkártyák</button><button class="secret-gold-button" id="secret-tab" type="button" aria-pressed="false">Secret Pack</button></div><div id="secret-claim" class="secret-claim" hidden></div><div id="collection-teams" role="group" aria-label="Csapat">
+<button type="button" aria-pressed="true" data-filter="">Mind</button>
 <button type="button" aria-pressed="false" data-filter="GR">Görög</button>
 <button type="button" aria-pressed="false" data-filter="NO">Skandináv</button>
-</div><div class="filters" id="filters"><input id="search" type="search" placeholder="Keresés…" aria-label="Kártya keresése"><select id="filter" aria-label="Kártyatípus"></select></div><div id="status" role="status">Betöltés…</div><div id="grid" class="grid"></div><p class="note">MYTHRAVION – THE AGE OF GODS · SawyerGames · V0.10.9</p></main><div id="shade" class="shade" hidden><section id="popup" class="popup" role="dialog" aria-modal="true" aria-label="Kártya részletei"><button class="close" id="close" type="button" aria-label="Bezárás"></button><div id="inside" class="inside"></div></section></div><script src="asset-ready-v107.js"></script><script src="profile-v107.js"></script><script src="secret-packs-v107.js"></script><script>
+<button type="button" aria-pressed="false" data-filter="EG">Egyiptomi</button>
+</div><div class="filters" id="filters"><input id="search" type="search" placeholder="Keresés…" aria-label="Kártya keresése"><select id="filter" aria-label="Kártyatípus"></select></div><div id="status" role="status">Betöltés…</div><div id="grid" class="grid"></div><p class="note">MYTHRAVION – THE AGE OF GODS · SawyerGames · V0.11.0</p></main><div id="shade" class="shade" hidden><section id="popup" class="popup" role="dialog" aria-modal="true" aria-label="Kártya részletei"><button class="close" id="close" type="button" aria-label="Bezárás"></button><div id="inside" class="inside"></div></section></div><script src="asset-ready-v107.js"></script><script src="profile-v107.js"></script><script src="secret-packs-v107.js"></script><script>
 'use strict';
 const $=id=>document.getElementById(id), types={ifh:'IFH',weapon:'Fegyver',armor:'Védelmi felszerelés',relic:'Ereklye',wall:'Fal',trap:'Csapda'};let cards=[],lastFocus=null,secretTab=false;const grid=$('grid'),shade=$('shade'),popup=$('popup'),inside=$('inside');
 function el(tag,cls,text){const x=document.createElement(tag);if(cls)x.className=cls;if(text!==undefined)x.textContent=text;return x}
@@ -78,9 +79,10 @@ function art(c,detail=false,state={}){
   const a=el('div','art '+c.type+(detail?' portrait':''));const im=el('img');
   im.src=detail?c.detail_image_path:c.image_path;im.alt='';im.loading=detail?'eager':'lazy';
   const svg=document.createElementNS(svgNS,'svg');svg.setAttribute('class','overlay');svg.setAttribute('viewBox','0 0 300 400');svg.setAttribute('aria-hidden','true');
-  const north=c.id.startsWith('NO-'),ifhFront=c.type==='ifh'&&(!detail||north);
-  svgText(svg,shortName(c).toLocaleUpperCase('hu'),150,north?(ifhFront?307:358):(ifhFront?313:363),north?194:184,ifhFront?21:23,'label');
-  if(ifhFront)for(const [k,x] of [['te',77],['ve',173],['hp',269]])svgText(svg,String(state[k]??c[k]),north?({te:79,ve:174,hp:268})[k]:x,north?368:367,38,25,'value');
+  const egypt=c.id.startsWith('EG-'),north=egypt||c.id.startsWith('NO-'),ifhFront=c.type==='ifh'&&(!detail||north);
+  if(egypt)a.classList.add('egypt');
+  svgText(svg,shortName(c).toLocaleUpperCase('hu'),150,egypt?(ifhFront?308:356):north?(ifhFront?307:358):(ifhFront?313:363),egypt?198:north?194:184,ifhFront?21:23,'label');
+  if(ifhFront)for(const [k,x] of [['te',77],['ve',173],['hp',269]])svgText(svg,String(state[k]??c[k]),egypt?({te:78,ve:174,hp:268})[k]:north?({te:79,ve:174,hp:268})[k]:x,egypt?370:north?368:367,38,25,'value');
   a.append(im,svg);AssetReady.card(a,im);return a;
 }
 // Keep ranges (5-5) and values with their units together without changing the database.

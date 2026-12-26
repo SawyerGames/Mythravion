@@ -1,0 +1,68 @@
+MYTHRAVION 0.11.0
+SawyerGames · A game by Zsolnai Tamás
+
+FRISSÍTÉS A 0.10.9-ES VERZIÓRÓL
+
+1. Csomagold ki a ZIP-et, és másold a tartalmát a meglévő játék
+   gyökérmappájába, az index.html mellé. Az azonos nevű fájlokat
+   írd felül. A többi régi fájlt hagyd a helyén.
+2. A mappákat egyesítsd. A data mappában az egypt-v110.json a
+   cards.json és a norse-v109.json mellé kerül. Az egypt-v110 és a
+   north-temples-v110 mappa közvetlenül az index.html mellett legyen.
+   Ha részletekben töltöd fel a GitHubra, először a mappákat és az új
+   programfájlokat töltsd fel, az index.html és a sw.js kerüljön fel utoljára.
+3. Várd meg a GitHub Pages frissülését, zárd be a játék ablakait,
+   majd nyisd meg újra. A főmenü alján a 0.11.0 verziószámot keresd.
+   A profil és a gyűjtemény megőrzéséhez hagyd meg a webhely adatait.
+4. Baráti csatához mindkét telefonon a 0.11.0 verziót használjátok.
+   Ha korábban saját közvetítőszervert állítottál be, másold át a
+   relayURL értékét a friend-link-v110.js fájlba. Az alapbeállítás
+   továbbra is a PeerJS kapcsolat.
+
+EGYIPTOMI CSAPAT
+
+Minden csapatnak 52 lapja van. A gyűjteményben az Egyiptomi szűrővel
+találod meg az EG-001 és EG-052 közötti lapokat. A 20 harcos mellé
+6 fegyver, 6 védelmi felszerelés, 4 ereklye, 8 fal és 8 csapda tartozik.
+
+Az azonos sorszámú lapok a három csapatban azonos szabályok szerint
+működnek. Ré, Zeusz és Odin egyaránt 20 támadóerővel, 10 védőerővel
+és 35 életerővel rendelkezik. Szobek a Nílus áradásával ugyanazt
+a sebzést okozza, mint Poszeidón és Njörd.
+
+Gép ellen te választasz csapatot. Baráti játékban a házigazda választ.
+A gép vagy a csatlakozó barát a másik kettő egyikét kapja sorsolással.
+Mindhárom csapat az Olympus csataterét és a megszokott hangokat használja.
+Az egyiptomi támadóportrék elkészültéig a harcosok saját rajzai
+jelennek meg a párbajokban és az épületek elleni támadásoknál.
+
+SZENTÉLYEK ÉS PAKLIK
+
+A skandináv és az egyiptomi szentély mindkét játékosszínben négy
+állapotot mutat. 50 ÉE-nél ép, 26–49 ÉE-nél sérült, 1–25 ÉE-nél
+súlyosan sérült, 0 ÉE-nél elpusztul.
+
+A csatatér középre került. A húzópaklit a csapat saját hátlapja
+borítja. A lapok számával a köteg és az árnyéka is csökken.
+A dobópakli üres helyén az első eldobásig nincs jelölés. Ezután
+felül mindig a legutóbbi lap látszik, képpel felfelé, szürkén.
+
+A kezdőosztás, a kézcsere és a húzás lapjai a pakliból repülnek a
+kézbe. A kör végén először hétre egészül ki a kéz, ha van elegendő lap.
+Ezután jön a körváltás felirata. Az ellenfél húzott lapjainak csak
+a hátlapja látható. A dobópakliból visszavett lap onnan tér a kézbe.
+
+HARC
+
+Az Isteni szint több lépést tervez előre. Mérlegeli az ellenfél
+lehetséges válaszait, a falak áttörését és a szentély védelmét.
+A lépésválasztáskor nem látja a kezedet, a lefordított csapdáid
+azonosságát és a húzópaklik sorrendjét. Ugyanannyi AP-ból játszik.
+
+Poszeidón, Njörd és Szobek képessége után a játék újból megvizsgálja,
+melyik fal áll még, és az aktuális célpontokhoz igazítja az érinthető
+területet. Az áradást használó harcos a következő saját körében támadhat
+újra. Másik, támadásra jogosult harcosod még ugyanabban a körben is
+támadhat, ha van elég AP-d. Amíg Athéné, Týr vagy Hórusz védi a falakat,
+a játék jelzi, kit kell előbb megtámadnod. Ha már egy fal sem áll, a
+szentély a V4.4 szabályai szerint közvetlenül támadható.
