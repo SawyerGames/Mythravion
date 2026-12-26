@@ -1,19 +1,39 @@
-const CACHE = 'sawyergames-mythology-v110';
-const FILES = ['./piles-v110.js','./divine-ai-v110.js','./data/egypt-v110.json','./egypt-v110/cards/EG-001.webp','./egypt-v110/cards/BACK.webp','./ability-cues-v109.js','./ai-v110.js','./collection-v3.html','./collection.html','./pantheons-v110.css','./progression-v109.js','./stability-v109.js','./teams-v110.js','./data/cards.json?v=110','./data/norse-v109.json','./attack-portraits-v102/GR-001.webp','./norse-v109/portraits/NO-001.webp','./norse-v109/cards/BACK.webp','./battlefield-v08/BTN_ABILITY.webp','./battlefield-v08/ABILITY_USED.webp','./abilities-v110.js','./ability-cinematics-v108.css','./ability-cinematics-v110.js','./asset-ready-v107.js','./combat-v107.css','./combat-v110.js','./divine-v108.js','./duel-rules-v110.js','./effect-scenes-v110.js','./effect-trace-v109.js','./engine-test-v110.html','./fate-v107.js','./friend-link-v110.js','./friends-v107.css','./friends-v110.js','./game-v110.js','./profile-v107.html','./profile-v107.js','./structure-art-v110.js','./ui-v108.css','./warrior-portraits-v110.js','./','./index.html','./logo-front-v085.webp','./secret-packs-v107.js','./secret-packs-v107.css','./secret-packs/pack.webp','./secret-packs/GR-001.webp','./secret-packs/GR-002.webp','./secret-packs/GR-003.webp','./secret-packs/wall.webp'];
-self.addEventListener('install', event => {event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(FILES.map(url=>new Request(url,{cache:'reload'})))).then(async()=>{
-  const cache=await caches.open(CACHE);
-  const optional=['./manifest.webmanifest','./icon-192.png','./icon-512.png','./logo.webp'];
-  await Promise.allSettled(optional.map(path=>cache.add(new Request(path,{cache:'reload'}))));
-  return self.skipWaiting();
- }));});
-self.addEventListener('activate', event => {event.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k.startsWith('sawyergames-mythology-') && k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim()));});
-self.addEventListener('fetch', event => {
- if(event.request.method !== 'GET' || !event.request.url.startsWith(self.registration.scope)) return;
- if(event.request.mode === 'navigate') {event.respondWith(fetch(event.request).catch(() => caches.open(CACHE).then(async c=>await c.match(event.request,{ignoreSearch:true})||c.match('./index.html')))); return;}
- event.respondWith(caches.open(CACHE).then(c=>c.match(event.request)).then(cached => cached || fetch(event.request).then(async response=>{
-   if(response.ok&&['norse-v109/','north-temples-v110/','egypt-v110/'].some(folder=>event.request.url.startsWith(self.registration.scope+folder))){
-    try{const store=await caches.open(CACHE);await store.put(event.request,response.clone())}catch{}
+/* The documents contain their own decks. Never block installation on a decorative asset. */
+const CACHE='sawyergames-mythology-v111';
+// Cache the large self-contained pages when opened, so the first battle
+// does not compete with another download of the same decks and gallery.
+const docs=['index.html','profile-v107.html','engine-test-v110.html','collection-v3.html'];
+const local=u=>new URL(u,self.registration.scope).href;
+self.addEventListener('install',event=>event.waitUntil((async()=>{
+ const store=await caches.open(CACHE);
+ await Promise.allSettled(docs.map(async f=>{
+  const r=await fetch(local(f),{cache:'reload'});
+  if(r.ok&&r.headers.get('content-type')?.includes('text/html'))await store.put(local(f),r);
+ }));
+ await self.skipWaiting();
+})()));
+self.addEventListener('activate',event=>event.waitUntil((async()=>{
+ await self.clients.claim();
+ for(const key of await caches.keys())if(key!==CACHE&&/^sawyergames-mythology-v\d+$/.test(key))await caches.delete(key);
+})()));
+self.addEventListener('fetch',event=>{
+ const req=event.request;
+ if(req.method!=='GET'||!req.url.startsWith(self.registration.scope)||req.headers.has('range'))return;
+ const doc=req.mode==='navigate',u=new URL(req.url);
+ if(!doc&&!/\.(?:webp|png|css|js|mp3|webmanifest)$/i.test(u.pathname))return;
+ const key=doc?local(u.pathname.endsWith('/')?'index.html':u.pathname):req;
+ event.respondWith((async()=>{
+  let cache,hit;
+  try{cache=await caches.open(CACHE);hit=await cache.match(key)}catch{}
+  if(hit&&(!doc||key===local('engine-test-v111.html')))return hit;
+  try{
+   const r=await fetch(req);
+   if(!r.ok)return hit||r;
+   if(cache&&r.status===200&&(!doc||r.headers.get('content-type')?.includes('text/html'))){
+    const copy=r.clone();
+    event.waitUntil(cache.put(key,copy).catch(()=>{}));
    }
-   return response;
-  })));
+   return r;
+  }catch(e){if(hit)return hit;throw e}
+ })());
 });
